@@ -1,11 +1,6 @@
 # Websites that AI agents can use
 
-This is our own summary, not Google Search documentation. It is about agents that open a site and act for a person: compare, book, fill in a form, buy. The standards below are no ranking factor in Google Search. Some of the usability advice matters there too, such as a layout that stays still, see [page experience](../google-docs/search/docs/appearance/page-experience.md). Sources last checked: 2026-12-23. The standards here change often, so open the source before you recommend building on one.
-
-- [Make the site usable first](#make-the-site-usable-first)
-- [Check it](#check-it)
-- [Standards and when they fit](#standards-and-when-they-fit)
-- [Safety](#safety)
+This is our own summary, not Google Search documentation. It is about agents that open a site and act for a person: compare, book, fill in a form, buy. The standards below are no ranking factor in Google Search. Some of the usability advice matters there too, such as a layout that stays still, see [Core Web Vitals](../google-docs/search/docs/appearance/core-web-vitals.md). Sources last checked: 2026-12-23. The standards here change often, so open the source before you recommend building on one.
 
 ## Make the site usable first
 
@@ -19,13 +14,13 @@ Agents read a page as a screenshot, as HTML and as the accessibility tree, which
 - Show clickable things as clickable, with `cursor: pointer` and a visible size.
 - State price, availability, conditions and errors as text on the page, not only in an image or a hover effect.
 
-Source: [Build agent-friendly websites, web.dev](https://web.dev/articles/ai-agent-site-ux)
+Source: [Build agent-friendly websites, web.dev](https://web.dev/articles/ai-agent-site-ux). The points on `type` and `autocomplete`, icon buttons and text for prices are ours, from common accessibility practice.
 
 ## Check it
 
 1. Do the main task with the keyboard only.
 2. Read the accessibility tree in the browser's developer tools, and look for controls without a name or with the wrong role.
-3. Run Lighthouse. Its accessibility audits matter most here. Its agentic browsing category is experimental and shows passed checks, not a score. One of its checks looks for `llms.txt`, which Google Search ignores.
+3. Run Lighthouse. Its accessibility audits matter most here. Its agentic browsing category is experimental and shows how many checks pass, not a score from 0 to 100. One of its checks looks for `llms.txt`, which Google Search ignores.
 4. Let a browser agent try the task, and note where it stops.
 
 Source: [Lighthouse agentic browsing](https://developer.chrome.com/docs/lighthouse/agentic-browsing/scoring)

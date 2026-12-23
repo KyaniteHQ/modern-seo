@@ -1,11 +1,11 @@
 ---
 name: modern-seo
-description: "Answers SEO questions, audits websites and fixes search problems from a local copy of Google's Search documentation, naming the file behind each answer. Use for pages missing from Google, crawling, indexing, robots.txt, sitemaps, canonicals, redirects, site moves, structured data, titles, snippets, multilingual or JavaScript sites, traffic drops, spam policies, AI Overviews and other AI search, and sites that AI agents should use. Not for paid ads, pure page speed work or copywriting."
+description: "Answers SEO questions, audits websites and fixes search problems from a local copy of Google's Search documentation, naming the file behind each answer. Use when a page is not indexed or missing from Google, when rankings or traffic dropped, and for crawling, robots.txt, noindex, sitemaps, canonicals, redirects, site moves, hreflang, structured data (schema markup, rich results), titles, meta descriptions, snippets, multilingual or JavaScript sites, Search Console reports, spam policies and penalties, AI Overviews and AI Mode, being found in ChatGPT, Perplexity, Copilot or Bing, Merchant Center, Google Business Profile, and sites that AI agents should use. Not for paid ads, pure page speed work or copywriting."
 ---
 
 # Modern SEO
 
-`google-docs/` holds Google's Search documentation as Markdown: about 190 pages under the same paths as on developers.google.com, and the change log. Paths below start in this skill's folder. Google changes these pages every month, so an answer from memory is often out of date even when it feels certain. Look the point up, then answer.
+`google-docs/` holds Google's Search documentation as Markdown: about 190 pages under the same paths as on developers.google.com, and the change log. Paths below start in this skill's folder. Google changes these pages every month, so an answer from memory can be out of date even when it feels certain. Look the point up, then answer.
 
 ## Find the page
 
@@ -18,8 +18,8 @@ description: "Answers SEO questions, audits websites and fixes search problems f
 Long pages open with a contents list that gives line numbers. Read that, then only the section you need:
 
 ```sh
-grep -rni "soft 404" google-docs --include=*.md | cut -c1-200
-sed -n '1,30p;150,175p' google-docs/search/docs/crawling-indexing/troubleshoot-crawling-errors.md
+grep -rni "soft 404" google-docs | cut -c1-200
+sed -n '1,30p;146,175p' google-docs/search/docs/crawling-indexing/troubleshoot-crawling-errors.md
 ```
 
 Search the change log, never read it whole. Use it too when the question is what changed or since when.
@@ -52,11 +52,11 @@ Search the change log, never read it whole. Use it too when the question is what
 | Online shop | `search/docs/specialty/ecommerce/` |
 | Local business | `search/docs/appearance/establish-business-details.md` |
 
-Two short files of our own cover what Google's Search docs leave out. Read the first for ChatGPT, Perplexity, Copilot, Bing, Merchant Center or Business Profile: [references/outside-google-search.md](references/outside-google-search.md). Read the second when AI agents should use a site, buy there or fill in its forms: [references/ai-agents.md](references/ai-agents.md). Where one of them disagrees with Google's docs, Google's docs win.
+Two short files of our own cover what Google's Search docs leave out. Read the first for ChatGPT, Perplexity, Copilot, Bing, Merchant Center or Business Profile: [references/outside-google-search.md](references/outside-google-search.md). Read the second when AI agents should use a site, buy there or fill in its forms, or when the question names llms.txt, WebMCP or an agent commerce protocol: [references/ai-agents.md](references/ai-agents.md). Where one of them disagrees with Google's docs, Google's docs win.
 
 ## Look these up even if you feel sure
 
-Models answered these wrongly from memory in our tests:
+These points changed recently, or are often repeated in their old form:
 
 - What makes a page eligible for AI Overviews and AI Mode, and which setting keeps a site out of them: `search/docs/fundamentals/ai-optimization-guide.md`, `search/docs/fundamentals/gen-ai-controls.md`
 - Which numbers Search Console shows for AI features: `search/docs/fundamentals/ai-optimization-guide.md`, `search/docs/monitor-debug/analyze-social-video-content.md`
@@ -74,11 +74,11 @@ Models answered these wrongly from memory in our tests:
 - Use Google's own word: required, recommended, optional, ignored, not supported. "Recommended" that turns into "required" sends people into needless work.
 - Keep Google's statement apart from your own judgement, and mark the judgement as yours. Leave out scores, limits and promised gains that no source states.
 - Not covered locally: give the link from the local page that leads to the answer, such as a Search Console help page. Open it if you have web access. Without web access, give the link and say that you could not read it, instead of filling the gap from memory.
-- Before a step that is costly or hard to undo, such as a domain move, a mass redirect or a removal, compare the page's date with Google's live page. If `INDEX.md` names a last change more than 60 days ago and you have web access, look in the live change log at https://developers.google.com/search/updates for newer entries on the topic.
+- Before a step that is costly or hard to undo, such as a domain move, a mass redirect or a removal, check that the local page is current. With web access, compare its `updated:` date with the date on Google's live page. If the "Last change" at the top of `INDEX.md` is more than 60 days ago, also search the live change log at https://developers.google.com/search/updates for newer entries on the topic. Without web access, give the page's date and tell the owner to compare it with the live page first.
 
 ## Answer, audit or change
 
-**A question** gets an answer: the point first, then what to do, then the source. Add the conditions, exceptions and recommendations that the same part of the docs ties to the point. An answer that is right but leaves one out can still send people the wrong way.
+**A question** gets an answer: the point first, then what to do, then the source. Add the conditions, exceptions, waiting times and recommendations that the same part of the docs ties to the point. An answer that is right but leaves one out can still mislead.
 
 **An audit** changes nothing.
 
