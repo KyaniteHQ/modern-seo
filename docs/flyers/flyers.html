@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8" />
+<title>modern-seo flyers</title>
+<style>
+  @font-face { font-family: Geist; font-weight: 100 900; src: url(geist.woff2); }
+  @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url(geist-mono.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  .slide { position: relative; font: 40px Geist, sans-serif; letter-spacing: -0.03em; }
+  .flyer { width: 1080px; height: 1350px; }
+  .flyer header { display: flex; justify-content: space-between; align-items: center; height: 132px; padding: 0 62px; }
+  .brand { display: flex; align-items: center; gap: 24px; font-size: 46px; font-weight: 630; }
+  .brand::before { content: ""; width: 33px; height: 33px; margin-left: 6px; border-radius: 5px; background: currentColor; transform: rotate(45deg); }
+  figure { position: relative; width: 1080px; height: 716px; overflow: hidden; background-size: cover; background-position: center; }
+  .words { padding: 36px 62px 0; }
+  h2 { margin-left: -8px; font-size: 166px; font-weight: 610; letter-spacing: -0.05em; line-height: 1.04; }
+  .words p { width: 940px; margin-top: 22px; font-size: 56px; letter-spacing: -0.025em; line-height: 1.12; }
+  .steps { position: absolute; right: 62px; bottom: 44px; display: flex; gap: 12px; }
+  .steps i { width: 36px; height: 8px; background: currentColor; opacity: 0.28; }
+  .steps i.on { width: 76px; opacity: 1; }
+  .missing { background: #102fc4; color: #fff; }
+  .lookup { background: #edf1ff; color: #0929ac; }
+  .card { background: #050d23; color: #f0f4ff; }
+  .fresh { background: #c7e1ff; color: #091f6b; }
+  .missing figure { background-image: url(art/missing.webp); }
+  .lookup figure { background-image: url(art/lookup.webp); }
+  .card figure { background-image: url(art/card.webp); }
+  .fresh figure { background-image: url(art/fresh.webp); }
+  .card blockquote { position: absolute; left: 140px; top: 112px; width: 800px; color: #1a1a1f; font-size: 43px; font-weight: 450; line-height: 1.17; letter-spacing: -0.022em; }
+  .card code { display: block; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 3px solid #c8433a; font: 600 40px "Geist Mono", monospace; color: #0929ac; }
+  .card cite { position: absolute; left: 140px; top: 500px; font: 500 25px "Geist Mono", monospace; letter-spacing: -0.02em; color: #55524a; }
+  .cover { width: 2172px; height: 724px; background: #dbe6ff url(art/cover.webp) center / cover; color: #10182d; }
+  .cover .brand { position: absolute; left: 118px; top: 118px; font-size: 48px; }
+  .cover .brand::before { background: #1f4fe0; }
+  .cover h1 { position: absolute; left: 107px; top: 222px; font-size: 188px; font-weight: 670; letter-spacing: -0.06em; line-height: 1; }
+  .cover h1 span { color: #1f4fe0; }
+  .cover p { position: absolute; left: 118px; top: 462px; width: 900px; font-size: 62px; line-height: 1.16; }
+</style>
+<section class="slide cover" data-name="cover" data-alt="modern-seo by KyaniteHQ. Google’s Search docs, at hand for your AI agent. A long blue card catalogue drawer stands open, with one card raised.">
+  <div class="brand">KyaniteHQ</div>
+  <h1>modern-<span>seo</span></h1>
+  <p>Google’s Search docs,<br />at hand for your AI agent.</p>
+</section>
+<section class="slide flyer missing" data-name="question" data-alt="Question. Page gone? Ask why it dropped out of Google. In a wall of blue card catalogue drawers one drawer is missing.">
+  <header><div class="brand">modern-seo</div><span>Question</span></header>
+  <figure></figure>
+  <div class="words"><h2>Page gone?</h2><p>Ask why it dropped out of Google.</p></div>
+  <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+</section>
+<section class="slide flyer lookup" data-name="search" data-alt="Search. Look it up. Your agent searches a local copy of Google’s Search docs. One card stands out of a long open drawer.">
+  <header><div class="brand">modern-seo</div><span>Search</span></header>
+  <figure></figure>
+  <div class="words"><h2>Look it up.</h2><p>Your agent searches a local copy of Google’s Search docs.</p></div>
+  <div class="steps"><i></i><i class="on"></i><i></i><i></i></div>
+</section>
+<section class="slide flyer card" data-name="answer" data-alt="Answer. Cite it. The answer names the file and Google’s own page. A card shows Google’s sentence about noindex from block-indexing.md.">
+  <header><div class="brand">modern-seo</div><span>Answer</span></header>
+  <figure>
+    <blockquote><code>noindex</code>“When Googlebot crawls that page and extracts the tag or header, Google will drop that page entirely from Google Search results, regardless of whether other sites link to it.”</blockquote>
+    <cite>search/docs/crawling-indexing/block-indexing.md</cite>
+  </figure>
+  <div class="words"><h2>Cite it.</h2><p>The answer names the file and Google’s own page.</p></div>
+  <div class="steps"><i></i><i></i><i class="on"></i><i></i></div>
+</section>
+<section class="slide flyer fresh" data-name="update" data-alt="Update. Keep up. A weekly job looks for changes in Google’s docs. A new white card drops into a gap in the drawer.">
+  <header><div class="brand">modern-seo</div><span>Update</span></header>
+  <figure></figure>
+  <div class="words"><h2>Keep up.</h2><p>A weekly job looks for changes in Google’s docs.</p></div>
+  <div class="steps"><i></i><i></i><i></i><i class="on"></i></div>
+</section>
+</html>

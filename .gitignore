@@ -1,2 +1,3 @@
 .DS_Store
 .research/
+__pycache__/

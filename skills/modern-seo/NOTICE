@@ -1,0 +1,30 @@
+The folder google-docs/ is a changed copy of Google's Search documentation from
+https://developers.google.com/search/docs, https://developers.google.com/crawling/docs
+and https://developers.google.com/search/updates. The "source:" line at the top of
+each file is the address of the original page.
+
+Portions of these pages are reproduced from work created and shared by Google and
+used according to terms described in the Creative Commons 4.0 Attribution License
+(https://creativecommons.org/licenses/by/4.0/). Code samples are licensed under the
+Apache 2.0 License (https://www.apache.org/licenses/LICENSE-2.0, copy below in
+short: provided "as is", without warranties or conditions of any kind).
+Google's terms: https://developers.google.com/terms/site-policies
+
+Google does not endorse this skill and has no part in it.
+
+Changes made to Google's pages:
+
+- Converted from web pages to Markdown. Menus, buttons, feedback forms and styling
+  are left out. Images and videos are links to Google's site and are not copied.
+- Added at the top of each file: the source address, Google's "last updated" date
+  and, on long pages, a contents list with line numbers.
+- Added section names in the form {#name}, and notes in the form <!-- ... --> that
+  name table columns, repeat a table row's shared cell or list the links in code.
+- Tables with long cells are written as lists. Coloured note boxes are written as
+  [!NOTE] and similar. Yes and no icons are written as ✓ and ✗.
+- Links between copied pages lead to the local files. Links to Google pages that
+  have moved lead to the new place.
+- INDEX.md is made from the page titles, dates and descriptions.
+
+Everything outside google-docs/ is by KyaniteHQ under the MIT License, see
+https://github.com/KyaniteHQ/modern-seo/blob/main/LICENSE

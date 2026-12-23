@@ -1,0 +1,36 @@
+name: Refresh Google's docs
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: refresh-google-docs-${{ github.ref }}
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download, convert and check the pages
+        run: python3 scripts/refresh.py --summary "$RUNNER_TEMP/summary.md"
+
+      - name: Open, update or close the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.ref_name }}
+          # A trial run from another branch gets its own proposal branch.
+          BRANCH: ${{ github.ref_name == 'main' && 'refresh/google-docs' || format('trial/{0}', github.ref_name) }}
+        run: |
+          gh auth setup-git
+          SUMMARY="$RUNNER_TEMP/summary.md" scripts/propose.sh

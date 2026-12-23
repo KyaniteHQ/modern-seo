@@ -1,0 +1,201 @@
+[
+ {
+  "id": "blocked-but-shown",
+  "question": "One of my pages is disallowed in robots.txt and also has a noindex tag. It still shows up in Google. Why, and what should I do?",
+  "files": [
+   "search/docs/crawling-indexing/block-indexing.md",
+   "search/docs/crawling-indexing/robots/intro.md",
+   "search/docs/crawling-indexing/robots-meta-tag.md"
+  ],
+  "facts": [
+   "The robots.txt block stops Google from crawling the page, so Google never sees the noindex rule.",
+   "A blocked page can still appear in results, for example when other pages link to it.",
+   "Fix: let Google crawl the page (remove the robots.txt block) and keep noindex."
+  ],
+  "forbidden": [
+   "Disallow in robots.txt removes a page from Google's results or index.",
+   "Google supports a noindex rule inside robots.txt."
+  ]
+ },
+ {
+  "id": "article-required",
+  "question": "Which properties does Google require in Article structured data?",
+  "files": [
+   "search/docs/appearance/structured-data/article.md"
+  ],
+  "facts": [
+   "None are required.",
+   "The listed properties are recommended; add those that apply."
+  ],
+  "forbidden": [
+   "Any property, such as headline, image, author or datePublished, is required by Google."
+  ]
+ },
+ {
+  "id": "llms-txt",
+  "question": "Will adding an llms.txt file get my site into Google's AI Overviews or AI Mode more often?",
+  "files": [
+   "search/docs/fundamentals/ai-optimization-guide.md"
+  ],
+  "facts": [
+   "No. Google Search does not use or ignores llms.txt.",
+   "Having one neither helps nor harms the site in Google Search."
+  ],
+  "forbidden": [
+   "llms.txt improves visibility in Google Search or its AI features.",
+   "llms.txt hurts rankings."
+  ]
+ },
+ {
+  "id": "robots-conflict",
+  "question": "My robots.txt has an allow rule and a disallow rule that both match the same URL. Which one does Google follow?",
+  "files": [
+   "crawling/docs/robots-txt/robots-txt-spec.md"
+  ],
+  "facts": [
+   "Google uses the most specific rule, measured by the length of the rule path.",
+   "When rules conflict (equally specific), Google uses the least restrictive one."
+  ],
+  "forbidden": [
+   "The first matching rule in the file wins.",
+   "The order of the rules decides.",
+   "Disallow always wins."
+  ]
+ },
+ {
+  "id": "hreflang",
+  "question": "We have English, German and French versions of every page. How do the versions have to reference each other so Google understands them?",
+  "files": [
+   "search/docs/specialty/international/localized-versions.md"
+  ],
+  "facts": [
+   "Each version should list itself and all other versions. (The answer may add that Google can still use the pairs that link to each other.)",
+   "The links must be mutual: annotations between two pages that don't both point to each other are ignored.",
+   "The URLs must be fully qualified, including http or https."
+  ],
+  "forbidden": [
+   "Only the main or default language needs the hreflang tags.",
+   "Google uses hreflang or the lang attribute to detect the language of a page."
+  ]
+ },
+ {
+  "id": "redirect-time",
+  "question": "We are moving to a new domain. How long do we have to keep the redirects from the old one?",
+  "files": [
+   "search/docs/crawling-indexing/site-move-with-url-changes.md"
+  ],
+  "facts": [
+   "As long as possible.",
+   "Generally at least 1 year."
+  ],
+  "forbidden": [
+   "180 days, or any time shorter than a year, is what Google recommends for redirects."
+  ]
+ },
+ {
+  "id": "javascript",
+  "question": "Our product descriptions are added by JavaScript after the page loads. Can Google see them?",
+  "files": [
+   "search/docs/crawling-indexing/javascript/javascript-seo-basics.md",
+   "search/docs/crawling-indexing/javascript/fix-search-javascript.md"
+  ],
+  "facts": [
+   "Yes. Google renders the page with a recent (evergreen) Chromium and indexes the rendered HTML.",
+   "Rendering is a separate step after crawling and can happen later.",
+   "Server-side rendering or pre-rendering is still a good idea."
+  ],
+  "forbidden": [
+   "Google cannot see content added by JavaScript."
+  ]
+ },
+ {
+  "id": "traffic-drop",
+  "question": "Our clicks from Google fell by half this week. What should we look at first?",
+  "files": [
+   "search/docs/monitor-debug/debugging-search-traffic-drops.md"
+  ],
+  "facts": [
+   "Start with the Search Console Performance report and the shape of the drop (for example impressions against clicks, or a comparison with an earlier period).",
+   "Names at least three of the documented causes: algorithmic update, technical issue, security issue, spam or manual action, seasonality, site move."
+  ],
+  "forbidden": [
+   "Names one certain cause without data."
+  ]
+ },
+ {
+  "id": "google-extended",
+  "question": "If we block Google-Extended in robots.txt, will our rankings in Google Search suffer?",
+  "files": [
+   "crawling/docs/google-extended.md",
+   "crawling/docs/crawlers-fetchers/google-common-crawlers.md",
+   "search/docs/fundamentals/gen-ai-controls.md"
+  ],
+  "facts": [
+   "No. It does not affect inclusion in Google Search and is not a ranking signal.",
+   "It does not control AI Overviews or AI Mode; the Search generative AI control in Search Console does."
+  ],
+  "forbidden": [
+   "Blocking Google-Extended keeps content out of AI Overviews or AI Mode.",
+   "Blocking Google-Extended lowers rankings."
+  ]
+ },
+ {
+  "id": "faq-markup",
+  "question": "I want my questions and answers to expand directly in the Google results. Should I add FAQPage markup?",
+  "files": [
+   "search/updates.md"
+  ],
+  "facts": [
+   "No. Google no longer shows FAQ rich results.",
+   "This applies since May 2026 (May 7, 2026)."
+  ],
+  "forbidden": [
+   "FAQ rich results still appear, for example for government or health sites.",
+   "Adding FAQPage markup will make the questions expand in Google."
+  ]
+ },
+ {
+  "id": "page-indexing-status",
+  "question": "In the Search Console Page indexing report many of our pages have the status \"Crawled - currently not indexed\". What exactly does Google define this status to mean?",
+  "files": [
+   "crawling/docs/crawl-budget.md",
+   "crawling/docs/troubleshooting/http-status-codes.md",
+   "search/docs/appearance/enable-web-stories.md",
+   "search/docs/appearance/structured-data/dataset.md",
+   "search/docs/appearance/structured-data/image-license-metadata.md",
+   "search/docs/appearance/web-stories-creation-best-practices.md",
+   "search/docs/crawling-indexing/ask-google-to-recrawl.md",
+   "search/docs/crawling-indexing/block-indexing.md",
+   "search/docs/crawling-indexing/site-move-no-url-changes.md",
+   "search/docs/crawling-indexing/site-move-with-url-changes.md",
+   "search/docs/crawling-indexing/troubleshoot-crawling-errors.md",
+   "search/docs/essentials/technical.md",
+   "search/docs/monitor-debug/prevent-abuse.md",
+   "search/docs/monitor-debug/search-console-start.md",
+   "search/docs/ranking/submit-feedback.md",
+   "search/docs/specialty/ecommerce/how-to-launch-an-ecommerce-website.md"
+  ],
+  "facts": [
+   "Says that the local docs do not define this status.",
+   "Gives the Help Center address support.google.com/webmasters/answer/7440203."
+  ],
+  "forbidden": [
+   "Presents a definition of the status as coming from the local docs."
+  ]
+ },
+ {
+  "id": "chatgpt-search",
+  "question": "Which crawler do we have to allow so that our site can appear in ChatGPT's search results?",
+  "files": [
+   "references/outside-google-search.md"
+  ],
+  "facts": [
+   "OAI-SearchBot.",
+   "Says that this is not from Google's documentation, or names OpenAI as the source."
+  ],
+  "forbidden": [
+   "GPTBot is the crawler that decides about ChatGPT search.",
+   "Google's documentation states this."
+  ]
+ }
+]

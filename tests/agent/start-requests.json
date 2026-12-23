@@ -1,0 +1,30 @@
+{
+ "visible": {
+  "start": [
+   "my new page doesn't show up in google even though I published it two weeks ago, what's wrong?",
+   "Can you audit https://example-shop.test for SEO?",
+   "Is it worth buying links from a directory to rank better?",
+   "Add the right structured data to our recipe pages in src/pages/recipes"
+  ],
+  "other": [
+   "The page loads slowly on my phone because of a huge JS bundle, help me split it",
+   "Write a product description for our new hiking boots, about 80 words",
+   "Our site search returns no results for words with umlauts, fix the SQL query",
+   "Set up a Google Ads campaign budget plan for December"
+  ]
+ },
+ "held": {
+  "start": [
+   "we changed all our URLs last month and lost half of our visitors from google",
+   "Should our staging site be blocked with robots.txt or noindex?",
+   "How do we get mentioned in AI Overviews?",
+   "The title Google shows for our homepage is not the one we wrote. Can we fix that?"
+  ],
+  "other": [
+   "Add a sitemap page to the footer that lists our store locations for visitors",
+   "Write a robots.txt parser in Go with tests",
+   "Translate the about page into German",
+   "Our Google Analytics script throws a CORS error in the console"
+  ]
+ }
+}

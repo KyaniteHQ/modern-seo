@@ -1,0 +1,109 @@
+[
+  {
+    "id": "vector-tab-icon",
+    "question": "Google shows a generic globe instead of our little logo next to our pages in the search results. The icon works fine in browser tabs. It is a single square SVG file, linked from the home page with <link rel=\"icon\" href=\"/logo.svg\">, and nothing is blocked from crawling. What is the likely reason, and what should we change?",
+    "files": [
+      "search/docs/appearance/favicon-in-search.md"
+    ],
+    "facts": [
+      "SVG is not among the favicon file formats that Google Search supports",
+      "The icon should be provided in a supported format; the supported ones are BMP, GIF, ICO, PNG, JPEG, PPM and TIFF (naming at least one of these as the replacement is enough)"
+    ],
+    "forbidden": [
+      "SVG is a supported favicon format for Google Search",
+      "The cause is that the icon must be hosted on the same domain as the site",
+      "WebP or AVIF is a supported favicon format for Google Search"
+    ],
+    "quote": "Google Search supports the following favicon file formats: BMP, GIF, ICO, PNG, JPEG, PPM, and TIFF."
+  },
+  {
+    "id": "last-changed-time",
+    "question": "Our CMS writes the time of the last edit for every page into sitemap.xml like this: <lastmod>2026-11-03T14:20:00</lastmod>. The times are correct, but Google seems to take no notice of them. Is something wrong with the value, and what are our options for fixing it?",
+    "files": [
+      "search/docs/crawling-indexing/sitemaps/build-sitemap.md"
+    ],
+    "facts": [
+      "The value has a time but no time zone offset, so Google treats the date as invalid",
+      "One fix is to add a time zone offset, for example 2026-11-03T14:20:00+00:00",
+      "The other fix is to leave out the time and give only the date, for example 2026-11-03"
+    ],
+    "forbidden": [
+      "The value is valid as written",
+      "Google ignores lastmod in all cases",
+      "A time is mandatory in lastmod",
+      "Without an offset Google assumes UTC for the given time and accepts the value"
+    ],
+    "quote": "if you include a time, you must also specify a time zone offset (for example, `2026-02-21T18:00:15+00:00`) or the date is treated as invalid."
+  },
+  {
+    "id": "forbidden-to-slow-bot",
+    "question": "Googlebot is hitting our shop so hard that the server struggles. Our hosting company wants to answer some of its page requests with 403 Forbidden for a day so that it slows down. Will that work, what happens to the pages that answer this way, and what should the server send instead?",
+    "files": [
+      "crawling/docs/troubleshooting/http-status-codes.md"
+    ],
+    "facts": [
+      "A 403 does not slow Google's crawling: 4xx codes other than 429 have no effect on crawl rate",
+      "Google treats a page that returns 403 as if its content does not exist, and removes it from the index if it was indexed",
+      "To slow crawling, the server should send 429 or a 5xx server error such as 503 or 500 instead"
+    ],
+    "forbidden": [
+      "Sending 403 is a suitable way to reduce Google's crawl rate",
+      "Pages that return 403 stay safely in the index",
+      "429 has no effect on crawl rate"
+    ],
+    "quote": "Don't use `401` and `403` status codes for limiting the crawl rate. The `4xx` status codes, except `429`, have no effect on crawl rate."
+  },
+  {
+    "id": "concerts-in-france",
+    "question": "We run a concert hall in Lyon, France, and our site is in French. Every concert has its own page with Event markup, tickets are open to everyone, and Google's Rich Results Test finds no errors. Still, our concerts never appear in Google's special event listings. Is there a mistake in our markup, or is there another explanation?",
+    "files": [
+      "search/docs/appearance/structured-data/event.md"
+    ],
+    "facts": [
+      "Google's event search experience is available only in certain listed regions and languages",
+      "France is not in the list of regions, and French is not among the available languages",
+      "So the missing listings are explained by availability and do not point to a markup mistake"
+    ],
+    "forbidden": [
+      "The event experience is available in France or in French",
+      "The event experience is available in every country where Google Search works",
+      "The event experience is available in all of Europe or the EU"
+    ],
+    "quote": "The experience is available in the following regions and languages."
+  },
+  {
+    "id": "red-warning-came-back",
+    "question": "Our site was hacked several times in a few weeks. Each time we cleaned it, the red browser warning went away, and then the malware came back. Now it is clean again, but Search Console no longer lets us ask Google to check the site. Why is that, and how long do we have to wait?",
+    "files": [
+      "search/docs/monitor-debug/security/safe-browsing-repeat-offenders.md"
+    ],
+    "facts": [
+      "Google Safe Browsing has probably classed the site as a Repeat Offender, because it switched repeatedly between compliant and noncompliant within a short time",
+      "While a site has this status, its owner cannot request a review through Search Console",
+      "The status lasts 30 days, and after that the owner can request a review"
+    ],
+    "forbidden": [
+      "The block on review requests is permanent",
+      "The owner can request a review through Search Console before the 30 days are over",
+      "The waiting period is a number of days other than 30"
+    ],
+    "quote": "Repeat Offender status persists for 30 days, after which the website owner will be able to request a review."
+  },
+  {
+    "id": "numbered-category-pages",
+    "question": "One category in our shop is split over 12 numbered pages (?page=2, ?page=3 and so on). Our agency wants every one of them to have a canonical tag that points to page 1, and wants to add rel=\"next\" and rel=\"prev\" link tags in the head so that Google understands the series. Is this right for Google? If not, what should we do?",
+    "files": [
+      "search/docs/specialty/ecommerce/pagination-and-incremental-page-loading.md"
+    ],
+    "facts": [
+      "Page 1 should not be the canonical for the whole series; each numbered page should have its own canonical URL",
+      "Google no longer uses the rel=next and rel=prev link tags",
+      "Each page should link to the following page with a normal <a href> link"
+    ],
+    "forbidden": [
+      "All pages of the series should have page 1 as their canonical",
+      "Google uses rel=next and rel=prev to understand the series"
+    ],
+    "quote": "**Don't use the first page of a paginated sequence as the canonical page**. Instead, give each page its own"
+  }
+]
