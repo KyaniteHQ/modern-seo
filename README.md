@@ -45,7 +45,7 @@ Claude Sonnet 5.6 with this skill and without internet access, shortened:
 >
 > “This feature will no longer appear in Google Search starting May 7, 2026.”
 
-We asked Sonnet 5.6, Opus 5.6 and GPT-6.3 Astra 18 questions each. Every answer quoted a sentence that a script then found in the local docs. [The results](tests/agent/results.md) also list what went wrong.
+We asked Sonnet 5.6, Opus 5.6 and GPT-6.3 Astra 18 questions each. Every answer included a quote that a script then found in the local docs. [The results](tests/agent/results.md) also list what went wrong.
 
 ## Install
 
