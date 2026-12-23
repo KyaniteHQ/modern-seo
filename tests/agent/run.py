@@ -88,16 +88,22 @@ def text_of(content):
     return "\n".join(part.get("text", "") for part in content or [])
 
 
+def leads_to(label, name):
+    """Whether a path in a tool's output, perhaps cut to its last part, is this file."""
+    ends = [f for f in SKILL.rglob(Path(label).name) if str(f).endswith("/" + label.lstrip("./"))]
+    return label.endswith(name) or ends == [file_of(name)]
+
+
 def was_read(quote, name, read):
     """Whether a tool returned the quote from this file, which the line or else the request names."""
     for request, output in read:
-        asked = re.findall(r"[\w./-]+\.md\b", request)
+        asked = re.findall(r"[\w./*-]+\.md\b", request)
         same = [a for a in asked if Path(a).name == Path(name).name]
         others = {file for a in set(asked) - set(same) for file in SKILL.rglob(Path(a).name)}
         clear = same and not any(quote in bare(file.read_text()) for file in others)
         for line in output.splitlines():
-            label = re.match(r"(\S+\.md)[:-]\d+[:-]", line)
-            if quote in bare(line) and (label[1].endswith(name) if label else clear):
+            label = re.match(r"(\S+\.md)[:-]", line)
+            if quote in bare(line) and (leads_to(label[1], name) if label else clear):
                 return True
     return False
 

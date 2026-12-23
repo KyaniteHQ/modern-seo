@@ -52,13 +52,18 @@ class SourceCheck(unittest.TestCase):
             "To help Google better understand your page, include as many recommended properties"
         )
         answer = f"None. {ARTICLE}:\n> {shared}"
-        for output, expected in (
-            (f"organization.md:199:{shared}", ["did not read the quoted words in that file"]),
-            (shared, ["did not read the quoted words in that file"]),
-            (f"{ARTICLE}:155:{shared}", []),
-        ):
-            found = self.result(answer, "grep -n understand organization.md article.md", output)
-            self.assertEqual(found, expected)
+        wrong = ["did not read the quoted words in that file"]
+        for request in ("grep word organization.md article.md", "grep word org*.md article.md"):
+            for output, expected in (
+                (f"organization.md:199:{shared}", wrong),
+                (f"organization.md:{shared}", wrong),
+                (shared, wrong),
+                (f"{ARTICLE}:155:{shared}", []),
+                (f"article.md:155:{shared}", []),
+                (f"./article.md:{shared}", []),
+            ):
+                with self.subTest(f"{request}: {output}"):
+                    self.assertEqual(self.result(answer, request, output), expected)
 
     def test_a_made_up_quote(self):
         quote = "Google requires the headline and the image."

@@ -91,8 +91,10 @@ def list_pages(get=request):
     found = [address for addresses, _ in read for address in addresses]
     menus = [body_of(ORIGIN + path, get) for path in MENU_PAGES]
     for path, text in zip(MENU_PAGES, menus):
-        if not text.rstrip().endswith("</html>") or not pages_in_menu(text):
-            raise CaptureError(f"{path}: not a whole page with a side menu")
+        side = re.search(r"<devsite-book-nav.*?</devsite-book-nav>", text, re.DOTALL)
+        section = path.rpartition("/docs")[0] + "/docs/"
+        if not side or not any(page.startswith(section) for page in pages_in_menu(side[0])):
+            raise CaptureError(f"{path}: no whole side menu")
     sitemap = {path for path in map(path_of, found) if path and in_scope(path)}
     menu = set().union(*map(pages_in_menu, menus))
     if not sitemap:

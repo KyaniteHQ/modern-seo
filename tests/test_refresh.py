@@ -19,6 +19,7 @@ from convert import ConversionError  # noqa: E402
 SITE = "https://developers.google.com"
 ROBOTS = "/crawling/docs/robots"
 MOVING = "/search/docs/moving"
+SIDE_MENU = '<devsite-book-nav><a href="/search/docs/page-1">Page 1</a></devsite-book-nav>'
 STOPS = (refresh.RefreshError, CaptureError, ConversionError)
 
 
@@ -60,7 +61,7 @@ class Google:
         body = f"<h1>{title}</h1>{body}"
         self.html[path] = (
             f'<html><head><title>{title} | Google Search Central</title><meta name="description" '
-            f'content="About {title}."></head><body><a href="/search/docs/page-1">Menu</a><div class="devsite-article-body">{body}</div>'
+            f'content="About {title}."></head><body>{SIDE_MENU}<div class="devsite-article-body">{body}</div>'
             "<p>Last updated 2026-01-02 UTC.</p></body></html>"
         )
         self.markdown[path] = f"# {title} | Google Search Central\n\n" + self.as_markdown(body)
@@ -97,7 +98,14 @@ class Google:
             )
             return 200, url, f"<urlset>{pages}</urlset>".encode()
         if path == "/crawling/docs/about-crawling":
-            return 200, url, f'<html><a href="{ROBOTS}">Robots</a></html>'.encode()
+            return (
+                200,
+                url,
+                (
+                    f'<html><a href="{ROBOTS}">Robots</a><devsite-book-nav><a href="{ROBOTS}">Robots</a>'
+                    "</devsite-book-nav></html>"
+                ).encode(),
+            )
         if path in self.redirects:
             url = SITE + self.redirects[path]
             path = self.redirects[path].partition("#")[0]
@@ -291,9 +299,14 @@ class Damage(Case):
     def test_a_side_menu_that_is_cut_off(self):
         get = self.google.get
         menu = f"{SITE}/crawling/docs/about-crawling"
-        for body in (b"<html><body>", b"<html></html>", f'<html><a href="{ROBOTS}">'.encode()):
+        for body in (
+            b"<html><body>",
+            f'<html><a href="{ROBOTS}">Robots</a></html>'.encode(),
+            f'<html><devsite-book-nav><a href="{ROBOTS}">Robots</a>'.encode(),
+            f"<html>{SIDE_MENU}</html>".encode(),
+        ):
             self.google.get = lambda url, body=body: (200, url, body) if url == menu else get(url)
-            self.assert_stops("about-crawling: not a whole page with a side menu")
+            self.assert_stops("about-crawling: no whole side menu")
 
     def test_an_address_on_a_line_of_its_own_in_the_sitemap(self):
         self.google.page("/search/docs/fresh", "Fresh", "<p>Hello.</p>")
@@ -424,9 +437,16 @@ class IndependentCheck(Case):
             for name in ("html", "json", "xml"):
                 odd = check_copy.compare_versions(web, [], f"Allow {name} crawling", known)
                 self.assertEqual(odd, [["", name]], page)
-        fenced = "Allow ```noindex``` crawling"
-        self.assertEqual(check_copy.compare_versions(web, [], fenced, []), [["", "noindex"]])
-        self.assertEqual(check_copy.compare_versions(web, [], "Allow ```html crawling", []), [])
+        for code, odd in (
+            ("```noindex```", [["", "noindex"]]),
+            ("\n```noindex```\n", [["", "noindex"]]),
+            ("```json-ld```", [["", "json ld"]]),
+            ("```json-ld", []),
+            ("\n```html\n", []),
+        ):
+            with self.subTest(code):
+                found = check_copy.compare_versions(web, [], f"Allow {code} crawling", [])
+                self.assertEqual(found, odd)
 
     def test_a_link_to_a_missing_file_or_section(self):
         self.damage("crawling/docs/robots.md", "page-1.md#limits", "page-1.md#limit")
@@ -492,6 +512,17 @@ class Tables(Case):
         self.assertIn("/search/docs/moving: after", self.problems())
         file.write_text(text.replace("| Hyphens | Underscores |", "| Hyphens Underscores |  |"))
         self.assertIn("/search/docs/moving: after", self.problems())
+
+    def test_a_table_in_a_note(self):
+        table = "<table><tr><td>Yes</td><td></td></tr></table>"
+        self.google.page(MOVING, "Moving", f'<aside class="note">{table}</aside>')
+        self.refresh()
+        file = self.docs / "search/docs/moving.md"
+        text = file.read_text()
+        self.assertIn("> | Yes |  |", text)
+        self.assertNotIn("problem:", self.problems())
+        file.write_text(text.replace("> | Yes |  |", "> | Yes |  | wrong"))
+        self.assertIn("a damaged table row", self.problems())
 
     def test_damaged_rows_in_a_table_without_column_names(self):
         rows = "<tr><td>Hyphens</td><td>Recommended here</td></tr><tr><td>Dots</td><td>No</td></tr>"

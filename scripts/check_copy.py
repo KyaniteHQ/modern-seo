@@ -304,7 +304,8 @@ class Copy:
                 kind = "cell" if note.re is COLUMN else "shared"
                 self.tokens.append((kind, name_of(words(note[1]))))
             else:
-                (rows if bare.startswith("|") else prose).append(line)
+                self.ids.update(m[2:-1] for m in MARK.findall(line[: line.index(bare)]))
+                rows.append(bare) if bare.startswith("|") else prose.append(line)
         flush()
         if fence:
             raise ValueError("a code block is not closed")
@@ -451,8 +452,8 @@ def compare_versions(expected, form_text, markdown, known):
     """Google's web page against Google's Markdown: a cut or damaged answer shows up here."""
     markdown = re.sub(r"\A---\n.*?\n---\n", "", markdown, flags=re.S)
     markdown = re.sub(r"\A\s*# .* \| Google .*\n", "", markdown)
-    markdown = re.sub(rf"^([\s>*\d.-]*{TICK}{{3,}}).*", r"\1", markdown, flags=re.M)
-    markdown = re.sub(rf"({TICK}{{3,}})(?:html|json-ld|json|xml)\b(?!{TICK})", r"\1 ", markdown)
+    markdown = re.sub(rf"^([\s>*\d.-]*{TICK}{{3,}})[^{TICK}\n]*$", r"\1", markdown, flags=re.M)
+    markdown = re.sub(rf"({TICK}{{3,}})(?:html|json(?:-ld)?|xml)(?![\w{TICK}-])", r"\1 ", markdown)
     markdown = re.sub(r"<button\b.*?</button>", " ", markdown, flags=re.S)
     markdown = LIST_NUMBER.sub(r"\1", CALLOUT.sub("", markdown))
     markdown = re.sub(
