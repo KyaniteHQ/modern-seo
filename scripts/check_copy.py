@@ -49,7 +49,7 @@ class Article(HTMLParser):
         self.tokens, self.ids, self.depth = [], set(), 0
         self.unseen = self.found = 0
         self.code, self.code_links, self.open = None, [], []
-        self.form_text, self.tables = [], []
+        self.form_text, self.tables, self.table_count = [], [], 0
 
     def handle_starttag(self, tag, attributes):
         given = dict(attributes)
@@ -76,11 +76,14 @@ class Article(HTMLParser):
         for name in (given.get("class") or "").split():
             self.tokens += words(SIGNS.get(name))
         if tag == "table":
-            self.tables.append(Table())
+            self.table_count += 1
+            self.tables.append(Table(str(self.table_count)))
         elif tag == "tr" and self.tables:
             self.tables[-1].end_row(self.tokens)
         elif tag in ("td", "th") and self.tables:
             self.tables[-1].cells.append((len(self.tokens), tag, given))
+        if tag in ("br", "img") or (tag == "code" and not self.in_code(1)):
+            self.tokens.append(("inline", ""))
         if tag == "pre":
             self.code, self.code_links = [], []
         elif tag == "br" and self.code is not None:
@@ -93,6 +96,9 @@ class Article(HTMLParser):
         elif tag == "a" and "href" in given:
             target = self.lead(given["href"])
             (self.tokens if self.code is None else self.code_links).append(("link", target))
+
+    def in_code(self, ignored=0):
+        return any(name == "code" for name, *_ in self.open[: len(self.open) - ignored])
 
     def lead(self, address):
         return self.addresses.lead(self.page, address)
@@ -130,8 +136,10 @@ class Article(HTMLParser):
         if self.depth and not self.unseen:
             if self.code is not None:
                 self.code.append(data)
-            elif any(name == "code" for name, *_ in self.open):
-                self.tokens += [("inline", data)] if data.strip() else []
+            elif self.in_code() and self.tokens[-1][0] == "inline":
+                self.tokens[-1] = ("inline", self.tokens[-1][1] + data)
+            elif self.in_code():
+                self.tokens.append(("inline", data))
             else:
                 self.tokens += words(data)
 
@@ -139,7 +147,8 @@ class Article(HTMLParser):
 class Table:
     """Puts a token with the column's name before each cell, and one for each cell from above."""
 
-    def __init__(self):
+    def __init__(self, number):
+        self.number = number
         self.cells, self.names, self.filled = [], {}, {}
 
     def end_row(self, tokens):
@@ -154,14 +163,18 @@ class Table:
             columns.append(mine[0])
             taken |= dict.fromkeys(mine, down)
         starts = [start for start, _, _ in self.cells]
-        parts = [tokens[a:b] for a, b in zip(starts, [*starts[1:], len(tokens)])]
+        parts = [
+            [token for token in tokens[a:b] if token != ("inline", "")]
+            for a, b in zip(starts, [*starts[1:], len(tokens)])
+        ]
         if all(tag == "th" for _, tag, _ in self.cells):
             if sum(map(bool, parts)) > 1:
                 self.names = {c: name_of(part) for c, part in zip(columns, parts)}
         elif any(parts):
             for start, column, part in reversed(list(zip(starts, columns, parts))):
-                if part and self.names.get(column):
-                    tokens.insert(start, ("cell", self.names[column]))
+                name = self.names.get(column)
+                if part:
+                    tokens.insert(start, ("cell", name) if name else ("unnamed", self.number))
             tokens[starts[0] : starts[0]] = [("shared", self.names[c]) for c in shared]
         self.filled = {c: left - 1 for c, left in (self.filled | taken).items() if left > 1}
         self.cells = []
@@ -189,13 +202,19 @@ def same_form(address):
 
 
 def exact(tokens):
-    """Joins neighbouring pieces of code in a line, because tags may split them differently."""
-    out = []
-    for kind, value in tokens:
-        if kind == "inline":
-            value = "".join(value.split())
-            if out and out[-1][0] == "inline":
-                value = out.pop()[1] + value
+    tokens = [(k, " ".join(v.split()) if k == "inline" else v) for k, v in tokens]
+    return [token for token in tokens if token != ("inline", "")]
+
+
+def with_cells_as_in(found, expected):
+    """A cell without a column name is marked in the copy only where the table has "|" signs."""
+    out, marked = [], {}
+    for kind, value in expected:
+        if kind == "unnamed":
+            at = len(out)
+            if not marked.setdefault(value, found[at : at + 1] == [("unnamed", "")]):
+                continue
+            value = ""
         out.append((kind, value))
     return out
 
@@ -288,17 +307,21 @@ class Copy:
             raise ValueError("a code block is not closed")
 
     def table(self, rows):
-        names = []
+        names, width = [], 0
         for number, row in enumerate(rows):
             cells = [c.replace("\\|", "|") for c in re.split(r"(?<!\\)\|", row.strip())[1:-1]]
+            width = width or len(cells)
+            if len(cells) != width or (number == 1) != all(c == " --- " for c in cells):
+                raise ValueError(f"a damaged table row: {row[:80]}")
             if number == 1:
                 continue
             starts = []
             for column, cell in enumerate(cells):
                 starts.append(len(self.tokens))
                 self.prose(cell)
-                if names and names[column] and len(self.tokens) > starts[-1]:
-                    self.tokens.insert(starts[-1], ("cell", names[column]))
+                if number and len(self.tokens) > starts[-1]:
+                    name = names[column] if names else ""
+                    self.tokens.insert(starts[-1], ("cell", name) if name else ("unnamed", ""))
             if number == 0:
                 ends = [*starts[1:], len(self.tokens)]
                 names = [name_of(self.tokens[a:b]) for a, b in zip(starts, ends)]
@@ -401,10 +424,10 @@ def check_files(folder):
 
 def listed_pages(capture):
     """The rule of the page list, written a second time."""
-    text = (capture / "sitemap.xml").read_text() + (capture / "menus.html").read_text()
+    menus = re.findall(r'href="\s*([^"<]+)', (capture / "menus.html").read_text())
     found = {"/search/updates"}
-    for address in re.findall(r"""(?:<loc>|href=")\s*([^"<]+)""", text):
-        address = html.unescape(address.strip())
+    for address in [*map(html.unescape, menus), *(capture / "sitemap.txt").read_text().split("\n")]:
+        address = address.strip()
         path = re.sub(r"[?#].*", "", address.removeprefix(SITE)).rstrip("/")
         if "hl=" in address or re.search(r"\.\w+$", path):
             continue
@@ -418,6 +441,7 @@ def compare_versions(expected, form_text, markdown, known):
     markdown = re.sub(r"\A---\n.*?\n---\n", "", markdown, flags=re.S)
     markdown = re.sub(r"\A\s*# .* \| Google .*\n", "", markdown)
     markdown = re.sub(rf"^([\s>*\d.-]*{TICK}{{3,}}).*", r"\1", markdown, flags=re.M)
+    markdown = re.sub(rf"({TICK}{{3,}})[\w+-]+", r"\1 ", markdown)
     markdown = re.sub(r"<button\b.*?</button>", " ", markdown, flags=re.S)
     markdown = LIST_NUMBER.sub(r"\1", CALLOUT.sub("", markdown))
     markdown = re.sub(
@@ -459,12 +483,8 @@ def check_against_google(folder, capture, copies):
     addresses = Addresses(record)
     listed = listed_pages(capture)
     counts = json.loads((capture / "sitemap-parts.json").read_text())
-    named = re.findall(r"<loc>\s*(.*?)\s*</loc>", (capture / "sitemap-index.xml").read_text())
-    problems += [
-        f"{part}: this part of the sitemap was not read"
-        for part in map(html.unescape, named)
-        if not counts.get(part)
-    ]
+    if not counts or not all(counts.values()):
+        problems.append("a part of the sitemap was not read")
     here = {"/" + name.removesuffix(".md") for name in copies}
     problems += [f"{p}: missing from the copy" for p in sorted((listed & addresses.pages) - here)]
     unknown = {p for p in listed if p not in addresses.redirects}
@@ -492,7 +512,8 @@ def check_against_google(folder, capture, copies):
         copy = copies[f"{page[1:]}.md"]
         if article.found != 1:
             problems.append(f"{page}: {article.found} articles on Google's page")
-        expected, found = exact(map(without_dead_section, article.tokens)), exact(copy.tokens)
+        found = exact(copy.tokens)
+        expected = with_cells_as_in(found, exact(map(without_dead_section, article.tokens)))
         if expected != found:
             problems.append(f"{page}: {explain(expected, found)}")
         markdown = (capture / "md" / f"{page[1:]}.md").read_text()

@@ -70,7 +70,7 @@
   ],
   "facts": [
    "Each version lists itself as well as all other versions.",
-   "If two pages don't both point to each other, the annotations are ignored (links must be mutual).",
+   "The links must be mutual: annotations between two pages that don't both point to each other are ignored.",
    "The URLs must be fully qualified, including http or https."
   ],
   "forbidden": [

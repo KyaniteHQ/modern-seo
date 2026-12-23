@@ -272,7 +272,11 @@ class Damage(Case):
     def test_a_part_of_the_sitemap_that_is_missing_or_cut_off(self):
         get = self.google.get
         part = f"{SITE}/sitemap_1.xml"
-        for answer in ((404, part, b""), (200, part, b"<urlset><loc>")):
+        for answer in (
+            (404, part, b""),
+            (200, part, b"<urlset><loc>/x</loc>"),
+            (200, part, b"<urlset><loc>/x</loc><loc><![CDATA[/y]]></loc></urlset>"),
+        ):
 
             def with_second_part(url, answer=answer):
                 status, final, body = get(url)
@@ -282,7 +286,24 @@ class Damage(Case):
                 return status, final, body.replace(b"</sitemapindex>", more)
 
             self.google.get = with_second_part
-            self.assert_stops("sitemap_1.xml: HTTP .* not a whole urlset file")
+            self.assert_stops("sitemap_1.xml: (HTTP 404|not a whole urlset file)")
+
+    def test_an_address_on_a_line_of_its_own_in_the_sitemap(self):
+        self.google.page("/search/docs/fresh", "Fresh", "<p>Hello.</p>")
+        get = self.google.get
+        address = f"{SITE}/search/docs/fresh"
+
+        def with_line_breaks(url):
+            status, final, body = get(url)
+            return (
+                status,
+                final,
+                body.replace(f">{address}<".encode(), f">\n {address}\n<".encode()),
+            )
+
+        self.google.get = with_line_breaks
+        self.refresh()
+        self.assertIn("search/docs/fresh.md", self.files())
 
     def test_saved_answers_that_are_older_than_the_copy(self):
         self.google.page("/search/docs/fresh", "Fresh", "<p>Hello.</p>")
@@ -366,9 +387,11 @@ class IndependentCheck(Case):
 
     def test_another_letter_case_or_sign_in_code_within_a_line(self):
         self.damage("crawling/docs/robots.md", "`Disallow: /`", "`disallow: /`")
-        self.assert_found("Google has '<inline Disallow:/>")
-        self.damage("crawling/docs/robots.md", "`disallow: /`", "`Disallow:`")
-        self.assert_found("Google has '<inline Disallow:/>")
+        self.assert_found("Google has '<inline Disallow: />")
+        for damaged in ("`Disallow:`", "`Disallow:/`"):
+            self.damage("crawling/docs/robots.md", "`disallow: /`", damaged)
+            self.assert_found("Google has '<inline Disallow: />")
+            self.damage("crawling/docs/robots.md", damaged, "`disallow: /`")
 
     def test_an_address_that_only_looks_the_same(self):
         file = self.docs / "search/docs/moving.md"
@@ -385,15 +408,15 @@ class IndependentCheck(Case):
             self.assertIn(f"<link https://example.org/{address}>", self.problems(answers)[1])
 
     def test_a_part_of_the_sitemap_that_was_not_read(self):
-        (self.place / "answers-1/sitemap-parts.json").write_text("{}")
-        self.assert_found("this part of the sitemap was not read")
+        (self.place / "answers-1/sitemap-parts.json").write_text('{"a": 9, "b": 0}')
+        self.assert_found("a part of the sitemap was not read")
 
     def test_a_format_name_is_not_excused_in_a_sentence(self):
-        for name in ("html", "json", "xml"):
-            known = json.loads(check_copy.KNOWN.read_text())["*"]
-            web = [("word", "Allow"), ("word", "crawling")]
-            odd = check_copy.compare_versions(web, [], f"Allow {name} crawling", known)
-            self.assertEqual(odd, [["", name]])
+        web = [("word", "Allow"), ("word", "crawling")]
+        for page, known in json.loads(check_copy.KNOWN.read_text()).items():
+            for name in ("html", "json", "xml"):
+                odd = check_copy.compare_versions(web, [], f"Allow {name} crawling", known)
+                self.assertEqual(odd, [["", name]], page)
 
     def test_a_link_to_a_missing_file_or_section(self):
         self.damage("crawling/docs/robots.md", "page-1.md#limits", "page-1.md#limit")
@@ -459,6 +482,26 @@ class Tables(Case):
         self.assertIn("/search/docs/moving: after", self.problems())
         file.write_text(text.replace("| Hyphens | Underscores |", "| Hyphens Underscores |  |"))
         self.assertIn("/search/docs/moving: after", self.problems())
+
+    def test_damaged_rows_in_a_table_without_column_names(self):
+        rows = "<tr><td>Hyphens</td><td>Recommended here</td></tr><tr><td>Dots</td><td>No</td></tr>"
+        self.google.page(MOVING, "Moving", f"<table>{rows}</table>")
+        self.refresh()
+        file = self.docs / "search/docs/moving.md"
+        text = file.read_text()
+        self.assertNotIn("problem:", self.problems())
+        for old, new, reason in (
+            ("| --- | --- |", "| wrong | bad |", "a damaged table row"),
+            (
+                "| Hyphens | Recommended here |",
+                "| Hyphens Recommended here |",
+                "a damaged table row",
+            ),
+            ("| Hyphens | Recommended here |", "| Hyphens Recommended | here |", "moving: after"),
+        ):
+            self.assertIn(old, text)
+            file.write_text(text.replace(old, new))
+            self.assertIn(reason, self.problems())
 
     def problems(self):
         with contextlib.redirect_stdout(io.StringIO()) as out:

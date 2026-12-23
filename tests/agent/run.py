@@ -4,7 +4,7 @@ run.py QUESTIONS.json OUT --model MODEL [--agent codex] [--repeat 3] [--only ID,
 
 Each question goes to a fresh agent in an empty folder, without web access. Finished runs in OUT
 are kept. The script checks that the answer names an accepted file and quotes it, and that the
-quoted words were in what the agent read during the run. Whether the facts are right needs a reader:
+agent read the quoted words in that file during the run. Whether the facts are right needs a reader:
 compare the printed answers with "facts" and "forbidden" in the questions file.
 """
 
@@ -58,25 +58,44 @@ def ask(question, target, agent, model):
 
 
 def answer_in(target):
-    """The final answer, and the text that the agent's tools gave it."""
-    answer, read = "", []
+    """The final answer, and each tool request with the lines that came back."""
+    answer, asked, read = "", {}, []
     for line in target.read_text().splitlines():
         try:
             event = json.loads(line)
         except ValueError:
             continue
         item = event.get("item") or {}
-        if event.get("type") == "user" and isinstance(event["message"]["content"], list):
-            for part in event["message"]["content"]:
-                if part["type"] == "tool_result":
-                    read.append(json.dumps(part.get("content"), ensure_ascii=False))
+        if event.get("type") in ("assistant", "user"):
+            parts = event["message"]["content"]
+            for part in parts if isinstance(parts, list) else []:
+                if part["type"] == "tool_use":
+                    asked[part["id"]] = json.dumps(part["input"])
+                elif part["type"] == "tool_result":
+                    read.append((asked.get(part["tool_use_id"], ""), text_of(part["content"])))
         elif event.get("type") == "result":
             answer = event.get("result") or ""
         elif event.get("type") == "item.completed" and item.get("type") == "command_execution":
-            read.append(item.get("aggregated_output") or "")
+            read.append((item["command"], item.get("aggregated_output") or ""))
         elif event.get("type") == "item.completed" and item.get("type") == "agent_message":
             answer = item["text"]
-    return answer, "\n".join(read).replace("\\n", "\n").replace('\\"', '"')
+    return answer, read
+
+
+def text_of(content):
+    if isinstance(content, str):
+        return content
+    return "\n".join(part.get("text", "") for part in content or [])
+
+
+def was_read(quote, name, read):
+    """Whether a tool returned the quote from this file, which the request or the line names."""
+    whole = re.compile(rf"(?<![\w-]){re.escape(Path(name).name)}")
+    return any(
+        quote in bare(line) and (whole.search(request) or whole.search(line.partition(":")[0]))
+        for request, output in read
+        for line in output.splitlines()
+    )
 
 
 def bare(text):
@@ -104,11 +123,11 @@ def problems(question, target):
     if not named:
         return ["names no accepted file"]
     quotes = [q for q in quotes_in(answer) if len(q.split()) >= 5]
-    true = [q for q in quotes for f in named if q in bare(file_of(f).read_text())]
+    true = [(q, f) for q in quotes for f in named if q in bare(file_of(f).read_text())]
     if not true:
         return ["no quote from the file it names"]
-    if not any(q in bare(read) for q in true):
-        return ["the quoted words were not in what it read"]
+    if not any(was_read(q, f, read) for q, f in true):
+        return ["did not read the quoted words in that file"]
     return []
 
 

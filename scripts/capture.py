@@ -57,15 +57,6 @@ def request(url, attempts=4):
     raise CaptureError(f"{url}: {failure}")
 
 
-def pages_in_sitemap(text):
-    found = set()
-    for address in re.findall(r"<loc>\s*(.*?)\s*</loc>", text):
-        path = path_of(html.unescape(address))
-        if path and in_scope(path):
-            found.add(path)
-    return found
-
-
 def pages_in_menu(text):
     found = set()
     for address in re.findall(r'href="([^"]+)"', text):
@@ -75,33 +66,39 @@ def pages_in_menu(text):
     return found
 
 
-def whole(url, element, get):
-    """The text of a list of pages. A part that is missing or cut off would hide new pages."""
+def body_of(url, get):
     status, _, body = get(url)
-    text = body.decode()
-    if status != 200 or f"<{element}" not in text or not text.rstrip().endswith(f"</{element}>"):
-        raise CaptureError(f"{url}: HTTP {status}, not a whole {element} file")
-    return text
+    if status != 200:
+        raise CaptureError(f"{url}: HTTP {status}")
+    return body.decode()
+
+
+def addresses_in(url, element, get, containing=""):
+    """The addresses in a sitemap file, and how many it has. Stops when it can't read all of them."""
+    text = body_of(url, get)
+    found = re.findall(r"<loc>([^<]*)</loc>", text)
+    whole = f"<{element}" in text and text.rstrip().endswith(f"</{element}>")
+    if not whole or not found or len(found) != text.count("<loc"):
+        raise CaptureError(f"{url}: not a whole {element} file")
+    return [html.unescape(a).strip() for a in found if containing in a], len(found)
 
 
 def list_pages(get=request):
     """Returns the pages of the sitemap, those of the side menus, and the raw answers behind them."""
-    index = whole(SITEMAP, "sitemapindex", get)
-    parts = [html.unescape(url) for url in re.findall(r"<loc>\s*(.*?)\s*</loc>", index)]
-    with ThreadPoolExecutor(8) as pool:
-        texts = list(pool.map(lambda url: whole(url, "urlset", get), parts))
-    lines = [m for text in texts for m in re.findall(r"<loc>.*?/docs.*?</loc>", text)]
-    menus = [whole(ORIGIN + path, "html", get) for path in MENU_PAGES]
-    sitemap = pages_in_sitemap("\n".join(lines))
-    menu = set().union(*map(pages_in_menu, menus))
+    parts, _ = addresses_in(SITEMAP, "sitemapindex", get)
+    with ThreadPoolExecutor(4) as pool:
+        read = list(pool.map(lambda url: addresses_in(url, "urlset", get, "/docs"), parts))
+    found = [address for addresses, _ in read for address in addresses]
+    menus = "\n".join(body_of(ORIGIN + path, get) for path in MENU_PAGES)
+    sitemap = {path for path in map(path_of, found) if path and in_scope(path)}
+    menu = pages_in_menu(menus)
     if not sitemap or not menu:
         raise CaptureError("the sitemap or the side menus list no documentation page")
-    counts = {url: text.count("<loc>") for url, text in zip(parts, texts)}
+    counts = {url: count for url, (_, count) in zip(parts, read)}
     raw = {
-        "sitemap-index.xml": index,
+        "sitemap.txt": "\n".join(found),
         "sitemap-parts.json": json.dumps(counts, indent=1),
-        "sitemap.xml": "\n".join(lines),
-        "menus.html": "\n".join(menus),
+        "menus.html": menus,
     }
     return sitemap, menu, raw
 
