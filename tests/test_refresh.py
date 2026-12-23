@@ -441,6 +441,7 @@ class IndependentCheck(Case):
             ("```noindex```", [["", "noindex"]]),
             ("\n```noindex```\n", [["", "noindex"]]),
             ("```json-ld```", [["", "json ld"]]),
+            ("\n```xml:lang```\n", [["", "xml lang"]]),
             ("```json-ld", []),
             ("\n```html\n", []),
         ):

@@ -1,6 +1,6 @@
 # Results of version 3.0.0
 
-Run on 2026-12-23 and 2026-12-24. Each question went once to a fresh agent without web access. Another agent graded all answers to a question together, shuffled and without the names of the versions. It counted the facts of the answer key and the forbidden claims.
+Run on 2026-12-23 and 2026-12-24. Each question went to a fresh agent without web access. The tables count one run for each question; repeats and the first round are listed below them. Another agent graded all answers to a question together, shuffled and without the names of the versions. It counted the facts of the answer key and the forbidden claims.
 
 ## Questions
 
@@ -31,7 +31,7 @@ What failed or needs care:
 - **`google-extended` on GPT-6.3 Astra.** All answers were right about rankings and quoted the docs, but none named the Search Console setting that controls AI Overviews, which the key asks for. The first run and three repeats failed on this point.
 - **The first round, before the last change to the skill text,** had 26 facts on Sonnet 5.6 (`javascript`: rendering is a separate step), 27 on Opus 5.6 and 25 on GPT-6.3 Astra (`google-extended`, and `javascript`: rendering on the server is still a good idea). The skill then got the sentence about conditions and recommendations.
 - **The gap to the other versions is small.** Current models know most of these facts. The clear difference is the source: with 3.0.0 every answer has a quote that a script found in the local file.
-- **The skill does not read less than an agent with the bare docs folder.** Sonnet 5.6 read about 20,100 characters per question with the skill and 19,000 with the folder alone (24,900 and 25,500 for the second set). The skill's own text comes on top.
+- **With the skill an agent reads about as much as with the bare docs folder, not less.** Sonnet 5.6 read about 20,100 characters per question with the skill and 19,000 with the folder alone. In the second set it was 24,900 and 25,500. The skill's own text of 9,700 characters comes on top.
 - **The key changed after the first round:** `gen-ai-controls.md` became an accepted file for `google-extended`, and two facts of `hreflang` now follow Google's wording on http and on pairs of links.
 
 ## Start

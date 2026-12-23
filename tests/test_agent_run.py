@@ -53,7 +53,8 @@ class SourceCheck(unittest.TestCase):
         )
         answer = f"None. {ARTICLE}:\n> {shared}"
         wrong = ["did not read the quoted words in that file"]
-        for request in ("grep word organization.md article.md", "grep word org*.md article.md"):
+        for files in ("organization.md", "org*.md", "org*", "organi?ation.md", "organi[z]ation.md"):
+            request = f"grep word {files} article.md"
             for output, expected in (
                 (f"organization.md:199:{shared}", wrong),
                 (f"organization.md:{shared}", wrong),

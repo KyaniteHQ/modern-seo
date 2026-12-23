@@ -97,10 +97,11 @@ def leads_to(label, name):
 def was_read(quote, name, read):
     """Whether a tool returned the quote from this file, which the line or else the request names."""
     for request, output in read:
-        asked = re.findall(r"[\w./*-]+\.md\b", request)
+        # File names, and anything with a wildcard, which can stand for more files.
+        asked = re.findall(r"[\w./-]+\.md\b|[\w./*?\[\]-]*[*?\[][\w./*?\[\]-]*", request)
         same = [a for a in asked if Path(a).name == Path(name).name]
-        others = {file for a in set(asked) - set(same) for file in SKILL.rglob(Path(a).name)}
-        clear = same and not any(quote in bare(file.read_text()) for file in others)
+        others = {f for a in set(asked) - set(same) for f in SKILL.rglob(Path(a).name or "*")}
+        clear = same and not any(quote in bare(f.read_text()) for f in others if f.is_file())
         for line in output.splitlines():
             label = re.match(r"(\S+\.md)[:-]", line)
             if quote in bare(line) and (leads_to(label[1], name) if label else clear):

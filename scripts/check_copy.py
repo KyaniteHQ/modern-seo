@@ -453,7 +453,7 @@ def compare_versions(expected, form_text, markdown, known):
     markdown = re.sub(r"\A---\n.*?\n---\n", "", markdown, flags=re.S)
     markdown = re.sub(r"\A\s*# .* \| Google .*\n", "", markdown)
     markdown = re.sub(rf"^([\s>*\d.-]*{TICK}{{3,}})[^{TICK}\n]*$", r"\1", markdown, flags=re.M)
-    markdown = re.sub(rf"({TICK}{{3,}})(?:html|json(?:-ld)?|xml)(?![\w{TICK}-])", r"\1 ", markdown)
+    markdown = re.sub(rf"({TICK}{{3,}})(?:html|json(?:-ld)?|xml)(?!\S)", r"\1 ", markdown)
     markdown = re.sub(r"<button\b.*?</button>", " ", markdown, flags=re.S)
     markdown = LIST_NUMBER.sub(r"\1", CALLOUT.sub("", markdown))
     markdown = re.sub(
