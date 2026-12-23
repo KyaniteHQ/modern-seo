@@ -169,6 +169,18 @@ class Propose(unittest.TestCase):
             self.assertIn("A person added commits", run.stdout)
             self.assertEqual((self.tip(), self.pulls()), before)
 
+    def test_a_persons_change_to_the_bots_commit_is_left_alone(self):
+        self.good(self.week("2026-01-12", "New text."))
+        self.git(self.person, "fetch", "--quiet", "origin")
+        self.git(self.person, "checkout", "--quiet", "-b", "mine", f"origin/{BRANCH}")
+        (self.person / DOCS / "page.md").write_text("Corrected by hand.\n")
+        self.git(self.person, "commit", "--quiet", "--all", "--amend", "--no-edit")
+        self.git(self.person, "push", "--quiet", "--force", "origin", f"HEAD:{BRANCH}")
+        for date, text in (("2026-01-19", "Newer text."), ("2026-01-26", None)):
+            self.assertEqual(self.week(date, text).returncode, 1)
+            self.assertEqual(self.proposed(), "Corrected by hand.")
+            self.assertEqual(self.pulls()[0]["state"], "open")
+
     def test_a_branch_left_over_from_a_merge_is_reused(self):
         self.good(self.week("2026-01-12", "New text."))
         self.write(self.person, "New text.", "3.0.1", "2026-01-12")

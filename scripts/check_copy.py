@@ -13,16 +13,23 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urljoin
+from urllib.parse import quote, unquote, urljoin
 
 SITE = "https://developers.google.com"
 TICK = "`"
 WORD = re.compile(r"[^\W_]+|[✓✗]")
 SIGNS = {"compare-yes": "✓", "compare-no": "✗"}
 LIST_NUMBER = re.compile(r"^([ >]*(?:- +)*)(?:\d+\. +)+", re.M)
-LINE_BREAK = re.compile(f"({TICK}+[^{TICK}]*{TICK}+)|<br>")
 CALLOUT = re.compile(r"\[!(?:NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]")
 MARK = re.compile(r"\{#[^\s{}]+\}")
+# Everything in a line of the copy that is not plain text.
+INLINE = re.compile(
+    rf"(?<!{TICK})(?P<ticks>{TICK}+)(?!{TICK})(?P<code>.*?)(?<!{TICK})(?P=ticks)(?!{TICK})"
+    rf"|{MARK.pattern}|{CALLOUT.pattern}|<br>|(?P<open>!?\[)|(?P<close>\])(?:\((?P<to>[^()\s]*)\))?",
+    re.DOTALL,
+)
+COLUMN = re.compile(r"<!-- column: (.*) -->")
+SHARED = re.compile(r"<!-- (.*): as in the row above -->")
 UNSEEN = set(
     "script style button form input textarea select label template noscript devsite-feedback "
     "devsite-hats-survey devsite-dynamic-content "
@@ -34,7 +41,7 @@ KNOWN = Path(__file__).with_name("known_differences.json")
 
 
 class Article(HTMLParser):
-    """The article as a flat list: words, code blocks, and where links and images stand."""
+    """The article as a flat list: words, code, table cells, and where links and images stand."""
 
     def __init__(self, page, addresses):
         super().__init__(convert_charrefs=True)
@@ -42,7 +49,7 @@ class Article(HTMLParser):
         self.tokens, self.ids, self.depth = [], set(), 0
         self.unseen = self.found = 0
         self.code, self.code_links, self.open = None, [], []
-        self.form_text = []
+        self.form_text, self.tables = [], []
 
     def handle_starttag(self, tag, attributes):
         given = dict(attributes)
@@ -68,6 +75,12 @@ class Article(HTMLParser):
                 return
         for name in (given.get("class") or "").split():
             self.tokens += words(SIGNS.get(name))
+        if tag == "table":
+            self.tables.append(Table())
+        elif tag == "tr" and self.tables:
+            self.tables[-1].end_row(self.tokens)
+        elif tag in ("td", "th") and self.tables:
+            self.tables[-1].cells.append((len(self.tokens), tag, given))
         if tag == "pre":
             self.code, self.code_links = [], []
         elif tag == "br" and self.code is not None:
@@ -98,8 +111,15 @@ class Article(HTMLParser):
         while name != tag:
             name, is_link, hides = self.open.pop()
             self.unseen -= hides
+            if name in ("tr", "table") and self.tables and not self.unseen:
+                self.tables[-1].end_row(self.tokens)
+                if name == "table":
+                    self.tables.pop()
             if name == "pre" and self.code is not None:
-                self.tokens += [("code", squeeze("".join(self.code))), *self.code_links]
+                self.tokens += [
+                    ("code", code_lines("".join(self.code).split("\n"))),
+                    *self.code_links,
+                ]
                 self.code = None
             elif is_link and self.code is None:
                 self.tokens.append(("end", ""))
@@ -108,18 +128,76 @@ class Article(HTMLParser):
         if self.open and self.open[-1][0] == "textarea":
             self.form_text += words(data)
         if self.depth and not self.unseen:
-            if self.code is None:
-                self.tokens += words(data)
-            else:
+            if self.code is not None:
                 self.code.append(data)
+            elif any(name == "code" for name, *_ in self.open):
+                self.tokens += [("inline", data)] if data.strip() else []
+            else:
+                self.tokens += words(data)
+
+
+class Table:
+    """Puts a token with the column's name before each cell, and one for each cell from above."""
+
+    def __init__(self):
+        self.cells, self.names, self.filled = [], {}, {}
+
+    def end_row(self, tokens):
+        if not self.cells:
+            return
+        shared = sorted(column for column in self.filled if self.names.get(column))
+        free = (n for n in range(1000) if n not in self.filled)
+        taken, columns = {}, []
+        for _, _, given in self.cells:
+            across, down = (int(given.get(way) or 1) for way in ("colspan", "rowspan"))
+            mine = [next(free) for _ in range(across)]
+            columns.append(mine[0])
+            taken |= dict.fromkeys(mine, down)
+        starts = [start for start, _, _ in self.cells]
+        parts = [tokens[a:b] for a, b in zip(starts, [*starts[1:], len(tokens)])]
+        if all(tag == "th" for _, tag, _ in self.cells):
+            if sum(map(bool, parts)) > 1:
+                self.names = {c: name_of(part) for c, part in zip(columns, parts)}
+        elif any(parts):
+            for start, column, part in reversed(list(zip(starts, columns, parts))):
+                if part and self.names.get(column):
+                    tokens.insert(start, ("cell", self.names[column]))
+            tokens[starts[0] : starts[0]] = [("shared", self.names[c]) for c in shared]
+        self.filled = {c: left - 1 for c, left in (self.filled | taken).items() if left > 1}
+        self.cells = []
+
+
+def name_of(tokens):
+    return " ".join(w for k, v in tokens if k in ("word", "inline") for w in WORD.findall(v))
 
 
 def words(text):
-    return [("word", w.lower()) for w in WORD.findall(text or "")]
+    return [("word", w) for w in WORD.findall(text or "")]
 
 
-def squeeze(text):
-    return re.sub(r"\s+", " ", text).strip()
+def code_lines(lines):
+    return "\n".join(line.rstrip() for line in lines).strip("\n")
+
+
+def same_form(address):
+    """One spelling for each address. Escapes that change the meaning, such as %2F, stay."""
+    address = quote(address, safe="%/:?#[]@!$&'*+,;=~")
+    plain = lambda m: chr(int(m[1], 16)) if re.match(r"[\w.~-]", chr(int(m[1], 16)), re.A) else m[0]
+    return re.sub(
+        "%([0-9A-Fa-f]{2})", lambda m: plain(m).upper() if plain(m) == m[0] else plain(m), address
+    )
+
+
+def exact(tokens):
+    """Joins neighbouring pieces of code in a line, because tags may split them differently."""
+    out = []
+    for kind, value in tokens:
+        if kind == "inline":
+            value = "".join(value.split())
+            if out and out[-1][0] == "inline":
+                value = out.pop()[1] + value
+        out.append((kind, value))
+    return out
 
 
 class Addresses:
@@ -135,16 +213,16 @@ class Addresses:
     def lead(self, page, address):
         address = urljoin(SITE + page, address.strip())
         if not re.match(r"https?://developers\.google\.com(?![\w.-])", address):
-            return unquote(address)
+            return same_form(address)
         address = re.sub(r"^http:", "https:", address)
         rest, _, section = address.partition("#")
         if "hl=" in rest:
-            return unquote(address)
+            return same_form(address)
         path = rest.partition("?")[0][len(SITE) :].rstrip("/")
         final, _, landed = self.redirects.get(path, "").partition("#")
         if final[len(SITE) :] in self.pages:
             rest, section = final, landed or section
-        return unquote(rest + ("#" + section if section else ""))
+        return same_form(rest + ("#" + section if section else ""))
 
 
 class Copy:
@@ -169,46 +247,78 @@ class Copy:
         self.read()
 
     def read(self):
-        prose, fence, code, quoted = [], "", [], False
+        prose, rows, fence, code, indent = [], [], "", [], 0
+
+        def flush():
+            self.prose("\n".join(prose))
+            self.table(rows)
+            prose.clear()
+            rows.clear()
+
         for line in self.body.split("\n"):
             bare = re.sub(r"^[\s>]*(?:(?:[-*]|\d+\.) )*(?:\{#\S+\} ?)*", "", line)
             opened = re.match(TICK + "{3,}", bare)
+            note = COLUMN.fullmatch(bare) or SHARED.fullmatch(bare)
             if fence:
-                if bare.strip() == fence:
-                    self.tokens.append(("code", squeeze("\n".join(code))))
+                if line[indent:].strip() == fence:
+                    self.tokens.append(("code", code_lines(code)))
                     fence = ""
                 else:
-                    code.append(re.sub(r"^\s*(> ?)+", "", line) if quoted else line)
-            elif opened:
-                self.prose("\n".join(prose))
-                prose, code, fence, quoted = [], [], opened[0], bool(re.match(r"\s*>", line))
+                    code.append(line[indent:])
+                continue
+            if bool(rows) != bare.startswith("|"):
+                flush()
+            if opened:
+                flush()
+                code, fence, indent = [], opened[0], line.index(opened[0])
             elif bare.startswith("<!-- links in this code: "):
-                self.prose("\n".join(prose))
-                prose, before = [], len(self.tokens)
+                flush()
+                before = len(self.tokens)
                 self.prose(bare[25:-4])
-                kept = [t for t in self.tokens[before:] if t[0] == "link"]
-                self.tokens[before:] = kept
-            elif not re.fullmatch(r"<!-- (?:column: .*|.*: as in the row above) -->", bare):
-                prose.append(line)
-        self.prose("\n".join(prose))
+                self.tokens[before:] = [t for t in self.tokens[before:] if t[0] == "link"]
+            elif note:
+                flush()
+                self.ids.update(m[2:-1] for m in MARK.findall(line))
+                kind = "cell" if note.re is COLUMN else "shared"
+                self.tokens.append((kind, name_of(words(note[1]))))
+            else:
+                (rows if bare.startswith("|") else prose).append(line)
+        flush()
         if fence:
             raise ValueError("a code block is not closed")
 
+    def table(self, rows):
+        names = []
+        for number, row in enumerate(rows):
+            cells = [c.replace("\\|", "|") for c in re.split(r"(?<!\\)\|", row.strip())[1:-1]]
+            if number == 1:
+                continue
+            starts = []
+            for column, cell in enumerate(cells):
+                starts.append(len(self.tokens))
+                self.prose(cell)
+                if names and names[column] and len(self.tokens) > starts[-1]:
+                    self.tokens.insert(starts[-1], ("cell", names[column]))
+            if number == 0:
+                ends = [*starts[1:], len(self.tokens)]
+                names = [name_of(self.tokens[a:b]) for a, b in zip(starts, ends)]
+                names = names if sum(map(bool, names)) > 1 else []
+
     def prose(self, text):
-        self.ids.update(m[2:-1] for m in MARK.findall(text))
-        text = LIST_NUMBER.sub(r"\1", MARK.sub(" ", text))
-        text = LINE_BREAK.sub(lambda m: m[1] or " ", text)
-        text = CALLOUT.sub("", text)
-        opened, at = [], 0
-        for part in re.finditer(r"!?\[|\](?:\(([^()\s]*)\))?", text):
+        text, opened, at = LIST_NUMBER.sub(r"\1", text), [], 0
+        for part in INLINE.finditer(text):
             self.tokens += words(text[at : part.start()])
             at = part.end()
-            if part[0] in ("[", "!["):
+            if part["ticks"]:
+                self.tokens.append(("inline", part["code"]))
+            elif part[0].startswith("{#"):
+                self.ids.add(part[0][2:-1])
+            elif part["open"]:
                 opened.append((part[0], len(self.tokens)))
-            elif opened:
+            elif part["close"] and opened:
                 kind, place = opened.pop()
-                if part[1] is not None:
-                    target = self.lead(part[1])
+                if part["to"] is not None:
+                    target = self.lead(part["to"])
                     self.tokens.insert(place, ("link" if kind == "[" else "image", target))
                     if kind == "[":
                         self.tokens.append(("end", ""))
@@ -216,7 +326,7 @@ class Copy:
 
     def lead(self, address):
         if re.match(r"[a-z][a-z0-9+.-]*:", address):
-            return unquote(address)
+            return same_form(address)
         self.links.append(address)
         name, _, section = address.partition("#")
         path = (
@@ -228,7 +338,7 @@ class Copy:
             local = path.relative_to(self.folder.resolve() if name else self.folder)
         except ValueError:
             return address
-        return unquote(f"{SITE}/{local.with_suffix('')}" + (f"#{section}" if section else ""))
+        return same_form(f"{SITE}/{local.with_suffix('')}" + (f"#{section}" if section else ""))
 
 
 def explain(expected, found):
@@ -318,9 +428,10 @@ def compare_versions(expected, form_text, markdown, known):
     for kind, value in expected:
         if value in SIGNS.values():
             continue
-        ours += [value] if kind == "word" else WORD.findall(value.lower()) if kind == "code" else []
+        if kind in ("word", "inline", "code"):
+            ours += WORD.findall(value.lower())
     theirs = [w.lower() for w in WORD.findall(markdown)]
-    form = [value for _, value in form_text]
+    form = [value.lower() for _, value in form_text]
     runs = {tuple(text[i : i + 4]) for text in (ours, form) for i in range(len(text))}
 
     def repeated(text):
@@ -347,6 +458,13 @@ def check_against_google(folder, capture, copies):
     known = json.loads(KNOWN.read_text()) if KNOWN.exists() else {}
     addresses = Addresses(record)
     listed = listed_pages(capture)
+    counts = json.loads((capture / "sitemap-parts.json").read_text())
+    named = re.findall(r"<loc>\s*(.*?)\s*</loc>", (capture / "sitemap-index.xml").read_text())
+    problems += [
+        f"{part}: this part of the sitemap was not read"
+        for part in map(html.unescape, named)
+        if not counts.get(part)
+    ]
     here = {"/" + name.removesuffix(".md") for name in copies}
     problems += [f"{p}: missing from the copy" for p in sorted((listed & addresses.pages) - here)]
     unknown = {p for p in listed if p not in addresses.redirects}
@@ -367,15 +485,16 @@ def check_against_google(folder, capture, copies):
     def without_dead_section(token):
         kind, value = token
         target, _, section = value.partition("#")
-        return (kind, target) if section and target in ids and section not in ids[target] else token
+        dead = section and target in ids and unquote(section) not in ids[target]
+        return (kind, target) if dead else token
 
     for page, article in articles.items():
         copy = copies[f"{page[1:]}.md"]
         if article.found != 1:
             problems.append(f"{page}: {article.found} articles on Google's page")
-        expected = [without_dead_section(token) for token in article.tokens]
-        if expected != copy.tokens:
-            problems.append(f"{page}: {explain(expected, copy.tokens)}")
+        expected, found = exact(map(without_dead_section, article.tokens)), exact(copy.tokens)
+        if expected != found:
+            problems.append(f"{page}: {explain(expected, found)}")
         markdown = (capture / "md" / f"{page[1:]}.md").read_text()
         allowed = known.get("*", []) + known.get(page, [])
         for ours, theirs in compare_versions(article.tokens, article.form_text, markdown, allowed):

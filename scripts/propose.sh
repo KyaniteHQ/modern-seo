@@ -10,7 +10,8 @@ COPY=(skills/modern-seo/google-docs .claude-plugin/plugin.json)
 old=$(git ls-remote origin "refs/heads/$BRANCH" | cut -f1)
 if [ -n "$old" ]; then
   git fetch --quiet origin "$old"
-  people=$(git log --format=%ae "HEAD..$old" | grep -cvxF "$BOT" || true)
+  # The committer too, because an amended commit keeps its author.
+  people=$(git log --format='%ae%n%ce' "HEAD..$old" | grep -cvxF "$BOT" || true)
   if [ "$people" != 0 ]; then
     echo "::error::A person added commits to $BRANCH, so it was left alone. Merge it or delete it."
     exit 1

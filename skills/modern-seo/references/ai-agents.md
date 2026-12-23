@@ -1,6 +1,6 @@
 # Websites that AI agents can use
 
-This is our own summary, not Google Search documentation. It is about agents that open a site and act for a person: compare, book, fill in a form, buy. None of it is a ranking factor in Google Search. Sources last checked: 2026-12-23. The standards here change often, so open the source before you recommend building on one.
+This is our own summary, not Google Search documentation. It is about agents that open a site and act for a person: compare, book, fill in a form, buy. The standards below are no ranking factor in Google Search. Some of the usability advice matters there too, such as a layout that stays still, see [page experience](../google-docs/search/docs/appearance/page-experience.md). Sources last checked: 2026-12-23. The standards here change often, so open the source before you recommend building on one.
 
 - [Make the site usable first](#make-the-site-usable-first)
 - [Check it](#check-it)

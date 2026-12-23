@@ -555,7 +555,7 @@ Recommended properties
     }
     ```
 
-  - parkingType
+  - `parkingType`
 
     The type of parking available on the property. Here are some suggested values:
 
@@ -590,7 +590,7 @@ Recommended properties
     }
     ```
 
-  - licenseNum
+  - `licenseNum`
 
     The license number (tourist or business) required to be shown for properties in certain regions of the world. It could be repeated and, if multiple licenses exist, we suggest adding the authority of the license as context (for example: `Paris: 123456ABC`).
 

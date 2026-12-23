@@ -3,8 +3,8 @@
 run.py QUESTIONS.json OUT --model MODEL [--agent codex] [--repeat 3] [--only ID,ID]
 
 Each question goes to a fresh agent in an empty folder, without web access. Finished runs in OUT
-are kept. The script checks that the answer names an accepted file, that the agent opened that
-file, and that a quote in the answer stands in it. Whether the facts are right needs a reader:
+are kept. The script checks that the answer names an accepted file and quotes it, and that the
+quoted words were in what the agent read during the run. Whether the facts are right needs a reader:
 compare the printed answers with "facts" and "forbidden" in the questions file.
 """
 
@@ -58,24 +58,25 @@ def ask(question, target, agent, model):
 
 
 def answer_in(target):
-    """The final answer, and everything the agent asked its tools to open."""
-    answer, asked = "", []
+    """The final answer, and the text that the agent's tools gave it."""
+    answer, read = "", []
     for line in target.read_text().splitlines():
         try:
             event = json.loads(line)
         except ValueError:
             continue
         item = event.get("item") or {}
-        if event.get("type") == "assistant":
-            parts = event["message"]["content"]
-            asked += [json.dumps(p["input"]) for p in parts if p["type"] == "tool_use"]
+        if event.get("type") == "user" and isinstance(event["message"]["content"], list):
+            for part in event["message"]["content"]:
+                if part["type"] == "tool_result":
+                    read.append(json.dumps(part.get("content"), ensure_ascii=False))
         elif event.get("type") == "result":
             answer = event.get("result") or ""
         elif event.get("type") == "item.completed" and item.get("type") == "command_execution":
-            asked.append(item["command"])
+            read.append(item.get("aggregated_output") or "")
         elif event.get("type") == "item.completed" and item.get("type") == "agent_message":
             answer = item["text"]
-    return answer, asked
+    return answer, "\n".join(read).replace("\\n", "\n").replace('\\"', '"')
 
 
 def bare(text):
@@ -96,18 +97,18 @@ def file_of(name):
 
 
 def problems(question, target):
-    answer, asked = answer_in(target)
+    answer, read = answer_in(target)
     if not answer:
         return ["no answer"]
     named = [f for f in question["files"] if f in answer or Path(f).name in answer]
     if not named:
         return ["names no accepted file"]
-    opened = [f for f in named if any(f in words or Path(f).name in words for words in asked)]
-    if not opened:
-        return ["did not open the file it names"]
     quotes = [q for q in quotes_in(answer) if len(q.split()) >= 5]
-    if not any(q in bare(file_of(f).read_text()) for f in opened for q in quotes):
-        return ["no quote from the file"]
+    true = [q for q in quotes for f in named if q in bare(file_of(f).read_text())]
+    if not true:
+        return ["no quote from the file it names"]
+    if not any(q in bare(read) for q in true):
+        return ["the quoted words were not in what it read"]
     return []
 
 

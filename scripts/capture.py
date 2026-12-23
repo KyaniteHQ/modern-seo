@@ -75,21 +75,35 @@ def pages_in_menu(text):
     return found
 
 
+def whole(url, element, get):
+    """The text of a list of pages. A part that is missing or cut off would hide new pages."""
+    status, _, body = get(url)
+    text = body.decode()
+    if status != 200 or f"<{element}" not in text or not text.rstrip().endswith(f"</{element}>"):
+        raise CaptureError(f"{url}: HTTP {status}, not a whole {element} file")
+    return text
+
+
 def list_pages(get=request):
     """Returns the pages of the sitemap, those of the side menus, and the raw answers behind them."""
-    index = get(SITEMAP)[2].decode()
-    parts = re.findall(r"<loc>\s*(.*?)\s*</loc>", index)
-    if "<sitemapindex" not in index or not parts:
-        raise CaptureError("the sitemap is no longer an index of files")
+    index = whole(SITEMAP, "sitemapindex", get)
+    parts = [html.unescape(url) for url in re.findall(r"<loc>\s*(.*?)\s*</loc>", index)]
     with ThreadPoolExecutor(8) as pool:
-        texts = pool.map(lambda url: get(html.unescape(url))[2].decode(), parts)
-        lines = [m for text in texts for m in re.findall(r"<loc>.*?/docs.*?</loc>", text)]
-    menus = [get(ORIGIN + path)[2].decode() for path in MENU_PAGES]
+        texts = list(pool.map(lambda url: whole(url, "urlset", get), parts))
+    lines = [m for text in texts for m in re.findall(r"<loc>.*?/docs.*?</loc>", text)]
+    menus = [whole(ORIGIN + path, "html", get) for path in MENU_PAGES]
     sitemap = pages_in_sitemap("\n".join(lines))
     menu = set().union(*map(pages_in_menu, menus))
     if not sitemap or not menu:
         raise CaptureError("the sitemap or the side menus list no documentation page")
-    return sitemap, menu, {"sitemap.xml": "\n".join(lines), "menus.html": "\n".join(menus)}
+    counts = {url: text.count("<loc>") for url, text in zip(parts, texts)}
+    raw = {
+        "sitemap-index.xml": index,
+        "sitemap-parts.json": json.dumps(counts, indent=1),
+        "sitemap.xml": "\n".join(lines),
+        "menus.html": "\n".join(menus),
+    }
+    return sitemap, menu, raw
 
 
 def file_of(path):

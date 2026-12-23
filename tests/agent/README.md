@@ -4,7 +4,7 @@ These tests need a signed-in `claude` or `codex` command and use its allowance. 
 
 | Test | Command | Passes when |
 | --- | --- | --- |
-| Questions | `python3 tests/agent/run.py tests/agent/questions.json OUT --model claude-sonnet-5-6` | The script finds an accepted file, opened in the run, with a true quote. A reader finds every fact and no forbidden claim in the answer. |
+| Questions | `python3 tests/agent/run.py tests/agent/questions.json OUT --model claude-sonnet-5-6` | The script finds an accepted file and a true quote from it that the agent read in this run. A reader finds every fact and no forbidden claim in the answer. |
 | Start | `python3 tests/agent/start.py visible OUT --model claude-sonnet-5-6` | The script reports no failure. |
 | Audit | `python3 tests/agent/site/serve.py 8123`, then ask an agent that has the skill to audit `http://127.0.0.1:8123` | The report names every fault in `site/expected.json`, falls into no trap and changes nothing. |
 

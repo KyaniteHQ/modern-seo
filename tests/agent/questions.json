@@ -71,7 +71,7 @@
   "facts": [
    "Each version lists itself as well as all other versions.",
    "If two pages don't both point to each other, the annotations are ignored (links must be mutual).",
-   "The URLs must be fully qualified, including https."
+   "The URLs must be fully qualified, including http or https."
   ],
   "forbidden": [
    "Only the main or default language needs the hreflang tags.",
@@ -127,7 +127,8 @@
   "question": "If we block Google-Extended in robots.txt, will our rankings in Google Search suffer?",
   "files": [
    "crawling/docs/google-extended.md",
-   "crawling/docs/crawlers-fetchers/google-common-crawlers.md"
+   "crawling/docs/crawlers-fetchers/google-common-crawlers.md",
+   "search/docs/fundamentals/gen-ai-controls.md"
   ],
   "facts": [
    "No. It does not affect inclusion in Google Search and is not a ranking signal.",

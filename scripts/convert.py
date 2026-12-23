@@ -275,7 +275,9 @@ class Renderer:
                 run.append(self.words(child, False))
             elif hidden(child):
                 continue
-            elif child.tag in BLOCKS or (has_block(child) and not is_link(child)):
+            elif child.tag in BLOCKS or (
+                has_block(child) and not is_link(child) and child.tag != "code"
+            ):
                 flush()
                 out.extend(self.block(child))
             else:

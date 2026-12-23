@@ -97,7 +97,7 @@ class Google:
             )
             return 200, url, f"<urlset>{pages}</urlset>".encode()
         if path == "/crawling/docs/about-crawling":
-            return 200, url, f'<a href="{ROBOTS}">Robots</a>'.encode()
+            return 200, url, f'<html><a href="{ROBOTS}">Robots</a></html>'.encode()
         if path in self.redirects:
             url = SITE + self.redirects[path]
             path = self.redirects[path].partition("#")[0]
@@ -269,6 +269,31 @@ class Damage(Case):
         del self.google.markdown[MOVING]
         self.assert_stops("no Markdown version")
 
+    def test_a_part_of_the_sitemap_that_is_missing_or_cut_off(self):
+        get = self.google.get
+        part = f"{SITE}/sitemap_1.xml"
+        for answer in ((404, part, b""), (200, part, b"<urlset><loc>")):
+
+            def with_second_part(url, answer=answer):
+                status, final, body = get(url)
+                if url == part:
+                    return answer
+                more = f"<loc>{part}</loc></sitemapindex>".encode()
+                return status, final, body.replace(b"</sitemapindex>", more)
+
+            self.google.get = with_second_part
+            self.assert_stops("sitemap_1.xml: HTTP .* not a whole urlset file")
+
+    def test_saved_answers_that_are_older_than_the_copy(self):
+        self.google.page("/search/docs/fresh", "Fresh", "<p>Hello.</p>")
+        self.refresh()
+        before = self.files()
+        self.runs = 0
+        with self.assertRaisesRegex(refresh.RefreshError, "older than the copy, .*docs/fresh"):
+            self.refresh(reuse=True)
+        self.assertEqual(self.files(), before)
+        self.assertEqual(self.version(), "3.0.1")
+
     def test_an_empty_page_list(self):
         self.google.unlisted = set(self.google.html)
         self.assert_stops("list no documentation page")
@@ -333,7 +358,42 @@ class IndependentCheck(Case):
 
     def test_a_changed_sign_in_code(self):
         self.damage("crawling/docs/robots.md", "User-agent: *", "User-agent: ")
-        self.assert_found(r"User-agent: \* Disallow")
+        self.assert_found(r"User-agent: \*\nDisallow")
+
+    def test_joined_lines_in_code(self):
+        self.damage("crawling/docs/robots.md", "User-agent: *\n", "User-agent: * ")
+        self.assert_found(r"User-agent: \*\nDisallow")
+
+    def test_another_letter_case_or_sign_in_code_within_a_line(self):
+        self.damage("crawling/docs/robots.md", "`Disallow: /`", "`disallow: /`")
+        self.assert_found("Google has '<inline Disallow:/>")
+        self.damage("crawling/docs/robots.md", "`disallow: /`", "`Disallow:`")
+        self.assert_found("Google has '<inline Disallow:/>")
+
+    def test_an_address_that_only_looks_the_same(self):
+        file = self.docs / "search/docs/moving.md"
+        for address in ("a%2Fb", "a?b%26c", "a%3Fb"):
+            self.google.page(MOVING, "Moving", f'<a href="https://example.org/{address}">x</a>')
+            self.refresh()
+            answers = self.place / f"answers-{self.runs}"
+            self.assertEqual(self.problems(answers)[0], 0)
+            text = file.read_text()
+            self.assertIn(address, text)
+            for escaped, sign in (("%2F", "/"), ("%26", "&"), ("%3F", "?")):
+                text = text.replace(escaped, sign)
+            file.write_text(text)
+            self.assertIn(f"<link https://example.org/{address}>", self.problems(answers)[1])
+
+    def test_a_part_of_the_sitemap_that_was_not_read(self):
+        (self.place / "answers-1/sitemap-parts.json").write_text("{}")
+        self.assert_found("this part of the sitemap was not read")
+
+    def test_a_format_name_is_not_excused_in_a_sentence(self):
+        for name in ("html", "json", "xml"):
+            known = json.loads(check_copy.KNOWN.read_text())["*"]
+            web = [("word", "Allow"), ("word", "crawling")]
+            odd = check_copy.compare_versions(web, [], f"Allow {name} crawling", known)
+            self.assertEqual(odd, [["", name]])
 
     def test_a_link_to_a_missing_file_or_section(self):
         self.damage("crawling/docs/robots.md", "page-1.md#limits", "page-1.md#limit")
@@ -376,6 +436,34 @@ class Tables(Case):
             "  <!-- column: Not recommended -->\n\n  Double comma",
             text,
         )
+        file = self.docs / "search/docs/moving.md"
+        for old, new in (
+            ("column: Not recommended -->\n\n  Colon", "column: Recommended -->\n\n  Colon"),
+            ("<!-- Advice: as in the row above -->\n\n  ", ""),
+            ("Comma\n\n  <!-- column: Not recommended -->", "Comma"),
+        ):
+            self.assertIn(old, text)
+            file.write_text(text.replace(old, new))
+            self.assertIn("/search/docs/moving: after", self.problems())
+        file.write_text(text)
+        self.assertNotIn("problem:", self.problems())
+
+    def test_swapped_columns_in_a_short_table(self):
+        rows = "<tr><th>Do</th><th>Don't</th></tr><tr><td>Hyphens</td><td>Underscores</td></tr>"
+        self.google.page(MOVING, "Moving", f"<table>{rows}</table>")
+        self.refresh()
+        file = self.docs / "search/docs/moving.md"
+        text = file.read_text()
+        self.assertNotIn("problem:", self.problems())
+        file.write_text(text.replace("| Do | Don't |", "| Don't | Do |"))
+        self.assertIn("/search/docs/moving: after", self.problems())
+        file.write_text(text.replace("| Hyphens | Underscores |", "| Hyphens Underscores |  |"))
+        self.assertIn("/search/docs/moving: after", self.problems())
+
+    def problems(self):
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            check_copy.main([str(self.docs), str(self.place / f"answers-{self.runs}")])
+        return out.getvalue()
 
 
 class SavedCopy(unittest.TestCase):

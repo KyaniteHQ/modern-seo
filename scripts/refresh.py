@@ -189,6 +189,9 @@ def refresh(docs, manifest, folder, accept_large_change=False, get=request, reus
     known = paths_in(docs) if docs.exists() else set()
     if reuse:
         record = json.loads((folder / "capture.json").read_text())
+        newer = sorted(known - set(record["answers"]))
+        if newer:
+            raise RefreshError(f"the saved answers are older than the copy, which has {newer[0]}")
     else:
         record = capture(folder, known, get)
     keep, gone, moved = sort_pages(record, known)

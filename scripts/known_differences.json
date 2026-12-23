@@ -3,10 +3,7 @@
   ["valid for", "yes"],
   ["not valid for", "no"],
   ["matches", "yes"],
-  ["doesn t match", "no"],
-  ["", "html"],
-  ["", "json"],
-  ["", "xml"]
+  ["doesn t match", "no"]
  ],
  "/search/docs/appearance/overview-regional-differences": [
   ["", "eea south africa türkiye car hire finance flights food delivery ground transportation hotels jobs local businesses products sports things to do translate travel vacation rentals weather"]
@@ -18,8 +15,18 @@
  "/search/docs/appearance/structured-data/job-posting": [
   ["br", ""]
  ],
+ "/search/docs/appearance/structured-data/merchant-listing": [
+  ["", "json"]
+ ],
  "/search/docs/appearance/structured-data/search-gallery": [
   ["", "choose a category that describes your website filter by ecommerce organizations sports jobs entertainment news food and drink education and science"]
+ ],
+ "/search/docs/appearance/video": [
+  ["", "html"],
+  ["", "json"]
+ ],
+ "/search/docs/crawling-indexing/sitemaps/video-sitemaps": [
+  ["", "xml"]
  ],
  "/search/docs/specialty/ecommerce/how-to-launch-an-ecommerce-website": [
   ["", "home page launch https developers google com search docs specialty ecommerce how to launch an ecommerce website"]
