@@ -246,9 +246,11 @@ def main():
     finally:
         if not chosen.capture:
             shutil.rmtree(folder)
-    print(text or "Google changed nothing.")
     if text and chosen.summary:
         chosen.summary.write_text(text)
+        print(f"Updated the copy. Summary: {chosen.summary}")
+    else:
+        print(text or "Google changed nothing.")
     return 0
 
 

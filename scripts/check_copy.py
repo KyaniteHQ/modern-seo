@@ -169,7 +169,7 @@ class Copy:
         self.read()
 
     def read(self):
-        prose, fence, code = [], "", []
+        prose, fence, code, quoted = [], "", [], False
         for line in self.body.split("\n"):
             bare = re.sub(r"^[\s>]*(?:(?:[-*]|\d+\.) )*(?:\{#\S+\} ?)*", "", line)
             opened = re.match(TICK + "{3,}", bare)

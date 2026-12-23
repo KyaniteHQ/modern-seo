@@ -1,11 +1,11 @@
 {
   "name": "modern-seo",
-  "description": "Primary-source SEO and agentic-web guidance grounded in Google's AI optimization guide and Chrome's agentic-browsing docs. Covers the two-surface model: ranking in Google Search/AI features (plus non-Google engines like ChatGPT and Perplexity), and being usable by AI agents (WebMCP, Lighthouse agentic-browsing, UCP/ACP).",
-  "version": "2.2.0",
-  "skills": ["./"],
+  "description": "Answers SEO questions, audits websites and fixes search problems from a local copy of Google's Search documentation, and names the file behind each answer.",
+  "version": "3.0.0",
   "author": {
     "name": "KyaniteHQ"
   },
   "homepage": "https://github.com/KyaniteHQ/modern-seo",
-  "repository": "https://github.com/KyaniteHQ/modern-seo"
+  "repository": "https://github.com/KyaniteHQ/modern-seo",
+  "license": "MIT AND CC-BY-4.0 AND Apache-2.0"
 }
