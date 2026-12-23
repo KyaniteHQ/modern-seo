@@ -47,6 +47,19 @@ class SourceCheck(unittest.TestCase):
         found = self.result(f"None. {ARTICLE}:\n> {LINE}", "cat organization.md", LINE)
         self.assertEqual(found, ["did not read the quoted words in that file"])
 
+    def test_a_search_in_several_files(self):
+        shared = (
+            "To help Google better understand your page, include as many recommended properties"
+        )
+        answer = f"None. {ARTICLE}:\n> {shared}"
+        for output, expected in (
+            (f"organization.md:199:{shared}", ["did not read the quoted words in that file"]),
+            (shared, ["did not read the quoted words in that file"]),
+            (f"{ARTICLE}:155:{shared}", []),
+        ):
+            found = self.result(answer, "grep -n understand organization.md article.md", output)
+            self.assertEqual(found, expected)
+
     def test_a_made_up_quote(self):
         quote = "Google requires the headline and the image."
         found = self.result(f"Two. {ARTICLE}:\n> {quote}", f"cat {ARTICLE}", LINE)

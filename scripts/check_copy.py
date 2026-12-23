@@ -170,12 +170,15 @@ class Table:
         if all(tag == "th" for _, tag, _ in self.cells):
             if sum(map(bool, parts)) > 1:
                 self.names = {c: name_of(part) for c, part in zip(columns, parts)}
-        elif any(parts):
+        else:
             for start, column, part in reversed(list(zip(starts, columns, parts))):
                 name = self.names.get(column)
-                if part:
-                    tokens.insert(start, ("cell", name) if name else ("unnamed", self.number))
-            tokens[starts[0] : starts[0]] = [("shared", self.names[c]) for c in shared]
+                if not name:
+                    tokens.insert(start, ("unnamed", self.number))
+                elif part:
+                    tokens.insert(start, ("cell", name))
+            if any(parts):
+                tokens[starts[0] : starts[0]] = [("shared", self.names[c]) for c in shared]
         self.filled = {c: left - 1 for c, left in (self.filled | taken).items() if left > 1}
         self.cells = []
 
@@ -207,7 +210,7 @@ def exact(tokens):
 
 
 def with_cells_as_in(found, expected):
-    """A cell without a column name is marked in the copy only where the table has "|" signs."""
+    """Cells without a column name are marked in the copy only where the table has "|" signs."""
     out, marked = [], {}
     for kind, value in expected:
         if kind == "unnamed":
@@ -309,9 +312,15 @@ class Copy:
     def table(self, rows):
         names, width = [], 0
         for number, row in enumerate(rows):
-            cells = [c.replace("\\|", "|") for c in re.split(r"(?<!\\)\|", row.strip())[1:-1]]
+            first, *cells, last = re.split(r"(?<!\\)\|", row.strip())
+            cells = [cell.replace("\\|", "|") for cell in cells]
             width = width or len(cells)
-            if len(cells) != width or (number == 1) != all(c == " --- " for c in cells):
+            if (
+                first
+                or last
+                or len(cells) != width
+                or (number == 1) != all(c == " --- " for c in cells)
+            ):
                 raise ValueError(f"a damaged table row: {row[:80]}")
             if number == 1:
                 continue
@@ -319,9 +328,11 @@ class Copy:
             for column, cell in enumerate(cells):
                 starts.append(len(self.tokens))
                 self.prose(cell)
-                if number and len(self.tokens) > starts[-1]:
-                    name = names[column] if names else ""
-                    self.tokens.insert(starts[-1], ("cell", name) if name else ("unnamed", ""))
+                name = names[column] if names else ""
+                if number and not name:
+                    self.tokens.insert(starts[-1], ("unnamed", ""))
+                elif number and len(self.tokens) > starts[-1]:
+                    self.tokens.insert(starts[-1], ("cell", name))
             if number == 0:
                 ends = [*starts[1:], len(self.tokens)]
                 names = [name_of(self.tokens[a:b]) for a, b in zip(starts, ends)]
@@ -441,7 +452,7 @@ def compare_versions(expected, form_text, markdown, known):
     markdown = re.sub(r"\A---\n.*?\n---\n", "", markdown, flags=re.S)
     markdown = re.sub(r"\A\s*# .* \| Google .*\n", "", markdown)
     markdown = re.sub(rf"^([\s>*\d.-]*{TICK}{{3,}}).*", r"\1", markdown, flags=re.M)
-    markdown = re.sub(rf"({TICK}{{3,}})[\w+-]+", r"\1 ", markdown)
+    markdown = re.sub(rf"({TICK}{{3,}})(?:html|json-ld|json|xml)\b(?!{TICK})", r"\1 ", markdown)
     markdown = re.sub(r"<button\b.*?</button>", " ", markdown, flags=re.S)
     markdown = LIST_NUMBER.sub(r"\1", CALLOUT.sub("", markdown))
     markdown = re.sub(

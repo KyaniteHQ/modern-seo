@@ -89,13 +89,17 @@ def text_of(content):
 
 
 def was_read(quote, name, read):
-    """Whether a tool returned the quote from this file, which the request or the line names."""
-    whole = re.compile(rf"(?<![\w-]){re.escape(Path(name).name)}")
-    return any(
-        quote in bare(line) and (whole.search(request) or whole.search(line.partition(":")[0]))
-        for request, output in read
-        for line in output.splitlines()
-    )
+    """Whether a tool returned the quote from this file, which the line or else the request names."""
+    for request, output in read:
+        asked = re.findall(r"[\w./-]+\.md\b", request)
+        same = [a for a in asked if Path(a).name == Path(name).name]
+        others = {file for a in set(asked) - set(same) for file in SKILL.rglob(Path(a).name)}
+        clear = same and not any(quote in bare(file.read_text()) for file in others)
+        for line in output.splitlines():
+            label = re.match(r"(\S+\.md)[:-]\d+[:-]", line)
+            if quote in bare(line) and (label[1].endswith(name) if label else clear):
+                return True
+    return False
 
 
 def bare(text):

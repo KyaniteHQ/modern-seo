@@ -60,7 +60,7 @@ class Google:
         body = f"<h1>{title}</h1>{body}"
         self.html[path] = (
             f'<html><head><title>{title} | Google Search Central</title><meta name="description" '
-            f'content="About {title}."></head><body><div class="devsite-article-body">{body}</div>'
+            f'content="About {title}."></head><body><a href="/search/docs/page-1">Menu</a><div class="devsite-article-body">{body}</div>'
             "<p>Last updated 2026-01-02 UTC.</p></body></html>"
         )
         self.markdown[path] = f"# {title} | Google Search Central\n\n" + self.as_markdown(body)
@@ -288,6 +288,13 @@ class Damage(Case):
             self.google.get = with_second_part
             self.assert_stops("sitemap_1.xml: (HTTP 404|not a whole urlset file)")
 
+    def test_a_side_menu_that_is_cut_off(self):
+        get = self.google.get
+        menu = f"{SITE}/crawling/docs/about-crawling"
+        for body in (b"<html><body>", b"<html></html>", f'<html><a href="{ROBOTS}">'.encode()):
+            self.google.get = lambda url, body=body: (200, url, body) if url == menu else get(url)
+            self.assert_stops("about-crawling: not a whole page with a side menu")
+
     def test_an_address_on_a_line_of_its_own_in_the_sitemap(self):
         self.google.page("/search/docs/fresh", "Fresh", "<p>Hello.</p>")
         get = self.google.get
@@ -317,7 +324,7 @@ class Damage(Case):
 
     def test_an_empty_page_list(self):
         self.google.unlisted = set(self.google.html)
-        self.assert_stops("list no documentation page")
+        self.assert_stops("lists no documentation page")
 
     def test_a_section_cut_out_of_the_web_page(self):
         page = self.google.html[ROBOTS]
@@ -417,6 +424,9 @@ class IndependentCheck(Case):
             for name in ("html", "json", "xml"):
                 odd = check_copy.compare_versions(web, [], f"Allow {name} crawling", known)
                 self.assertEqual(odd, [["", name]], page)
+        fenced = "Allow ```noindex``` crawling"
+        self.assertEqual(check_copy.compare_versions(web, [], fenced, []), [["", "noindex"]])
+        self.assertEqual(check_copy.compare_versions(web, [], "Allow ```html crawling", []), [])
 
     def test_a_link_to_a_missing_file_or_section(self):
         self.damage("crawling/docs/robots.md", "page-1.md#limits", "page-1.md#limit")
@@ -485,6 +495,7 @@ class Tables(Case):
 
     def test_damaged_rows_in_a_table_without_column_names(self):
         rows = "<tr><td>Hyphens</td><td>Recommended here</td></tr><tr><td>Dots</td><td>No</td></tr>"
+        rows += "<tr><td>Yes</td><td></td></tr>"
         self.google.page(MOVING, "Moving", f"<table>{rows}</table>")
         self.refresh()
         file = self.docs / "search/docs/moving.md"
@@ -498,10 +509,14 @@ class Tables(Case):
                 "a damaged table row",
             ),
             ("| Hyphens | Recommended here |", "| Hyphens Recommended | here |", "moving: after"),
+            ("| --- | --- |", "| --- | --- | wrong", "a damaged table row"),
+            ("| Dots | No |", "| Dots | No | wrong", "a damaged table row"),
+            ("| Yes |  |", "|  | Yes |", "moving: after"),
         ):
-            self.assertIn(old, text)
-            file.write_text(text.replace(old, new))
-            self.assertIn(reason, self.problems())
+            with self.subTest(new):
+                self.assertIn(old, text)
+                file.write_text(text.replace(old, new))
+                self.assertIn(reason, self.problems())
 
     def problems(self):
         with contextlib.redirect_stdout(io.StringIO()) as out:

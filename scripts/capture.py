@@ -89,16 +89,19 @@ def list_pages(get=request):
     with ThreadPoolExecutor(4) as pool:
         read = list(pool.map(lambda url: addresses_in(url, "urlset", get, "/docs"), parts))
     found = [address for addresses, _ in read for address in addresses]
-    menus = "\n".join(body_of(ORIGIN + path, get) for path in MENU_PAGES)
+    menus = [body_of(ORIGIN + path, get) for path in MENU_PAGES]
+    for path, text in zip(MENU_PAGES, menus):
+        if not text.rstrip().endswith("</html>") or not pages_in_menu(text):
+            raise CaptureError(f"{path}: not a whole page with a side menu")
     sitemap = {path for path in map(path_of, found) if path and in_scope(path)}
-    menu = pages_in_menu(menus)
-    if not sitemap or not menu:
-        raise CaptureError("the sitemap or the side menus list no documentation page")
+    menu = set().union(*map(pages_in_menu, menus))
+    if not sitemap:
+        raise CaptureError("the sitemap lists no documentation page")
     counts = {url: count for url, (_, count) in zip(parts, read)}
     raw = {
         "sitemap.txt": "\n".join(found),
         "sitemap-parts.json": json.dumps(counts, indent=1),
-        "menus.html": menus,
+        "menus.html": "\n".join(menus),
     }
     return sitemap, menu, raw
 

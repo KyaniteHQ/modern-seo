@@ -69,7 +69,7 @@
    "search/docs/specialty/international/localized-versions.md"
   ],
   "facts": [
-   "Each version lists itself as well as all other versions.",
+   "Each version should list itself and all other versions. (The answer may add that Google can still use the pairs that link to each other.)",
    "The links must be mutual: annotations between two pages that don't both point to each other are ignored.",
    "The URLs must be fully qualified, including http or https."
   ],
