@@ -1,6 +1,6 @@
 # Index of the local copy of Google's Search documentation
 
-194 pages. Last change: 2026-12-24. Each line: title, file, Google's date for the page, Google's description.
+194 pages. Last change: 2026-12-23. Each line: title, file, Google's date for the page, Google's description.
 
 ## crawling/docs/
 

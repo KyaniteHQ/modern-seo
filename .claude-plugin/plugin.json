@@ -1,7 +1,7 @@
 {
   "name": "modern-seo",
   "description": "Answers SEO questions, audits websites and fixes search problems from a local copy of Google's Search documentation, and names the file behind each answer.",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "author": {
     "name": "KyaniteHQ"
   },
