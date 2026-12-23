@@ -1,11 +1,22 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset=".github/banner-dark.png">
-  <img alt="modern-seo by KyaniteLabs. SEO for Google Search and AI agents, from primary sources." src=".github/banner-light.png">
-</picture>
+<h1 align="center"><img src="docs/flyers/cover.webp" width="100%" alt="modern-seo by KyaniteHQ. Google’s Search docs, at hand for your AI agent."></h1>
 
-# modern-seo
+<p align="center"><strong>Your agent answers SEO questions from Google's own documentation, and shows the page behind each answer.</strong></p>
 
-A skill that gives your agent Google's Search documentation to read, and tells it how to use it. It comes with a Markdown copy of all pages under [Search Central's docs](https://developers.google.com/search/docs), Google's [crawling docs](https://developers.google.com/crawling/docs/about-crawling) and the [change log](https://developers.google.com/search/updates). The agent searches these files, answers from them without internet access, and names the file and Google's address behind each answer.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#what-you-can-ask">What you can ask</a> ·
+  <a href="#what-an-answer-looks-like">See an answer</a> ·
+  <a href="tests/agent/results.md">Test results</a>
+</p>
+
+<p align="center">
+  <a href="docs/flyers/1-question.webp"><img src="docs/flyers/1-question.webp" width="24%" alt="Page gone? Ask why it dropped out of Google. In a wall of blue drawers one drawer is missing."></a>
+  <a href="docs/flyers/2-search.webp"><img src="docs/flyers/2-search.webp" width="24%" alt="Look it up. Your agent searches a local copy of Google’s Search docs. One card stands out of a long open drawer."></a>
+  <a href="docs/flyers/3-answer.webp"><img src="docs/flyers/3-answer.webp" width="24%" alt="Cite it. The answer names the file and Google’s own page. A card shows Google’s sentence about noindex."></a>
+  <a href="docs/flyers/4-update.webp"><img src="docs/flyers/4-update.webp" width="24%" alt="Keep up. A weekly job looks for changes in Google’s docs. A new white card drops into the drawer."></a>
+</p>
+
+Google changes its Search documentation every month, and an agent that answers from memory can miss it. This skill brings the documentation along as about 190 Markdown files: all of [Search Central's docs](https://developers.google.com/search/docs), Google's [crawling docs](https://developers.google.com/crawling/docs/about-crawling) and the [change log](https://developers.google.com/search/updates). The agent searches them without internet access.
 
 A weekly job looks for changes on Google's site and proposes them as a pull request.
 
@@ -19,6 +30,22 @@ A weekly job looks for changes on Google's site and proposes them as a pull requ
 | Change | “Add the right canonical and hreflang tags to this project.” |
 
 Two short files of our own cover what Google's Search docs leave out: [other search engines and Google's business tools](skills/modern-seo/references/outside-google-search.md), and [sites that AI agents use](skills/modern-seo/references/ai-agents.md).
+
+## What an answer looks like
+
+> I want my questions and answers to expand directly in the Google results. Should I add FAQPage markup?
+
+Claude Sonnet 5.6 with this skill and without internet access, shortened:
+
+> **No, don't add `FAQPage` markup for this.** Google no longer shows FAQ rich results, so it won't make your questions and answers expand in the results. According to the change log, the feature stopped appearing from May 7, 2026, and its documentation was removed on June 15, 2026.
+>
+> **Sources**
+>
+> `google-docs/search/updates.md`, "Deprecating the FAQ rich result feature" (May 8, 2026):
+>
+> “This feature will no longer appear in Google Search starting May 7, 2026.”
+
+We asked Sonnet 5.6, Opus 5.6 and GPT-6.3 Astra 18 questions each. Every answer quoted a sentence that a script then found in the local docs. [The results](tests/agent/results.md) also list what went wrong.
 
 ## Install
 
@@ -53,4 +80,4 @@ The skill moved from the top of the repository to `skills/modern-seo`. After `gi
 
 ## Licence
 
-Our own text and code: [MIT](LICENSE). Google's documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and its code samples [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). [NOTICE](skills/modern-seo/NOTICE) lists what we changed in it. Google has no part in this project.
+Our own text and code: [MIT](LICENSE). Google's documentation: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and its code samples [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). [NOTICE](skills/modern-seo/NOTICE) lists what we changed in it. Google has no part in this project. The flyer pictures were made with OpenAI image generation.

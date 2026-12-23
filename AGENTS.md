@@ -15,6 +15,10 @@ A skill for any website, with a local copy of Google's Search documentation. Age
 - `references/` holds only what Google's Search docs don't cover. Each section links its official source. Check the source online when you change a section, and update its "last checked" date.
 - No text for one particular website.
 
+## README pictures
+
+`docs/flyers/README.md` says how to change the pictures in the README.
+
 ## Checks
 
 ```sh
