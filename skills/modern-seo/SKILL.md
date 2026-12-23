@@ -78,7 +78,7 @@ Models answered these wrongly from memory in our tests:
 
 ## Answer, audit or change
 
-**A question** gets an answer: the point first, then what to do, then the source. Include the conditions that would change the answer.
+**A question** gets an answer: the point first, then what to do, then the source. Add the conditions, exceptions and recommendations that the same part of the docs ties to the point. An answer that is right but leaves one out can still send people the wrong way.
 
 **An audit** changes nothing.
 
