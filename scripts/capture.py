@@ -1,0 +1,149 @@
+"""Lists Google's documentation pages and saves the raw answers."""
+
+import gzip
+import html
+import json
+import re
+import time
+import urllib.error
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ORIGIN = "https://developers.google.com"
+SITEMAP = f"{ORIGIN}/sitemap.xml"
+MENU_PAGES = ("/search/docs", "/crawling/docs/about-crawling")
+CHANGE_LOG = "/search/updates"
+AGENT = "docs-copy-refresh/1.0"
+
+
+class CaptureError(Exception):
+    pass
+
+
+def in_scope(path):
+    return (
+        path == "/search/docs" or path.startswith(("/search/docs/", "/crawling/docs/"))
+    ) and "." not in path.rsplit("/", 1)[-1]
+
+
+def path_of(url):
+    """The page path of a developers.google.com address, or None for any other address."""
+    match = re.fullmatch(r"(?:https?://developers\.google\.com)?(/[^?#]*)(\?[^#]*)?(#.*)?", url)
+    if not match or (match[2] and "hl=" in match[2]):
+        return None
+    return match[1].rstrip("/") or "/"
+
+
+def request(url, attempts=4):
+    """Returns (status, final address, body). Raises CaptureError when no answer arrives."""
+    for attempt in range(attempts):
+        try:
+            asked = urllib.request.Request(
+                url, headers={"User-Agent": AGENT, "Accept-Encoding": "gzip"}
+            )
+            with urllib.request.urlopen(asked, timeout=90) as answer:
+                body = answer.read()
+                if answer.headers.get("Content-Encoding") == "gzip":
+                    body = gzip.decompress(body)
+                return answer.status, answer.geturl(), body
+        except urllib.error.HTTPError as error:
+            if error.code in (404, 410):
+                return error.code, error.geturl(), b""
+            failure = f"HTTP {error.code}"
+        except (OSError, EOFError) as error:
+            failure = str(error)
+        time.sleep(2**attempt)
+    raise CaptureError(f"{url}: {failure}")
+
+
+def pages_in_sitemap(text):
+    found = set()
+    for address in re.findall(r"<loc>\s*(.*?)\s*</loc>", text):
+        path = path_of(html.unescape(address))
+        if path and in_scope(path):
+            found.add(path)
+    return found
+
+
+def pages_in_menu(text):
+    found = set()
+    for address in re.findall(r'href="([^"]+)"', text):
+        path = path_of(html.unescape(address))
+        if path and in_scope(path):
+            found.add(path)
+    return found
+
+
+def list_pages(get=request):
+    """Returns the pages of the sitemap, those of the side menus, and the raw answers behind them."""
+    index = get(SITEMAP)[2].decode()
+    parts = re.findall(r"<loc>\s*(.*?)\s*</loc>", index)
+    if "<sitemapindex" not in index or not parts:
+        raise CaptureError("the sitemap is no longer an index of files")
+    with ThreadPoolExecutor(8) as pool:
+        texts = pool.map(lambda url: get(html.unescape(url))[2].decode(), parts)
+        lines = [m for text in texts for m in re.findall(r"<loc>.*?/docs.*?</loc>", text)]
+    menus = [get(ORIGIN + path)[2].decode() for path in MENU_PAGES]
+    sitemap = pages_in_sitemap("\n".join(lines))
+    menu = set().union(*map(pages_in_menu, menus))
+    if not sitemap or not menu:
+        raise CaptureError("the sitemap or the side menus list no documentation page")
+    return sitemap, menu, {"sitemap.xml": "\n".join(lines), "menus.html": "\n".join(menus)}
+
+
+def file_of(path):
+    return path.lstrip("/") + ".md"
+
+
+def save_page(path, folder, get=request):
+    """Saves both versions of a page. Returns where Google sent the request."""
+    status, final, page = get(ORIGIN + path)
+    if status != 200:
+        return {"status": status, "final": final}
+    landed = path_of(final)
+    if landed == path:
+        code, _, markdown = get(f"{ORIGIN}{path}.md.txt")
+        if code != 200:
+            raise CaptureError(f"{path}: no Markdown version (HTTP {code})")
+        for kind, body in (("html", page), ("md", markdown)):
+            target = folder / kind / file_of(path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(body)
+    return {"status": status, "final": final}
+
+
+def ask(paths, action):
+    with ThreadPoolExecutor(6) as pool:
+        return dict(zip(paths, pool.map(action, paths)))
+
+
+def old_addresses(folder, answers):
+    """Documentation addresses that a saved article links to and that were not asked yet."""
+    found = set()
+    for file in (folder / "html").rglob("*.md"):
+        article = file.read_text().partition("devsite-article-body")[2]
+        found |= pages_in_menu(article)
+    return sorted(found - set(answers))
+
+
+def capture(folder, known=(), get=request):
+    """Saves every listed page, and asks each known page that is no longer listed."""
+    folder = Path(folder)
+    sitemap, menu, raw = list_pages(get)
+    listed = sitemap | menu | {CHANGE_LOG}
+    answers, todo = {}, listed | set(known)
+    while todo:
+        answers |= ask(sorted(todo), lambda path: save_page(path, folder, get))
+        landed = {path_of(a["final"]) for a in answers.values() if a["status"] == 200}
+        todo = {p for p in landed if p and in_scope(p)} - set(answers)
+    old = ask(old_addresses(folder, answers), lambda path: get(ORIGIN + path)[:2])
+    record = {
+        "listed": sorted(listed),
+        "answers": answers,
+        "old": {path: {"status": s, "final": f} for path, (s, f) in old.items()},
+    }
+    for name, text in raw.items():
+        (folder / name).write_text(text)
+    (folder / "capture.json").write_text(json.dumps(record, indent=1, sort_keys=True))
+    return record
