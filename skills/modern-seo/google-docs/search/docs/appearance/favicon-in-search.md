@@ -71,3 +71,5 @@ You must follow these guidelines to be eligible for a favicon in Google Search r
 ## Submit feedback about favicons in search results {#feedback}
 
 If you have feedback about Google's handling of favicons in search results, [fill out our favicon feedback form](https://forms.gle/KVBeuGWTg1yTwy7p9). Note that feedback submitted here is designed to help our teams to improve the systems in Google Search overall and doesn't guarantee it will be acted upon individually.
+
+A line that Google does not have.
