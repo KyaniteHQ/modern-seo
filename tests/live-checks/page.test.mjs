@@ -99,3 +99,10 @@ test('exit codes: 0 clean, 1 blocker, 2 could not run', async () => {
   assert.equal(await run(`${site.base}/clean`, '--typo'), 2);
   assert.equal(spawnSync(process.execPath, [cli]).status, 2);
 });
+test('a robots.txt line of blanks is read at once', () => {
+  const started = performance.now();
+  const r = parseRobots(`User-agent: *\n${' '.repeat(400000)}x\n  Disallow :  /a b  # note\n: no name\nSitemap: https://e.com/s.xml`);
+  assert.ok(performance.now() - started < 1000);
+  assert.deepEqual(r.groups[0].rules, [{ allow: false, path: '/a b' }]);
+  assert.deepEqual(r.sitemaps, ['https://e.com/s.xml']);
+});

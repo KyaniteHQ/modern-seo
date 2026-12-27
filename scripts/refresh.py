@@ -20,6 +20,7 @@ from convert import ConversionError, Links, Page, Renderer, finish, headings_wit
 
 REPOSITORY = Path(__file__).resolve().parent.parent
 MOST_DELETIONS = 0.05
+MOST_FILES = 200  # Users report that claude.ai refuses a skill with more.
 INDEX_DATE = re.compile(r"Last change: \S+")
 
 
@@ -134,6 +135,18 @@ def own_files_linking_to(names, skill):
     return found
 
 
+def count_files(skill, docs, new):
+    """How many files the skill has once `new` takes the place of `docs`."""
+    own = [
+        f
+        for f in skill.rglob("*")
+        if f.is_file()
+        and docs not in f.parents
+        and not any(part.startswith(".") for part in f.relative_to(skill).parts)
+    ]
+    return len(own) + sum(f.is_file() for f in new.rglob("*"))
+
+
 def summary(old, new, gone, broken, skill):
     before, after = {file_of(p) for p in paths_in(old)}, {file_of(p) for p in paths_in(new)}
     changed = [n for n in sorted(before & after) if (old / n).read_text() != (new / n).read_text()]
@@ -209,7 +222,15 @@ def refresh(docs, manifest, folder, accept_large_change=False, get=request, reus
             raise RefreshError("the new copy does not match Google's pages")
         if same(docs, new):
             return None
+        files = count_files(docs.parent, docs, new)
+        if files > MOST_FILES:
+            added = ", ".join(file_of(p) for p in sorted(paths_in(new) - known))
+            raise RefreshError(
+                f"the skill would have {files} files, and {MOST_FILES} is the most. "
+                f"Pages added: {added or 'none'}. Join or leave out files first."
+            )
         text = summary(docs, new, gone, broken, docs.parent)
+        text += f"\nThe skill now has {files} of at most {MOST_FILES} files.\n"
         old = Path(place) / "old"
         if docs.exists():
             docs.rename(old)

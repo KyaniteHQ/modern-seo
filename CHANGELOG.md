@@ -4,6 +4,19 @@ Changes to the skills themselves. The weekly update of Google's docs raises the 
 
 This is a record, not guidance. An entry says what was believed at the time, and several facts below have changed since.
 
+## 3.1.1 (2026-12-27)
+
+### `seo-live-checks`
+
+- **Crawl, sitemaps:** the pause, `robots.txt` and `Crawl-delay` count for sitemap files too. A sitemap on another host is read only when the `robots.txt` there allows it. The crawl asks for at most 20 sitemap files and names what it left out.
+- **Crawl, start address:** `http` to `https`, and adding or dropping `www.`, are followed, and the report names the redirect. When the address leads to another site, the crawl stops before it opens that site and names it.
+- **`robots.txt`:** a line of any length is read at once.
+- **Agent walk-through:** the list of buttons that it never presses is longer in all eight languages, for example "Add to cart", "Reset password", "Ödeme yap" and "Siparişi tamamla".
+
+### Maintenance
+
+- The weekly refresh stops before the skill `modern-seo` passes 200 files, and its pull request gives the number.
+
 ## 3.1.0 (2026-12-27)
 
 ### New

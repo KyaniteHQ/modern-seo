@@ -9,12 +9,13 @@ CONTROLS = FIELDS | {"button", "link", "menuitem", "tab"}
 # Words on a control that commits to something, in a few languages. The walk never presses these.
 COMMITS = re.compile(r"""\b(buy|pay|purchase|order|check[ -]?out|book|reserve|submit|send|confirm|delete|remove|erase|cancel|(?:un)?subscribe|unfollow
   |sign[ -]?up|register|join|sign[ -]?(?:out|off)|log[ -]?(?:out|off)|donate|transfer|withdraw|apply|accept|agree|allow|save|update|publish|post|share|invite|deactivate|disable|terminate|close (?:my |your )?account
-  |kaufen|bestellen|zahlen|bezahlen|buchen|reservieren|absenden|senden|l(?:ö|oe)schen|k(?:ü|ue)ndigen|abmelden|abbestellen|anmelden|speichern|best(?:ä|ae)tigen|zustimmen
-  |acheter|commander|payer|r(?:é|e)server|envoyer|supprimer|r(?:é|e)silier|annuler|valider|confirmer|accepter|enregistrer
-  |comprar|pagar|reservar|enviar|eliminar|borrar|cancelar|confirmar|aceptar|guardar|suscribirse|finalizar|apagar|aceitar|salvar
-  |acquista|ordina|paga|prenota|invia|elimina|annulla|conferma|accetta|salva
-  |kopen|betalen|boeken|verzenden|verwijderen|opzeggen|bevestigen|opslaan
-  |sat(?:ı|i)n al|(?:ö|o)de|sipari(?:ş|s)|g(?:ö|o)nder|sil|iptal|onayla|kaydet|rezervasyon)\b""".replace("\n  ", ""), re.I)
+  |payment|refund|approve|revoke|unpublish|ban|place (?:my |your )?order|add to (?:my |your )?(?:cart|basket|bag)|(?:empty|clear) (?:my |your |the )?(?:cart|basket|bag)|reset (?:my |your |the )?(?:password|account)
+  |kaufen|bestellen|zahlen|bezahlen|buchen|reservieren|absenden|senden|l(?:ö|oe)schen|k(?:ü|ue)ndigen|abmelden|abbestellen|anmelden|speichern|best(?:ä|ae)tigen|zustimmen|zahlung|zur kasse|in den (?:warenkorb|einkaufswagen)
+  |acheter|commander|payer|r(?:é|e)server|envoyer|supprimer|r(?:é|e)silier|annuler|valider|confirmer|accepter|enregistrer|paiement|commande|ajouter au panier|s['’]abonner|s['’]inscrire
+  |comprar|pagar|reservar|enviar|eliminar|borrar|cancelar|confirmar|aceptar|guardar|suscribirse|finalizar|apagar|aceitar|salvar|pago|pagamento|realizar pedido|(?:añadir|agregar) al carrito|adicionar ao carrinho
+  |acquista|ordina|paga|prenota|invia|elimina|annulla|conferma|accetta|salva|ordine|aggiungi al carrello
+  |kopen|betalen|boeken|verzenden|verwijderen|opzeggen|bevestigen|opslaan|afrekenen|in (?:de )?winkelwagen
+  |sat(?:ı|i)n al\w*|(?:ö|o)de(?:me\w*|yin|yiniz)?|sipari(?:ş|s)\w*|sepete ekle|sepeti (?:onayla|bo(?:ş|s)alt)|g(?:ö|o)nder\w*|sil|iptal|onayl\w*|kaydet|kald(?:ı|i)r|rezervasyon\w*|randevu al|(?:kay(?:ı|i)t|(?:ü|u)ye|abone) ol)\b""".replace("\n  ", ""), re.I)
 MAX_CONTROLS, MAX_TABS = 80, 100
 
 # Goes into every document before the page's own scripts, so that a page can't keep an unguarded

@@ -26,20 +26,29 @@ export function readSitemap(body) {
 }
 
 /**
- * Page addresses from sitemaps, following one level of index. Stops at `limit` addresses, 50 files,
- * or `budgetMs`. A file that is slow, refused to this tool, or in an unknown format is "unread", not
- * broken: it says nothing about what Google gets.
+ * Page addresses from sitemaps, following one level of index. Stops at `limit` addresses, `maxFiles`
+ * requests, or `budgetMs`. `refusal` can give a reason not to open an address, and `pause` waits before
+ * each request; waiting does not use up the budget. A file that is slow, refused to this tool, or in an
+ * unknown format is "unread", not broken: it says nothing about what Google gets.
  */
-export async function readSitemaps(urls, { limit = 5000, budgetMs = 20000 } = {}) {
-  const deadline = Date.now() + budgetMs;
+export async function readSitemaps(urls, { limit = 5000, maxFiles = 51, budgetMs = 20000, refusal = async () => null, pause = async () => {} } = {}) {
+  let deadline = Date.now() + budgetMs;
+  let asked = 0;
   const pages = new Map();
   const files = [];
   const queue = urls.map((url) => ({ url, depth: 0 }));
-  while (queue.length && files.length <= 50 && pages.size < limit && deadline - Date.now() > 1000) {
+  while (queue.length && asked < maxFiles && pages.size < limit && deadline - Date.now() > 1000) {
     const { url, depth } = queue.shift();
     const failed = (error, unread = false) => files.push({ url, error, unread });
+    const why = await refusal(url);
+    if (why) { failed(why, true); continue; }
+    asked++;
+    const paused = Date.now();
+    await pause(url);
+    deadline += Date.now() - paused;
     let res;
-    try { res = await get(url, { timeoutMs: Math.min(10000, deadline - Date.now()) }); } catch (e) { failed(reason(e), e?.name === 'TimeoutError'); continue; }
+    try { res = await get(url, { timeoutMs: Math.max(1000, Math.min(10000, deadline - Date.now())), mayFollow: async (u) => !(await refusal(u)) }); } catch (e) { failed(reason(e), e?.name === 'TimeoutError'); continue; }
+    if (res.kept) { failed(`redirects to ${res.url}: ${await refusal(res.url)}`, true); continue; }
     if (res.error) { failed(res.error); continue; }
     const refused = looksBlocked(res);
     if (refused) { failed(refused, true); continue; }
