@@ -1,7 +1,7 @@
 {
   "name": "modern-seo",
-  "description": "Answers SEO questions, audits websites and fixes search problems from a local copy of Google's Search documentation, and names the file behind each answer.",
-  "version": "3.0.0",
+  "description": "Answers SEO questions, audits websites and fixes search problems from a local copy of Google's Search documentation, and names the file behind each answer. A second skill, seo-live-checks, tests a live page with scripts.",
+  "version": "3.1.0",
   "author": {
     "name": "KyaniteHQ"
   },

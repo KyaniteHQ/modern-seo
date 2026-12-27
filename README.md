@@ -29,7 +29,13 @@ A weekly job looks for changes on Google's site and proposes them as a pull requ
 | Audit | “Audit example.com. Change nothing.” |
 | Change | “Add the right canonical and hreflang tags to this project.” |
 
-Two short files of our own cover what Google's Search docs leave out: [other search engines and Google's business tools](skills/modern-seo/references/outside-google-search.md), and [sites that AI agents use](skills/modern-seo/references/ai-agents.md).
+Two files of our own cover what Google's Search docs leave out: [other search engines, the limits of Search Console's reports and Google's business tools](skills/modern-seo/references/outside-google-search.md), and [sites that AI agents use](skills/modern-seo/references/ai-agents.md). Sections name their sources, and each file says when we last checked them.
+
+## Test a live page
+
+A second skill, `seo-live-checks`, brings scripts that test a page instead of guessing: a page check, a browser check, Lighthouse with a reading aid, a walk through the page as an AI agent would do it, and a crawl of up to 100 pages. They need Node, and some need a browser. Every report ends with what it did not check.
+
+> Run your page check on example.com and tell me what keeps it out of Google.
 
 ## What an answer looks like
 
@@ -45,15 +51,17 @@ Claude Sonnet 5.6 with this skill and without internet access, shortened:
 >
 > “This feature will no longer appear in Google Search starting May 7, 2026.”
 
-We asked Sonnet 5.6, Opus 5.6 and GPT-6.3 Astra 18 questions each. Every answer included a quote that a script then found in the local docs. [The results](tests/agent/results.md) also list what went wrong.
+We asked Sonnet 5.6 and Opus 5.6 18 questions about Google Search each. Every answer included a quote that a script then found in the skill's files. [The results](tests/agent/results.md) also cover questions outside Google's docs, and list what went wrong.
 
 ## Install
 
 With the [`skills`](https://github.com/vercel-labs/skills) command, for Claude Code, Codex, Cursor and other agents:
 
 ```sh
-npx skills add KyaniteHQ/modern-seo
+npx skills add KyaniteHQ/modern-seo --skill modern-seo --skill seo-live-checks
 ```
+
+Leave out `--skill seo-live-checks` if you only want the answers.
 
 As a Claude Code plugin:
 
@@ -62,7 +70,9 @@ claude plugin marketplace add KyaniteHQ/agent-skills
 claude plugin install modern-seo@kyanite-skills
 ```
 
-By hand: copy the folder `skills/modern-seo` into your agent's skills folder, such as `~/.claude/skills/` or `~/.agents/skills/`. For claude.ai, zip that folder and upload it as a custom skill. The folder has almost 200 files, and claude.ai has refused uploads with more than 200.
+The plugin holds both skills.
+
+By hand: copy the folders `skills/modern-seo` and `skills/seo-live-checks` into your agent's skills folder, such as `~/.claude/skills/` or `~/.agents/skills/`. For claude.ai, zip `skills/modern-seo` and upload it as a custom skill. It has almost 200 files. Several users report that claude.ai refuses more than 200; we found no official page that states the limit.
 
 ### If you cloned this repository into your skills folder before 3.0
 
@@ -72,11 +82,11 @@ The skill moved from the top of the repository to `skills/modern-seo`. After `gi
 
 | Installed with | Command |
 | --- | --- |
-| `skills` | `npx skills update modern-seo` |
+| `skills` | `npx skills update modern-seo seo-live-checks` |
 | Claude Code plugin | `claude plugin marketplace update kyanite-skills`, then `claude plugin update modern-seo@kyanite-skills` |
-| By hand | Copy the folder again |
+| By hand | Copy the folders again |
 
-`google-docs/INDEX.md` says when the copy last changed.
+`google-docs/INDEX.md` says when the copy last changed. [CHANGELOG.md](CHANGELOG.md) lists changes to the skills themselves.
 
 ## Licence
 
