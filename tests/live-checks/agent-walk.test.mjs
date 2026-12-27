@@ -69,7 +69,7 @@ test('many fields inside a frame are not a keyboard trap', { skip }, async () =>
   assert.ok(r.data.skipped.some((s) => s.what.includes('embedded frame')));
 });
 test('names that commit to something are never pressed, also in other languages', { skip }, async () => {
-  for (const name of ['Unsubscribe', 'Close account', 'Konto löschen', 'Résilier']) {
+  for (const name of ['Unsubscribe', 'Close account', 'Konto löschen', 'Résilier', 'Add to cart', 'Siparişi tamamla']) {
     const r = await run([`${site.base}/agent-commit`, '--json', '--step', `press:${name}`]);
     assert.match(r.data.facts.Steps[0], /^STOPPED/, name);
   }
