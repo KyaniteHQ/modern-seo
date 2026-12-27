@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/page-experience
 updated: 2026-09-22
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Understanding page experience in Google Search results {#understanding-page-experience-in-google-search-results}

@@ -1,31 +1,32 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 37 Feature availability
-- 41 How to add structured data
-- 63 Examples
-  - 67 Single breadcrumb trail
-  - 73 JSON-LD
-  - 110 RDFa
-  - 146 Microdata
-  - 185 HTML
-  - 210 Multiple breadcrumb trail
-  - 220 JSON-LD
-  - 271 RDFa
-  - 322 Microdata
-  - 376 HTML
-- 409 Guidelines
-- 421 Structured data type definitions
-  - 427 `BreadcrumbList`
-  - 462 `ListItem`
-- 500 Monitor rich results with Search Console
-  - 510 After deploying structured data for the first time
-  - 518 After releasing new templates or updating your code
-  - 525 Analyzing traffic periodically
-- 529 Troubleshooting
+- 38 Feature availability
+- 42 How to add structured data
+- 64 Examples
+  - 68 Single breadcrumb trail
+  - 74 JSON-LD
+  - 111 RDFa
+  - 147 Microdata
+  - 186 HTML
+  - 211 Multiple breadcrumb trail
+  - 221 JSON-LD
+  - 272 RDFa
+  - 323 Microdata
+  - 377 HTML
+- 410 Guidelines
+- 422 Structured data type definitions
+  - 428 `BreadcrumbList`
+  - 463 `ListItem`
+- 501 Monitor rich results with Search Console
+  - 511 After deploying structured data for the first time
+  - 519 After releasing new templates or updating your code
+  - 526 Analyzing traffic periodically
+- 530 Troubleshooting
 <!-- end of contents -->
 
 # Breadcrumb (`BreadcrumbList`) structured data {#breadcrumb-breadcrumblist-structured-data}

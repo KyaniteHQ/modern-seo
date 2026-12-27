@@ -1,29 +1,30 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
 updated: 2026-08-20
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 40 Overview
-- 48 General best practices for site moves
-- 58 Prepare the new site
-- 100 Prepare URL mapping
-  - 104 Determine your old URLs
-  - 122 Create a mapping of old to new URLs
-  - 126 Update all URL details on the new site
-  - 142 Plan your redirect strategy
-- 158 Start the site move
-  - 191 Update links
-- 200 Monitor traffic
-  - 204 Use Search Console to monitor traffic
-  - 212 Use other tools to monitor traffic
-- 218 More resources
-- 224 Troubleshooting your site move
-  - 230 `noindex` or robots.txt blocks
-  - 241 Incorrect redirects
-  - 247 Other crawl errors
-  - 251 Insufficient server capacity
-  - 255 Not updating sitemaps
+- 41 Overview
+- 49 General best practices for site moves
+- 59 Prepare the new site
+- 101 Prepare URL mapping
+  - 105 Determine your old URLs
+  - 123 Create a mapping of old to new URLs
+  - 127 Update all URL details on the new site
+  - 143 Plan your redirect strategy
+- 159 Start the site move
+  - 192 Update links
+- 201 Monitor traffic
+  - 205 Use Search Console to monitor traffic
+  - 213 Use other tools to monitor traffic
+- 219 More resources
+- 225 Troubleshooting your site move
+  - 231 `noindex` or robots.txt blocks
+  - 242 Incorrect redirects
+  - 248 Other crawl errors
+  - 252 Insufficient server capacity
+  - 256 Not updating sitemaps
 <!-- end of contents -->
 
 # How to move a site {#how-to-move-a-site}

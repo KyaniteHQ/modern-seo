@@ -1,27 +1,28 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/url-structure
 updated: 2026-10-21
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 33 Requirements for a crawlable URL structure
-  - 35 Follow IETF STD 66
-  - 39 Don't use URL fragments to change content
-  - 49 Use a common encoding for URL parameters
-- 87 Make it easy to understand your URL structure
-  - 96 Use descriptive URLs
-  - 114 Use your audience's language
-  - 128 Use percent encoding as necessary
-  - 182 Use hyphens to separate words
-  - 210 Use as few parameters as you can
-  - 214 Be aware that URLs are case sensitive
-  - 218 For multi-regional sites
-- 234 Avoid common issues related to URLs
-  - 242 Additive filtering of a set of items
-  - 264 Irrelevant parameters
-  - 299 Calendar issues
-  - 309 Broken relative links
-- 313 Fixing crawling-related URL structure problems
+- 34 Requirements for a crawlable URL structure
+  - 36 Follow IETF STD 66
+  - 40 Don't use URL fragments to change content
+  - 50 Use a common encoding for URL parameters
+- 88 Make it easy to understand your URL structure
+  - 97 Use descriptive URLs
+  - 115 Use your audience's language
+  - 129 Use percent encoding as necessary
+  - 183 Use hyphens to separate words
+  - 211 Use as few parameters as you can
+  - 215 Be aware that URLs are case sensitive
+  - 219 For multi-regional sites
+- 235 Avoid common issues related to URLs
+  - 243 Additive filtering of a set of items
+  - 265 Irrelevant parameters
+  - 300 Calendar issues
+  - 310 Broken relative links
+- 314 Fixing crawling-related URL structure problems
 <!-- end of contents -->
 
 # URL structure best practices for Google Search {#url-structure-best-practices-for-google-search}

@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/third-party-seo
 updated: 2026-06-05
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Google Search's guidance on using third-party SEO tools, services, and advice {#google-searchs-guidance-on-using-third-party-seo-tools,-services,-and-advice}

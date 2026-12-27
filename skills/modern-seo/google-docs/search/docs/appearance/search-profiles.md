@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/search-profiles
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Add a Search profile badge to your website {#add-a-search-profile-badge-to-your-website}

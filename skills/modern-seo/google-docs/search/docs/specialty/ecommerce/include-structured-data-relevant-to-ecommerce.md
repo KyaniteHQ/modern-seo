@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/specialty/ecommerce/include-structured-data-relevant-to-ecommerce
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Include structured data relevant to ecommerce {#include-structured-data-relevant-to-ecommerce}

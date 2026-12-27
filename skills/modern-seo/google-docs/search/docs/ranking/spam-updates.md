@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/ranking/spam-updates
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Google Search spam updates and your site {#google-search-spam-updates-and-your-site}

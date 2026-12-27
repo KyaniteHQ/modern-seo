@@ -1,25 +1,26 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
 updated: 2026-12-07
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 76 Sitemap best practices
-- 90 XML sitemap
-  - 108 Additional notes about XML sitemaps
-- 119 RSS, mRSS, and Atom 1.0
-  - 123 Additional notes about RSS, mRSS, and Atom 1.0
-- 129 Text sitemap
-  - 138 Additional notes for text file sitemaps
-- 143 How to create a sitemap
-  - 155 Let your CMS generate a sitemap for you
-  - 159 Manually create a sitemap
-  - 165 Automatically generate a sitemap with tools
-- 171 Submit your sitemap to Google
-- 189 How to cross-submit sitemaps for multiple sites
-  - 211 Sitemap cross-submission with Search Console
-  - 217 Sitemap cross-submission with robots.txt
-- 230 Troubleshooting sitemaps
+- 77 Sitemap best practices
+- 91 XML sitemap
+  - 109 Additional notes about XML sitemaps
+- 120 RSS, mRSS, and Atom 1.0
+  - 124 Additional notes about RSS, mRSS, and Atom 1.0
+- 130 Text sitemap
+  - 139 Additional notes for text file sitemaps
+- 144 How to create a sitemap
+  - 156 Let your CMS generate a sitemap for you
+  - 160 Manually create a sitemap
+  - 166 Automatically generate a sitemap with tools
+- 172 Submit your sitemap to Google
+- 190 How to cross-submit sitemaps for multiple sites
+  - 212 Sitemap cross-submission with Search Console
+  - 218 Sitemap cross-submission with robots.txt
+- 231 Troubleshooting sitemaps
 <!-- end of contents -->
 
 # Build and submit a sitemap {#build-and-submit-a-sitemap}

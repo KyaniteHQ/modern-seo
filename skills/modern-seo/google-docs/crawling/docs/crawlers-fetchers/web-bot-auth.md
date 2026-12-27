@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/crawlers-fetchers/web-bot-auth
 updated: 2026-10-13
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Authenticate requests with Web Bot Auth (experimental) {#authenticate-requests-with-web-bot-auth-experimental}

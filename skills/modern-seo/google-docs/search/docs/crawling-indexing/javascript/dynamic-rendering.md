@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/javascript/dynamic-rendering
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Dynamic rendering as a workaround {#dynamic-rendering-as-a-workaround}

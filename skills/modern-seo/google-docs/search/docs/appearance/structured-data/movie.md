@@ -1,19 +1,20 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/movie
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 27 How to add structured data
-- 49 Examples
-  - 51 Summary page + multiple full details pages
-  - 88 Single, all-in-one-page list
-- 206 Guidelines
-- 217 Structured data type definitions
-  - 221 `Movie`
-  - 250 `aggregateRating`
-  - 275 `review`
-- 281 Troubleshooting
+- 28 How to add structured data
+- 50 Examples
+  - 52 Summary page + multiple full details pages
+  - 89 Single, all-in-one-page list
+- 207 Guidelines
+- 218 Structured data type definitions
+  - 222 `Movie`
+  - 251 `aggregateRating`
+  - 276 `review`
+- 282 Troubleshooting
 <!-- end of contents -->
 
 # Movie carousel (`Movie`) structured data {#movie-carousel-movie-structured-data}

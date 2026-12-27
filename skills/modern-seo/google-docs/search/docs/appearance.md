@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance
 updated: 2026-12-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Overview of Search appearance topics {#overview-of-search-appearance-topics}

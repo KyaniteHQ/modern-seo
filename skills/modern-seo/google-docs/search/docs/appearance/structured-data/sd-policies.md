@@ -1,23 +1,24 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
 updated: 2026-07-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 37 Technical guidelines
-  - 41 Format
-  - 49 Access
-- 53 Quality guidelines
-  - 57 Content
-  - 67 Relevance
-  - 74 Completeness
-  - 79 Location
-  - 84 Specificity
-  - 89 Images
-  - 94 Multiple items on a page
-  - 111 Nesting
-  - 149 Individual items
-    - 195 Additional tips
+- 38 Technical guidelines
+  - 42 Format
+  - 50 Access
+- 54 Quality guidelines
+  - 58 Content
+  - 68 Relevance
+  - 75 Completeness
+  - 80 Location
+  - 85 Specificity
+  - 90 Images
+  - 95 Multiple items on a page
+  - 112 Nesting
+  - 150 Individual items
+    - 196 Additional tips
 <!-- end of contents -->
 
 # General structured data guidelines {#general-structured-data-guidelines}

@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/javascript/fix-search-javascript
 updated: 2025-12-18
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Fix Search-related JavaScript problems {#fix-search-related-javascript-problems}

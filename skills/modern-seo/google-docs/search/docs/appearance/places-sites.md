@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/places-sites
 updated: 2026-09-11
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Places sites: aggregator carousel and refinement chip {#places-sites:-aggregator-carousel-and-refinement-chip}

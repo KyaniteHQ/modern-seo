@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/control-what-you-share
 updated: 2026-10-21
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Control what you share with Google Search {#control-what-you-share-with-google-search}

@@ -1,19 +1,20 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/paywalled-content
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 26 Example
-- 69 Guidelines
-- 81 Add markup to paywalled content
-  - 121 Multiple paywalled sections
-  - 161 Supported types
-- 209 AMP considerations
-- 217 Generative AI in Search considerations
-- 221 Make sure Google can crawl and index your pages
-- 227 Control what information is shown in search results
-- 231 Troubleshooting
+- 27 Example
+- 70 Guidelines
+- 82 Add markup to paywalled content
+  - 122 Multiple paywalled sections
+  - 162 Supported types
+- 210 AMP considerations
+- 218 Generative AI in Search considerations
+- 222 Make sure Google can crawl and index your pages
+- 228 Control what information is shown in search results
+- 232 Troubleshooting
 <!-- end of contents -->
 
 # Structured data for subscription and paywalled content (`CreativeWork`) {#structured-data-for-subscription-and-paywalled-content-creativework}

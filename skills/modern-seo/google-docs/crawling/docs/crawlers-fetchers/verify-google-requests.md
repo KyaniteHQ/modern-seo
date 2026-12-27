@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests
 updated: 2026-11-23
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Verify requests from Google crawlers and fetchers {#verify-requests-from-google-crawlers-and-fetchers}

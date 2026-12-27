@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Google Search's guidance on using generative AI content on your website {#google-searchs-guidance-on-using-generative-ai-content-on-your-website}

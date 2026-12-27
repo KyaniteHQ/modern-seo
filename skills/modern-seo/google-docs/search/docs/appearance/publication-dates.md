@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/publication-dates
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Influence your byline dates in Google Search {#influence-your-byline-dates-in-google-search}

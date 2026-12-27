@@ -1,22 +1,23 @@
 ---
 source: https://developers.google.com/search/docs/specialty/explicit/guidelines
 updated: 2026-12-09
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 29 How Google handles explicit content in Search results
-  - 33 How SafeSearch works
-  - 50 How Google handles sites with a significant amount of removals of violative sexually explicit content
-- 59 Best practices
-  - 70 Prevent user-generated harmful content on your platform
-    - 74 Implementing proactive CSAM detection in user-generated content
-  - 80 Allow Google to fetch your video content files
-  - 94 Allow Googlebot to crawl without age gate
-  - 100 Group explicit pages in a separate domain or subdomain
-  - 109 Mark specific pages as explicit with metadata
-    - 116 Add metadata to pages with sexually explicit content
-    - 129 Use the `<video:family_friendly>` tag in your video sitemap
-  - 133 For Google Shopping features: label adult products in ecommerce feeds or markup
+- 30 How Google handles explicit content in Search results
+  - 34 How SafeSearch works
+  - 51 How Google handles sites with a significant amount of removals of violative sexually explicit content
+- 60 Best practices
+  - 71 Prevent user-generated harmful content on your platform
+    - 75 Implementing proactive CSAM detection in user-generated content
+  - 81 Allow Google to fetch your video content files
+  - 95 Allow Googlebot to crawl without age gate
+  - 101 Group explicit pages in a separate domain or subdomain
+  - 110 Mark specific pages as explicit with metadata
+    - 117 Add metadata to pages with sexually explicit content
+    - 130 Use the `<video:family_friendly>` tag in your video sitemap
+  - 134 For Google Shopping features: label adult products in ecommerce feeds or markup
 <!-- end of contents -->
 
 # Guidelines for sites with explicit content {#guidelines-for-sites-with-explicit-content}

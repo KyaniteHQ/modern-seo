@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/crawlers-fetchers/reduce-crawl-rate
 updated: 2026-10-06
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Reduce the Google crawl rate {#reduce-the-google-crawl-rate}

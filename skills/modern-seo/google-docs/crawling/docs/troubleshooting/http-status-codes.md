@@ -1,14 +1,15 @@
 ---
 source: https://developers.google.com/crawling/docs/troubleshooting/http-status-codes
 updated: 2026-02-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 21 HTTP status codes
-  - 34 `2xx (success)`
-  - 52 `3xx (redirection)`
-  - 83 `4xx (client errors)`
-  - 112 `5xx (server errors)`
+- 22 HTTP status codes
+  - 35 `2xx (success)`
+  - 53 `3xx (redirection)`
+  - 84 `4xx (client errors)`
+  - 113 `5xx (server errors)`
 <!-- end of contents -->
 
 # How HTTP status codes affect Google's crawlers {#how-http-status-codes-affect-googles-crawlers}

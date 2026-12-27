@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/get-started-developers
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Get started with Search: a developer's guide {#get-started-with-search:-a-developers-guide}

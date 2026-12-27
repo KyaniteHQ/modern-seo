@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/google-extended
 updated: 2026-11-24
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Overview of the `Google-Extended` token {#overview-of-the-google-extended-token}

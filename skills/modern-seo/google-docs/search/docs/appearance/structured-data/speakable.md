@@ -1,19 +1,20 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/speakable
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 28 Example
-- 59 Country and language availability
-- 63 Getting started
-- 70 Guidelines
-  - 79 Technical guidelines
-  - 86 Content guidelines
-- 94 Structured data type definitions
-- 136 Troubleshooting
-  - 149 Can't trigger content
-- 163 More audio solutions
+- 29 Example
+- 60 Country and language availability
+- 64 Getting started
+- 71 Guidelines
+  - 80 Technical guidelines
+  - 87 Content guidelines
+- 95 Structured data type definitions
+- 137 Troubleshooting
+  - 150 Can't trigger content
+- 164 More audio solutions
 <!-- end of contents -->
 
 # Speakable (`Article`, `WebPage`) structured data (BETA) {#speakable-article,-webpage-structured-data-beta}

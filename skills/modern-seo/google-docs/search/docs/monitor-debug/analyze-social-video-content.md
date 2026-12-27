@@ -1,18 +1,19 @@
 ---
 source: https://developers.google.com/search/docs/monitor-debug/analyze-social-video-content
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 28 Get started with Search Console
-- 43 What data and reports you'll get access to
-- 63 Spot trending search queries for your content
-- 73 Check for trending content with the 24-hour filter
-- 81 Understand and compare different types of content
-  - 85 Compare playlists
-  - 91 Compare formats
-- 100 Compare data across platforms
-- 126 Optimize your content strategy
+- 29 Get started with Search Console
+- 44 What data and reports you'll get access to
+- 64 Spot trending search queries for your content
+- 74 Check for trending content with the 24-hour filter
+- 82 Understand and compare different types of content
+  - 86 Compare playlists
+  - 92 Compare formats
+- 101 Compare data across platforms
+- 127 Optimize your content strategy
 <!-- end of contents -->
 
 # Analyze your social and video platform content performance in Search Console {#analyze-your-social-and-video-platform-content-performance-in-search-console}

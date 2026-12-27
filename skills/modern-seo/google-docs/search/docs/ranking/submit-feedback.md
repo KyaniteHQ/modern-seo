@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/ranking/submit-feedback
 updated: 2026-12-03
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Submit feedback about ranking changes in Google Search {#submit-feedback-about-ranking-changes-in-google-search}

@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/faceted-navigation
 updated: 2025-12-18
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Managing crawling of faceted navigation URLs {#managing-crawling-of-faceted-navigation-urls}

@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Avoid intrusive interstitials and dialogs {#avoid-intrusive-interstitials-and-dialogs}

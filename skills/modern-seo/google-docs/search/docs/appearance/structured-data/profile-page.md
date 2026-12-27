@@ -1,22 +1,23 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/profile-page
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 30 How to add structured data
-- 52 Examples
-- 141 Guidelines
-  - 150 Content guidelines
-  - 166 Technical guidelines
-- 189 Structured data type definitions
-  - 193 `ProfilePage`
-  - 221 `Person` or `Organization`
-- 310 Monitor rich results with Search Console
-  - 320 After deploying structured data for the first time
-  - 328 After releasing new templates or updating your code
-  - 335 Analyzing traffic periodically
-- 339 Troubleshooting
+- 31 How to add structured data
+- 53 Examples
+- 142 Guidelines
+  - 151 Content guidelines
+  - 167 Technical guidelines
+- 190 Structured data type definitions
+  - 194 `ProfilePage`
+  - 222 `Person` or `Organization`
+- 311 Monitor rich results with Search Console
+  - 321 After deploying structured data for the first time
+  - 329 After releasing new templates or updating your code
+  - 336 Analyzing traffic periodically
+- 340 Troubleshooting
 <!-- end of contents -->
 
 # Profile page (`ProfilePage`) structured data {#profile-page-profilepage-structured-data}

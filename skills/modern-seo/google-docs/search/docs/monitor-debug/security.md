@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/monitor-debug/security
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Preventing and monitoring abuse on your site {#preventing-and-monitoring-abuse-on-your-site}

@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/monitor-debug/bubble-chart-analysis
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Improving SEO with a Search Console bubble chart {#improving-seo-with-a-search-console-bubble-chart}

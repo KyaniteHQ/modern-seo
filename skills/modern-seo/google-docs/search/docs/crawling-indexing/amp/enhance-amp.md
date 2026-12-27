@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/amp/enhance-amp
 updated: 2026-07-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Enhance AMP content in Google Search {#enhance-amp-content-in-google-search}

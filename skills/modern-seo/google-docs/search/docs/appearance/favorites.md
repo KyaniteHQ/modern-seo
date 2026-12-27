@@ -1,22 +1,23 @@
 ---
 source: https://developers.google.com/search/docs/appearance/favorites
 updated: 2026-12-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 28 Feature availability
-- 36 How to help users find your site as a favorite
-  - 50 Standard JavaScript implementation (recommended)
-    - 75 Set the button theme
-    - 83 Override the button language
-    - 93 Customize the button label
-  - 105 Advanced JavaScript implementation with custom design assets
-    - 111 ES Module imports
-    - 133 Standard script callback queues
-  - 168 Deeplink implementation
-    - 178 Example text link
-    - 187 Example clickable image link
-    - 196 Button image assets
+- 29 Feature availability
+- 37 How to help users find your site as a favorite
+  - 51 Standard JavaScript implementation (recommended)
+    - 76 Set the button theme
+    - 84 Override the button language
+    - 94 Customize the button label
+  - 106 Advanced JavaScript implementation with custom design assets
+    - 112 ES Module imports
+    - 134 Standard script callback queues
+  - 169 Deeplink implementation
+    - 179 Example text link
+    - 188 Example clickable image link
+    - 197 Button image assets
 <!-- end of contents -->
 
 # Help your readers find your site through favorites in Google Search {#help-your-readers-find-your-site-through-favorites-in-google-search}

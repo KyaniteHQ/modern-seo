@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/how-search-works
 updated: 2025-12-18
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # In-depth guide to how Google Search works {#in-depth-guide-to-how-google-search-works}

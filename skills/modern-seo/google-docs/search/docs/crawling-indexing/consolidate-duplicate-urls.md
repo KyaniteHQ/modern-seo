@@ -1,20 +1,21 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
 updated: 2026-07-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 34 Reasons to specify a canonical URL
-- 45 Best practices
-- 59 Comparison of canonicalization methods
-- 112 Use `rel="canonical"` `link` annotations
-  - 123 The `rel="canonical"` `link` element
-  - 169 The `rel="canonical"` HTTP header
-- 187 Use a sitemap
-- 193 Use redirects
-- 207 Other signals
-  - 211 Prefer HTTPS over HTTP for canonical URLs
-  - 232 Prefer URLs in `hreflang` clusters
+- 35 Reasons to specify a canonical URL
+- 46 Best practices
+- 60 Comparison of canonicalization methods
+- 113 Use `rel="canonical"` `link` annotations
+  - 124 The `rel="canonical"` `link` element
+  - 170 The `rel="canonical"` HTTP header
+- 188 Use a sitemap
+- 194 Use redirects
+- 208 Other signals
+  - 212 Prefer HTTPS over HTTP for canonical URLs
+  - 233 Prefer URLs in `hreflang` clusters
 <!-- end of contents -->
 
 # How to specify a canonical URL with rel="canonical" and other methods {#how-to-specify-a-canonical-url-with-rel=canonical-and-other-methods}

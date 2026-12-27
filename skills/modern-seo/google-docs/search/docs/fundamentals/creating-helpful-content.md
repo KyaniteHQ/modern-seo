@@ -1,22 +1,23 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 updated: 2026-10-05
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 26 Self-assess your content
-  - 32 Content and quality questions
-  - 47 Expertise questions
-- 54 Provide a great page experience
-- 58 Focus on people-first content
-- 68 Avoid creating search engine-first content
-  - 84 What about SEO? Isn't that search engine-first?
-- 88 Get to know E-E-A-T and the quality rater guidelines
-- 105 Main content
-- 122 Ask "Who, How, and Why" about your content
-  - 126 Who (created the content)
-  - 138 How (the content was created)
-  - 154 Why (was the content created)
+- 27 Self-assess your content
+  - 33 Content and quality questions
+  - 48 Expertise questions
+- 55 Provide a great page experience
+- 59 Focus on people-first content
+- 69 Avoid creating search engine-first content
+  - 85 What about SEO? Isn't that search engine-first?
+- 89 Get to know E-E-A-T and the quality rater guidelines
+- 106 Main content
+- 123 Ask "Who, How, and Why" about your content
+  - 127 Who (created the content)
+  - 139 How (the content was created)
+  - 155 Why (was the content created)
 <!-- end of contents -->
 
 # Creating helpful, reliable, people-first content {#creating-helpful,-reliable,-people-first-content}

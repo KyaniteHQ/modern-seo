@@ -1,23 +1,24 @@
 ---
 source: https://developers.google.com/search/docs/appearance/site-names
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 33 Feature availability
-- 37 How site names in Google Search are created
-- 45 Choosing your site name
-- 53 How to add a site name with structured data
-  - 64 Follow the guidelines
-    - 68 Technical guidelines
-  - 83 Add required site name properties
-    - 103 JSON-LD
-    - 123 Microdata
-  - 140 Add an alternative site name
-    - 168 JSON-LD
-    - 189 Microdata
-  - 206 Test structured data
-- 217 What to do if your preferred site name isn't selected
+- 34 Feature availability
+- 38 How site names in Google Search are created
+- 46 Choosing your site name
+- 54 How to add a site name with structured data
+  - 65 Follow the guidelines
+    - 69 Technical guidelines
+  - 84 Add required site name properties
+    - 104 JSON-LD
+    - 124 Microdata
+  - 141 Add an alternative site name
+    - 169 JSON-LD
+    - 190 Microdata
+  - 207 Test structured data
+- 218 What to do if your preferred site name isn't selected
 <!-- end of contents -->
 
 # Provide a site name to Google Search {#provide-a-site-name-to-google-search}

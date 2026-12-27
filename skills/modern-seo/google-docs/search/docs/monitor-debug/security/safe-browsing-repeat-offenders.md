@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/monitor-debug/security/safe-browsing-repeat-offenders
 updated: 2026-11-19
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Google Safe Browsing Repeat Offenders Policy {#google-safe-browsing-repeat-offenders-policy}

@@ -1,16 +1,17 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/software-app
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 25 How to add structured data
-- 47 Examples
-- 138 Guidelines
-- 148 Structured data type definitions
-  - 152 `SoftwareApplication`
-  - 246 Extended properties for app subtypes
-- 260 Troubleshooting
+- 26 How to add structured data
+- 48 Examples
+- 139 Guidelines
+- 149 Structured data type definitions
+  - 153 `SoftwareApplication`
+  - 247 Extended properties for app subtypes
+- 261 Troubleshooting
 <!-- end of contents -->
 
 # Software app (`SoftwareApplication`) structured data {#software-app-softwareapplication-structured-data}

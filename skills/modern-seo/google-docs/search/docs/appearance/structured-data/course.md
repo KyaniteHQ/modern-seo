@@ -1,21 +1,22 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/course
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 27 Feature availability
-- 31 How to add structured data
-- 53 Examples
-  - 55 Single course details page
-  - 85 Single, all-in-one page
-- 155 Guidelines
-  - 168 Content guidelines
-  - 174 Technical guidelines
-- 187 Structured data type definitions
-  - 191 `Course`
-  - 219 `ItemList`
-- 245 Troubleshooting
+- 28 Feature availability
+- 32 How to add structured data
+- 54 Examples
+  - 56 Single course details page
+  - 86 Single, all-in-one page
+- 156 Guidelines
+  - 169 Content guidelines
+  - 175 Technical guidelines
+- 188 Structured data type definitions
+  - 192 `Course`
+  - 220 `ItemList`
+- 246 Troubleshooting
 <!-- end of contents -->
 
 # Course list (`Course`) structured data {#course-list-course-structured-data}

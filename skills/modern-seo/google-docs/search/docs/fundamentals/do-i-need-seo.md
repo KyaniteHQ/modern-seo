@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/do-i-need-seo
 updated: 2026-06-05
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Do you need an SEO? {#do-you-need-an-seo}

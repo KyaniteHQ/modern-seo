@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/enriched-search-results
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Enriched search results {#enriched-search-results}

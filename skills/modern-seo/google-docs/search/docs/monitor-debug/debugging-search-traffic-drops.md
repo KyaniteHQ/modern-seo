@@ -1,25 +1,26 @@
 ---
 source: https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 31 Main causes for drops in organic Search traffic
-  - 47 Algorithmic update
-  - 59 Small drop in position
-  - 65 Large drop in position
-  - 74 Technical issues
-  - 82 Security issues
-  - 88 Spam issues
-  - 94 Seasonality and changing interests
-  - 100 Site moves and migrations
-- 106 Analyze your Search traffic drop pattern
-  - 114 Change the date range to include 16 months
-  - 124 Compare the drop period to a similar period
-  - 134 Analyze different search types separately
-  - 140 Monitor your average position in search results
-  - 146 Look for patterns in the pages affected
-- 154 Investigate overall trends in your industry
+- 32 Main causes for drops in organic Search traffic
+  - 48 Algorithmic update
+  - 60 Small drop in position
+  - 66 Large drop in position
+  - 75 Technical issues
+  - 83 Security issues
+  - 89 Spam issues
+  - 95 Seasonality and changing interests
+  - 101 Site moves and migrations
+- 107 Analyze your Search traffic drop pattern
+  - 115 Change the date range to include 16 months
+  - 125 Compare the drop period to a similar period
+  - 135 Analyze different search types separately
+  - 141 Monitor your average position in search results
+  - 147 Look for patterns in the pages affected
+- 155 Investigate overall trends in your industry
 <!-- end of contents -->
 
 # Debugging drops in Google Search traffic {#debugging-drops-in-google-search-traffic}

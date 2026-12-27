@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/package-tracking
 updated: 2026-07-14
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Package tracking Early Adopters Program {#package-tracking-early-adopters-program}

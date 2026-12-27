@@ -1,20 +1,21 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/vacation-rental
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 26 Before You Begin
-- 32 How to add structured data
-- 54 Example
-- 193 Eligibility guidelines
-- 204 Structured data type definitions
-  - 208 `VacationRental`
-- 725 Monitor rich results with Search Console
-  - 735 After deploying structured data for the first time
-  - 743 After releasing new templates or updating your code
-  - 750 Analyzing traffic periodically
-- 754 Troubleshooting
+- 27 Before You Begin
+- 33 How to add structured data
+- 55 Example
+- 194 Eligibility guidelines
+- 205 Structured data type definitions
+  - 209 `VacationRental`
+- 726 Monitor rich results with Search Console
+  - 736 After deploying structured data for the first time
+  - 744 After releasing new templates or updating your code
+  - 751 Analyzing traffic periodically
+- 755 Troubleshooting
 <!-- end of contents -->
 
 # Vacation rental (`VacationRental`) structured data {#vacation-rental-vacationrental-structured-data}

@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/snippet
 updated: 2026-04-20
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Control your snippets in search results {#control-your-snippets-in-search-results}

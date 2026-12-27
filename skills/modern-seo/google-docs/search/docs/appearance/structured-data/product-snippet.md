@@ -1,40 +1,41 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/product-snippet
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 51 How to add structured data
-- 73 Examples
-  - 77 Product review page
-    - 81 JSON-LD
-    - 120 RDFa
-    - 159 Microdata
-  - 192 Pros and cons
-    - 198 JSON-LD
-    - 257 RDFa
-    - 311 Microdata
-  - 353 Shopping aggregator page
-    - 357 JSON-LD
-    - 414 RDFa
-    - 473 Microdata
-- 520 Guidelines
-  - 529 Technical guidelines
-  - 553 Content guidelines
-- 557 Structured data type definitions
-  - 561 `Product`
-  - 614 Product Reviews
-    - 616 `Review`
-    - 693 `ItemList` for Positive and Negative Notes
-  - 721 Offer details
-    - 723 `Offer`
-    - 809 `UnitPriceSpecification`
-    - 831 `AggregateOffer`
-- 863 Monitor rich results with Search Console
-  - 873 After deploying structured data for the first time
-  - 881 After releasing new templates or updating your code
-  - 888 Analyzing traffic periodically
-- 899 Troubleshooting
+- 52 How to add structured data
+- 74 Examples
+  - 78 Product review page
+    - 82 JSON-LD
+    - 121 RDFa
+    - 160 Microdata
+  - 193 Pros and cons
+    - 199 JSON-LD
+    - 258 RDFa
+    - 312 Microdata
+  - 354 Shopping aggregator page
+    - 358 JSON-LD
+    - 415 RDFa
+    - 474 Microdata
+- 521 Guidelines
+  - 530 Technical guidelines
+  - 554 Content guidelines
+- 558 Structured data type definitions
+  - 562 `Product`
+  - 615 Product Reviews
+    - 617 `Review`
+    - 694 `ItemList` for Positive and Negative Notes
+  - 722 Offer details
+    - 724 `Offer`
+    - 810 `UnitPriceSpecification`
+    - 832 `AggregateOffer`
+- 864 Monitor rich results with Search Console
+  - 874 After deploying structured data for the first time
+  - 882 After releasing new templates or updating your code
+  - 889 Analyzing traffic periodically
+- 900 Troubleshooting
 <!-- end of contents -->
 
 # Product snippet (`Product`, `Review`, `Offer`) structured data {#product-snippet-product,-review,-offer-structured-data}

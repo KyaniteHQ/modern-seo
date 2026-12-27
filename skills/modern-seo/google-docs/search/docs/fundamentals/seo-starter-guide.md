@@ -1,35 +1,36 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 43 How does Google Search work?
-- 49 How long until I see impact in search results?
-- 53 Help Google find your content
-  - 61 Check if Google can see your page the same way a user does
-  - 69 Don't want a page in Google's search results?
-- 73 Organize your site
-  - 77 Use descriptive URLs
-  - 95 Group topically similar pages in directories
-  - 109 Reduce duplicate content
-- 119 Make your site interesting and useful
-  - 128 Expect your readers' search terms
-  - 134 Avoid distracting advertisements
-  - 138 Link to relevant resources
-    - 144 Write good link text
-    - 148 Link when you need to
-- 154 Influence how your site looks in Google Search
-  - 160 Influence your title links
-  - 175 Control your snippets
-- 185 Add images to your site, and optimize them
-  - 191 Add high-quality images near relevant text
-  - 199 Add descriptive alt text to the image
-- 203 Optimize your videos
-- 212 Promote your website
-- 227 Things we believe you shouldn't focus on
-- 273 Next steps
-  - 279 Stay informed and ask questions
+- 44 How does Google Search work?
+- 50 How long until I see impact in search results?
+- 54 Help Google find your content
+  - 62 Check if Google can see your page the same way a user does
+  - 70 Don't want a page in Google's search results?
+- 74 Organize your site
+  - 78 Use descriptive URLs
+  - 96 Group topically similar pages in directories
+  - 110 Reduce duplicate content
+- 120 Make your site interesting and useful
+  - 129 Expect your readers' search terms
+  - 135 Avoid distracting advertisements
+  - 139 Link to relevant resources
+    - 145 Write good link text
+    - 149 Link when you need to
+- 155 Influence how your site looks in Google Search
+  - 161 Influence your title links
+  - 176 Control your snippets
+- 186 Add images to your site, and optimize them
+  - 192 Add high-quality images near relevant text
+  - 200 Add descriptive alt text to the image
+- 204 Optimize your videos
+- 213 Promote your website
+- 228 Things we believe you shouldn't focus on
+- 274 Next steps
+  - 280 Stay informed and ask questions
 <!-- end of contents -->
 
 # Search Engine Optimization (SEO) Starter Guide {#search-engine-optimization-seo-starter-guide}

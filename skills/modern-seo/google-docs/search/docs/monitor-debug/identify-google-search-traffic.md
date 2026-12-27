@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Identify Google Search traffic in your web analytics or server logs {#identify-google-search-traffic-in-your-web-analytics-or-server-logs}

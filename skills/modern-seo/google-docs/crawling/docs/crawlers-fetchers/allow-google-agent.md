@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent
 updated: 2026-11-17
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Allow Google-Agent traffic {#allow-google-agent-traffic}

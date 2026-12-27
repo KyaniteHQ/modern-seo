@@ -1,46 +1,47 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/job-posting
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 60 How to add structured data
-- 88 Examples
-  - 90 Standard job posting
-  - 148 Work from home job posting
-- 200 Remove a job posting
-- 222 Mark up work from home jobs
-- 293 Update your company logo
-- 302 Technical guidelines
-- 317 Job posting content policies
-  - 321 Irrelevant content
-  - 325 Incomplete content
-  - 329 Misrepresentation
-  - 341 Profanity and vulgar language
-  - 345 Advertisements disguised as a job posting
-  - 349 Legal removal requests
-  - 353 Expired job postings
-  - 357 Jobs without a way to apply
-  - 364 Resume collection
-  - 368 Job requests
-  - 372 Payment required
-  - 376 Editorial content
-- 382 Structured data type definitions
-  - 388 `JobPosting`
-  - 704 Education and experience properties (beta)
-- 836 Troubleshooting
-  - 851 Structured data is on the wrong page
-  - 860 Content doesn't match the structured data
-  - 874 Expired jobs are still live
-  - 900 Apply option is missing
-  - 909 Logo is incorrect
-  - 920 Job location is missing or incorrect
-- 945 Monitor rich results with Search Console
-  - 955 After deploying structured data for the first time
-  - 963 After releasing new templates or updating your code
-  - 970 Analyzing traffic periodically
-  - 974 Use custom UTM parameters in Google Analytics
-- 992 Region availability
+- 61 How to add structured data
+- 89 Examples
+  - 91 Standard job posting
+  - 149 Work from home job posting
+- 201 Remove a job posting
+- 223 Mark up work from home jobs
+- 294 Update your company logo
+- 303 Technical guidelines
+- 318 Job posting content policies
+  - 322 Irrelevant content
+  - 326 Incomplete content
+  - 330 Misrepresentation
+  - 342 Profanity and vulgar language
+  - 346 Advertisements disguised as a job posting
+  - 350 Legal removal requests
+  - 354 Expired job postings
+  - 358 Jobs without a way to apply
+  - 365 Resume collection
+  - 369 Job requests
+  - 373 Payment required
+  - 377 Editorial content
+- 383 Structured data type definitions
+  - 389 `JobPosting`
+  - 705 Education and experience properties (beta)
+- 837 Troubleshooting
+  - 852 Structured data is on the wrong page
+  - 861 Content doesn't match the structured data
+  - 875 Expired jobs are still live
+  - 901 Apply option is missing
+  - 910 Logo is incorrect
+  - 921 Job location is missing or incorrect
+- 946 Monitor rich results with Search Console
+  - 956 After deploying structured data for the first time
+  - 964 After releasing new templates or updating your code
+  - 971 Analyzing traffic periodically
+  - 975 Use custom UTM parameters in Google Analytics
+- 993 Region availability
 <!-- end of contents -->
 
 # Job posting (`JobPosting`) structured data for Job Search {#job-posting-jobposting-structured-data-for-job-search}

@@ -1,52 +1,53 @@
 ---
 source: https://developers.google.com/crawling/docs/changelog
 updated: 2026-12-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 58 December 2026
-  - 62 Moved `Storebot-Google` to the special-case crawlers documentation
-  - 70 Corrected error handling details in Google's interpretation of the robots.txt specification
-- 76 November 2026
-  - 80 Added `Google-Lens` to the list of user-triggered fetchers
-  - 88 Added a page about the `Google-Extended` product token
-  - 96 Documented additional existing crawlers and user-triggered fetchers
-  - 108 Added guidance on allowing `Google-Agent`
-- 114 October 2026
-  - 118 Updated common crawlers page to mention future AI training control support
-  - 126 Updated guidance on robots.txt specifications
-  - 134 Added `Retry-After` HTTP header details to the reduce crawl rate documentation
-- 140 September 2026
-  - 144 Generalized the `Mediapartners-Google` crawler documentation
-- 150 July 2026
-  - 154 Polished and clarified the crawl budget guide
-  - 162 Updating the NotebookLM user agent
-  - 170 Corrected the user agent string for `Google-InspectionTool` user agent
-- 176 May 2026
-  - 180 Adding Web Bot Auth documentation
-- 186 March 2026
-  - 190 Added the Google-Agent user agent
-  - 198 Added an overview page about Google's web crawling
-- 204 February 2026
-  - 208 Updated the location of Google's IP ranges for common crawlers, special crawlers, and user-triggered fetchers
-  - 216 Added information about the default file size limits for Google's crawlers and fetchers
-- 222 January 2026
-  - 226 Added Google Messages to the list of user-triggered fetchers
-- 232 December 2025
-  - 236 Migrated more documentation to the Google crawling documentation site
-  - 249 Updated Google Read Aloud user agent page
-- 255 November 2025
-  - 259 Migrated documentation to the new Google crawling documentation site
-  - 273 Added the `Google-Pinpoint` fetcher
-  - 281 Added a new user-triggered fetcher
-- 285 October 2025
-  - 289 Updated the list of Google products that use the Read Aloud service
-  - 297 Added `Google-NotebookLM` to the list of user-triggered fetchers
-- 301 July 2025
-  - 305 Updated the Google Read Aloud user agent
-- 311 April 2025
-  - 315 Updated the description of the Google-Extended product token
-  - 319 Corrected the description of the crawler preferences addressed to the `Googlebot-News` user agent
+- 59 December 2026
+  - 63 Moved `Storebot-Google` to the special-case crawlers documentation
+  - 71 Corrected error handling details in Google's interpretation of the robots.txt specification
+- 77 November 2026
+  - 81 Added `Google-Lens` to the list of user-triggered fetchers
+  - 89 Added a page about the `Google-Extended` product token
+  - 97 Documented additional existing crawlers and user-triggered fetchers
+  - 109 Added guidance on allowing `Google-Agent`
+- 115 October 2026
+  - 119 Updated common crawlers page to mention future AI training control support
+  - 127 Updated guidance on robots.txt specifications
+  - 135 Added `Retry-After` HTTP header details to the reduce crawl rate documentation
+- 141 September 2026
+  - 145 Generalized the `Mediapartners-Google` crawler documentation
+- 151 July 2026
+  - 155 Polished and clarified the crawl budget guide
+  - 163 Updating the NotebookLM user agent
+  - 171 Corrected the user agent string for `Google-InspectionTool` user agent
+- 177 May 2026
+  - 181 Adding Web Bot Auth documentation
+- 187 March 2026
+  - 191 Added the Google-Agent user agent
+  - 199 Added an overview page about Google's web crawling
+- 205 February 2026
+  - 209 Updated the location of Google's IP ranges for common crawlers, special crawlers, and user-triggered fetchers
+  - 217 Added information about the default file size limits for Google's crawlers and fetchers
+- 223 January 2026
+  - 227 Added Google Messages to the list of user-triggered fetchers
+- 233 December 2025
+  - 237 Migrated more documentation to the Google crawling documentation site
+  - 250 Updated Google Read Aloud user agent page
+- 256 November 2025
+  - 260 Migrated documentation to the new Google crawling documentation site
+  - 274 Added the `Google-Pinpoint` fetcher
+  - 282 Added a new user-triggered fetcher
+- 286 October 2025
+  - 290 Updated the list of Google products that use the Read Aloud service
+  - 298 Added `Google-NotebookLM` to the list of user-triggered fetchers
+- 302 July 2025
+  - 306 Updated the Google Read Aloud user agent
+- 312 April 2025
+  - 316 Updated the description of the Google-Extended product token
+  - 320 Corrected the description of the crawler preferences addressed to the `Googlebot-News` user agent
 <!-- end of contents -->
 
 # Changelog {#changelog}

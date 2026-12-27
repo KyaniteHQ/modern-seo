@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/ad-network-and-translation
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Enabling your ad network to work with translation-related Google Search features {#enabling-your-ad-network-to-work-with-translation-related-google-search-features}

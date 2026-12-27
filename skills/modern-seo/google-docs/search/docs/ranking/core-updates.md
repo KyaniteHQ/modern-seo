@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/ranking/core-updates
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Google Search's core updates and your website {#google-searchs-core-updates-and-your-website}

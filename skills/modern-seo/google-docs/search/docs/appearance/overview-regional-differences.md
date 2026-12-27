@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/overview-regional-differences
 updated: 2026-12-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Regional differences in Search experience {#regional-differences-in-search-experience}

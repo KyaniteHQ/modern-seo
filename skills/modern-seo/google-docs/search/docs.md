@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs
 updated: 2025-02-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 ## Explore Google Search documentation to improve your site's SEO {#explore-google-search-documentation-to-improve-your-sites-seo}

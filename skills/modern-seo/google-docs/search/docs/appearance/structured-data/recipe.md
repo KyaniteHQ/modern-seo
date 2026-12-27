@@ -1,25 +1,26 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/recipe
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 39 How to add structured data
-- 61 Examples
-  - 68 Recipe on Search
-  - 164 Carousel
-- 200 Guidelines
-- 216 Structured data type definitions
-  - 220 `Recipe`
-  - 489 `HowToSection`
-  - 532 `HowToStep`
-  - 610 `HowToDirection` and `HowToTip`
-  - 624 `ItemList`
-- 662 Monitor rich results with Search Console
-  - 672 After deploying structured data for the first time
-  - 680 After releasing new templates or updating your code
-  - 687 Analyzing traffic periodically
-- 691 Troubleshooting
+- 40 How to add structured data
+- 62 Examples
+  - 69 Recipe on Search
+  - 165 Carousel
+- 201 Guidelines
+- 217 Structured data type definitions
+  - 221 `Recipe`
+  - 490 `HowToSection`
+  - 533 `HowToStep`
+  - 611 `HowToDirection` and `HowToTip`
+  - 625 `ItemList`
+- 663 Monitor rich results with Search Console
+  - 673 After deploying structured data for the first time
+  - 681 After releasing new templates or updating your code
+  - 688 Analyzing traffic periodically
+- 692 Troubleshooting
 <!-- end of contents -->
 
 # Recipe (`Recipe`, `HowTo`, `ItemList`) structured data {#recipe-recipe,-howto,-itemlist-structured-data}

@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/crawlers-fetchers/read-aloud-user-agent
 updated: 2025-12-02
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Google Read Aloud user agent {#google-read-aloud-user-agent}

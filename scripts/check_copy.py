@@ -253,7 +253,7 @@ class Copy:
     def __init__(self, folder, name):
         self.folder, self.name = folder, name
         text = (folder / name).read_text()
-        head = re.match(r"---\nsource: (\S+)\nupdated: ([^\n]+)\n---\n", text)
+        head = re.match(r"---\nsource: (\S+)\nupdated: ([^\n]+)\nchanged: [^\n]+ see NOTICE\n---\n", text)
         if not head:
             raise ValueError("no front matter")
         self.source, self.updated = head.groups()

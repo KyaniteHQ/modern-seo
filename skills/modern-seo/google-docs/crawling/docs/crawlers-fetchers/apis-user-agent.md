@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/crawlers-fetchers/apis-user-agent
 updated: 2026-11-23
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # APIs-Google user agent {#apis-google-user-agent}

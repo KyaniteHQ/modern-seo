@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
 updated: 2026-11-27
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Learn about sitemaps {#learn-about-sitemaps}

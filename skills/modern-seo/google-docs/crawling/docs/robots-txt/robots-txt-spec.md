@@ -1,27 +1,28 @@
 ---
 source: https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec
 updated: 2026-12-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 35 What is a robots.txt file
-- 55 File location and range of validity
-- 61 Examples of valid robots.txt URLs
-- 142 Handling of errors and HTTP status codes
-- 182 Caching
-- 186 File format
-- 196 Syntax
-  - 211 `user-agent`
-  - 217 `disallow`
-  - 231 `allow`
-  - 243 `sitemap`
-- 268 Grouping of lines and rules
-- 297 Order of precedence for user agents
-  - 303 Examples
-    - 305 Matching of `user-agent` fields
-    - 346 Grouping of rules
-- 390 URL matching based on path values
-- 519 Order of precedence for rules
+- 36 What is a robots.txt file
+- 56 File location and range of validity
+- 62 Examples of valid robots.txt URLs
+- 143 Handling of errors and HTTP status codes
+- 183 Caching
+- 187 File format
+- 197 Syntax
+  - 212 `user-agent`
+  - 218 `disallow`
+  - 232 `allow`
+  - 244 `sitemap`
+- 269 Grouping of lines and rules
+- 298 Order of precedence for user agents
+  - 304 Examples
+    - 306 Matching of `user-agent` fields
+    - 347 Grouping of rules
+- 391 URL matching based on path values
+- 520 Order of precedence for rules
 <!-- end of contents -->
 
 # How Google interprets the robots.txt specification {#how-google-interprets-the-robots.txt-specification}

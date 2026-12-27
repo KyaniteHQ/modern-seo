@@ -1,42 +1,43 @@
 ---
 source: https://developers.google.com/search/docs/essentials/spam-policies
 updated: 2026-11-23
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 52 Cloaking
-- 65 Doorway abuse
-- 74 Expired domain abuse
-- 82 Hacked content
-- 93 Hidden text and link abuse
-- 110 Keyword stuffing
-- 122 Link spam
-- 158 Machine-generated traffic
-- 162 Malicious practices
-  - 172 Back button hijacking FAQ
-    - 174 Some back button hijacking was caused by third-party advertising platforms. Are you preventing sites from importing code hosted by advertising platforms?
-    - 178 Can users report sites that engage in back button hijacking?
-    - 182 Does this policy apply to sites in Google Discover?
-    - 186 Does the back button hijacking policy apply if a user arrives at a website from a non-Search channel (such as social media) and experiences back button hijacking when trying to return to the source?
-    - 190 Does the back button hijacking policy apply when a website opens an external app, which then prevents the user from returning to the original destination?
-- 194 Misleading functionality
-- 201 Scaled content abuse
-- 215 Scraping
-- 224 Site reputation policy
-  - 255 More detailed guidance
-  - 290 FAQ
-    - 292 Will manual action taken outside the EEA affect the ranking of my site within the EEA?
-    - 298 A portion of my site was previously subject to manual action under this policy in the EEA. What happens now?
-    - 306 What happens when a part of my site is categorized as separate from the main domain for being out of line with this policy?
-    - 314 What can I do if I disagree with the action taken on the domain?
-- 320 Sneaky redirects
-- 335 Thin affiliation
-- 343 User-generated spam
-- 354 Other practices that can lead to demotion or removal
-  - 356 Legal removals
-  - 360 Personal information removals
-  - 364 Policy circumvention
-  - 371 Scam and fraud
+- 53 Cloaking
+- 66 Doorway abuse
+- 75 Expired domain abuse
+- 83 Hacked content
+- 94 Hidden text and link abuse
+- 111 Keyword stuffing
+- 123 Link spam
+- 159 Machine-generated traffic
+- 163 Malicious practices
+  - 173 Back button hijacking FAQ
+    - 175 Some back button hijacking was caused by third-party advertising platforms. Are you preventing sites from importing code hosted by advertising platforms?
+    - 179 Can users report sites that engage in back button hijacking?
+    - 183 Does this policy apply to sites in Google Discover?
+    - 187 Does the back button hijacking policy apply if a user arrives at a website from a non-Search channel (such as social media) and experiences back button hijacking when trying to return to the source?
+    - 191 Does the back button hijacking policy apply when a website opens an external app, which then prevents the user from returning to the original destination?
+- 195 Misleading functionality
+- 202 Scaled content abuse
+- 216 Scraping
+- 225 Site reputation policy
+  - 256 More detailed guidance
+  - 291 FAQ
+    - 293 Will manual action taken outside the EEA affect the ranking of my site within the EEA?
+    - 299 A portion of my site was previously subject to manual action under this policy in the EEA. What happens now?
+    - 307 What happens when a part of my site is categorized as separate from the main domain for being out of line with this policy?
+    - 315 What can I do if I disagree with the action taken on the domain?
+- 321 Sneaky redirects
+- 336 Thin affiliation
+- 344 User-generated spam
+- 355 Other practices that can lead to demotion or removal
+  - 357 Legal removals
+  - 361 Personal information removals
+  - 365 Policy circumvention
+  - 372 Scam and fraud
 <!-- end of contents -->
 
 # Spam policies for Google web search {#spam-policies-for-google-web-search}

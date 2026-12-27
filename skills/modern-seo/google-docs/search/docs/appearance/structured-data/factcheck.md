@@ -1,22 +1,23 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/factcheck
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 31 How to add structured data
-- 53 Example
-- 123 Eligibility guidelines
-  - 139 Technical guidelines
-- 146 Structured data type definitions
-  - 156 `ClaimReview`
-  - 226 `Claim`
-  - 277 `Rating`
-- 317 Monitor rich results with Search Console
-  - 327 After deploying structured data for the first time
-  - 335 After releasing new templates or updating your code
-  - 342 Analyzing traffic periodically
-- 346 Troubleshooting
+- 32 How to add structured data
+- 54 Example
+- 124 Eligibility guidelines
+  - 140 Technical guidelines
+- 147 Structured data type definitions
+  - 157 `ClaimReview`
+  - 227 `Claim`
+  - 278 `Rating`
+- 318 Monitor rich results with Search Console
+  - 328 After deploying structured data for the first time
+  - 336 After releasing new templates or updating your code
+  - 343 Analyzing traffic periodically
+- 347 Troubleshooting
 <!-- end of contents -->
 
 # Fact check (`ClaimReview`) structured data {#fact-check-claimreview-structured-data}

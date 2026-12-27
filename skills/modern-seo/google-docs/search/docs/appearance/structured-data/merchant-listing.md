@@ -1,59 +1,60 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 70 How to add structured data
-- 92 Examples
-  - 96 Product page with an offer
-    - 100 JSON-LD
-    - 159 RDFa
-    - 218 Microdata
-  - 267 Pricing
-  - 291 Active price
-  - 321 Sale pricing
-  - 371 Sale duration
-    - 378 Best practices:
-    - 384 Where to place the properties:
-  - 441 Member prices
-  - 555 Pricing with unit pricing measures
-  - 583 Shipping details
-    - 587 JSON-LD
-    - 673 RDFa
-    - 765 Microdata
-  - 835 Free shipping
-  - 857 Return details
-  - 909 Certifications
-  - 986 3D model
-- 1022 Guidelines
-  - 1032 Technical guidelines
-  - 1057 Content guidelines
-- 1061 Structured data type definitions
-  - 1065 Product information
-    - 1067 `Product`
-    - 1284 `3DModel`
-  - 1304 Offer details
-    - 1306 `Offer`
-    - 1455 `UnitPriceSpecification`
-    - 1547 `QuantitativeValue` (for unit pricing)
-    - 1577 `SizeSpecification`
-    - 1628 `PeopleAudience`
-    - 1676 `Certification`
-  - 1767 Shipping
-    - 1769 `OfferShippingDetails`
-    - 1820 `DefinedRegion`
-    - 1852 `ShippingDeliveryTime`
-    - 1870 `QuantitativeValue` (for shipping times)
-  - 1894 Returns
-    - 1896 `MerchantReturnPolicy`
-- 1957 Alternative approaches to configuring shipping and return settings with Google
-  - 1961 Combining multiple shipping and return configurations
-- 1971 Monitor rich results with Search Console
-  - 1981 After deploying structured data for the first time
-  - 1989 After releasing new templates or updating your code
-  - 1996 Analyzing traffic periodically
-- 2007 Troubleshooting
+- 71 How to add structured data
+- 93 Examples
+  - 97 Product page with an offer
+    - 101 JSON-LD
+    - 160 RDFa
+    - 219 Microdata
+  - 268 Pricing
+  - 292 Active price
+  - 322 Sale pricing
+  - 372 Sale duration
+    - 379 Best practices:
+    - 385 Where to place the properties:
+  - 442 Member prices
+  - 556 Pricing with unit pricing measures
+  - 584 Shipping details
+    - 588 JSON-LD
+    - 674 RDFa
+    - 766 Microdata
+  - 836 Free shipping
+  - 858 Return details
+  - 910 Certifications
+  - 987 3D model
+- 1023 Guidelines
+  - 1033 Technical guidelines
+  - 1058 Content guidelines
+- 1062 Structured data type definitions
+  - 1066 Product information
+    - 1068 `Product`
+    - 1285 `3DModel`
+  - 1305 Offer details
+    - 1307 `Offer`
+    - 1456 `UnitPriceSpecification`
+    - 1548 `QuantitativeValue` (for unit pricing)
+    - 1578 `SizeSpecification`
+    - 1629 `PeopleAudience`
+    - 1677 `Certification`
+  - 1768 Shipping
+    - 1770 `OfferShippingDetails`
+    - 1821 `DefinedRegion`
+    - 1853 `ShippingDeliveryTime`
+    - 1871 `QuantitativeValue` (for shipping times)
+  - 1895 Returns
+    - 1897 `MerchantReturnPolicy`
+- 1958 Alternative approaches to configuring shipping and return settings with Google
+  - 1962 Combining multiple shipping and return configurations
+- 1972 Monitor rich results with Search Console
+  - 1982 After deploying structured data for the first time
+  - 1990 After releasing new templates or updating your code
+  - 1997 Analyzing traffic periodically
+- 2008 Troubleshooting
 <!-- end of contents -->
 
 # Merchant listing (`Product`, `Offer`) structured data {#merchant-listing-product,-offer-structured-data}

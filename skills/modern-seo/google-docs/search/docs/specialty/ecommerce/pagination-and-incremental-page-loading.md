@@ -1,15 +1,16 @@
 ---
 source: https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 35 Selecting the best UX pattern for your site
-- 84 How Google indexes the different strategies
-- 92 Best practices when implementing pagination
-  - 100 Link pages sequentially
-  - 111 Use URLs correctly
-  - 121 Avoid indexing URLs with filters or alternative sort orders
+- 36 Selecting the best UX pattern for your site
+- 85 How Google indexes the different strategies
+- 93 Best practices when implementing pagination
+  - 101 Link pages sequentially
+  - 112 Use URLs correctly
+  - 122 Avoid indexing URLs with filters or alternative sort orders
 <!-- end of contents -->
 
 # Pagination, incremental page loading, and their impact on Google Search {#pagination,-incremental-page-loading,-and-their-impact-on-google-search}

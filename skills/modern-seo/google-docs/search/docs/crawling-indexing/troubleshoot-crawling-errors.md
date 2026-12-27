@@ -1,23 +1,24 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors
 updated: 2026-12-07
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 33 See if Googlebot is encountering availability issues on your site
-- 50 See if any parts of your site are not crawled, but should be
-- 73 See if updates are crawled quickly enough
-- 101 Improve your site's crawl efficiency
-  - 103 Increase your page loading speed
-  - 114 Specify content changes with HTTP status codes
-- 120 Hide URLs that you don't want in search results
-  - 146 `soft 404` errors
-    - 161 Fix `soft 404` errors
-      - 171 The page and content are no longer available
-        - 177 Decide whether to fix `404` errors in Search Console
-      - 198 The page or content is now somewhere else
-      - 202 The page and content still exist
-- 206 Handle overcrawling of your site (emergencies)
+- 34 See if Googlebot is encountering availability issues on your site
+- 51 See if any parts of your site are not crawled, but should be
+- 74 See if updates are crawled quickly enough
+- 102 Improve your site's crawl efficiency
+  - 104 Increase your page loading speed
+  - 115 Specify content changes with HTTP status codes
+- 121 Hide URLs that you don't want in search results
+  - 147 `soft 404` errors
+    - 162 Fix `soft 404` errors
+      - 172 The page and content are no longer available
+        - 178 Decide whether to fix `404` errors in Search Console
+      - 199 The page or content is now somewhere else
+      - 203 The page and content still exist
+- 207 Handle overcrawling of your site (emergencies)
 <!-- end of contents -->
 
 # Troubleshoot Google Search crawling errors {#troubleshoot-google-search-crawling-errors}

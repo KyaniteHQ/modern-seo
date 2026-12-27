@@ -1,26 +1,27 @@
 ---
 source: https://developers.google.com/crawling/docs/crawlers-fetchers/google-special-case-crawlers
 updated: 2026-12-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 37 AdsBot
-- 65 AdsBot Mobile Web
-- 94 Google-analytics-postbacks
-- 110 Google-Calendar-Importer
-- 126 GoogleDocs
-- 142 Google-Edu
-- 158 Google-Safety
-- 174 Google StoreBot
-- 212 `Mediapartners-Google`
-- 248 Pageburst
-- 273 PlayStore-Google
-- 294 Retired special-case crawlers
-  - 298 AdsBot Mobile Web
-  - 318 Duplex on the web
-  - 338 Google Favicon
-  - 354 Mobile Apps Android
-  - 374 Web Light
+- 38 AdsBot
+- 66 AdsBot Mobile Web
+- 95 Google-analytics-postbacks
+- 111 Google-Calendar-Importer
+- 127 GoogleDocs
+- 143 Google-Edu
+- 159 Google-Safety
+- 175 Google StoreBot
+- 213 `Mediapartners-Google`
+- 249 Pageburst
+- 274 PlayStore-Google
+- 295 Retired special-case crawlers
+  - 299 AdsBot Mobile Web
+  - 319 Duplex on the web
+  - 339 Google Favicon
+  - 355 Mobile Apps Android
+  - 375 Web Light
 <!-- end of contents -->
 
 # List of Google's special-case crawlers {#list-of-googles-special-case-crawlers}

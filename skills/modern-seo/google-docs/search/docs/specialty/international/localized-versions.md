@@ -1,22 +1,23 @@
 ---
 source: https://developers.google.com/search/docs/specialty/international/localized-versions
 updated: 2026-09-21
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 38 Methods for indicating your alternate pages
-  - 50 Guidelines for all methods
-  - 60 HTML tags
-    - 85 Example
-  - 131 HTTP Headers
-    - 154 Example
-  - 164 Sitemap
-    - 188 Example
-- 250 Supported language and region codes
-  - 277 Use the `x-default` value for unmatched languages
-- 292 Troubleshooting
-  - 294 Common Mistakes
-  - 314 Debugging `hreflang` errors
+- 39 Methods for indicating your alternate pages
+  - 51 Guidelines for all methods
+  - 61 HTML tags
+    - 86 Example
+  - 132 HTTP Headers
+    - 155 Example
+  - 165 Sitemap
+    - 189 Example
+- 251 Supported language and region codes
+  - 278 Use the `x-default` value for unmatched languages
+- 293 Troubleshooting
+  - 295 Common Mistakes
+  - 315 Debugging `hreflang` errors
 <!-- end of contents -->
 
 # Tell Google about localized versions of your page {#tell-google-about-localized-versions-of-your-page}

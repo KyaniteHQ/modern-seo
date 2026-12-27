@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/robots-txt/submit-updated-robots-txt
 updated: 2025-11-21
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Update your robots.txt file {#update-your-robots.txt-file}

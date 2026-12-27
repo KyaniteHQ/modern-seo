@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/about-crawling
 updated: 2026-03-03
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Things to know about Google's web crawling {#things-to-know-about-googles-web-crawling}

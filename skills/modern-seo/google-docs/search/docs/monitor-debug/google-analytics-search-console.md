@@ -1,21 +1,22 @@
 ---
 source: https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console
 updated: 2026-01-07
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 27 About Google Analytics and Search Console
-  - 37 Comparing data in Google Analytics and Search Console
-- 54 Monitor your Google organic search traffic in Looker Studio
-  - 60 Set up the dashboard
-  - 75 Understanding the dashboard
-    - 79 Filters and data controls
-    - 100 Metrics
-    - 134 Charts
-- 157 Investigate more deeply in Google Analytics and Search Console
-- 168 Understanding data discrepancies between Google Analytics and Search Console
-  - 175 Main reasons for a big discrepancy in clicks and sessions
-- 218 Resources for using Search Console and Google Analytics together
+- 28 About Google Analytics and Search Console
+  - 38 Comparing data in Google Analytics and Search Console
+- 55 Monitor your Google organic search traffic in Looker Studio
+  - 61 Set up the dashboard
+  - 76 Understanding the dashboard
+    - 80 Filters and data controls
+    - 101 Metrics
+    - 135 Charts
+- 158 Investigate more deeply in Google Analytics and Search Console
+- 169 Understanding data discrepancies between Google Analytics and Search Console
+  - 176 Main reasons for a big discrepancy in clicks and sessions
+- 219 Resources for using Search Console and Google Analytics together
 <!-- end of contents -->
 
 # Using Search Console and Google Analytics data for SEO {#using-search-console-and-google-analytics-data-for-seo}

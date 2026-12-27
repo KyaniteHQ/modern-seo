@@ -1,14 +1,15 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 18 Make your links crawlable
-- 86 Anchor text placement
-- 114 Write good anchor text
-- 154 Internal links: cross-reference your own content
-- 163 External links: link to other sites
+- 19 Make your links crawlable
+- 87 Anchor text placement
+- 115 Write good anchor text
+- 155 Internal links: cross-reference your own content
+- 164 External links: link to other sites
 <!-- end of contents -->
 
 # Link best practices for Google {#link-best-practices-for-google}

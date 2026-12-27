@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/amp/remove-amp
 updated: 2026-07-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Remove your AMP pages from Google Search {#remove-your-amp-pages-from-google-search}

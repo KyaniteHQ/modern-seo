@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/canonicalization
 updated: 2026-08-20
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # What is canonicalization {#what-is-canonicalization}

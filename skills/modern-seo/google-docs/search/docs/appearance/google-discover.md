@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/google-discover
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Discover and your website {#discover-and-your-website}

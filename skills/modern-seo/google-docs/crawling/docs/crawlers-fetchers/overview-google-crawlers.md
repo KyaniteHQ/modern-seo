@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers
 updated: 2026-06-12
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Overview of Google crawlers and fetchers (user agents) {#overview-of-google-crawlers-and-fetchers-user-agents}

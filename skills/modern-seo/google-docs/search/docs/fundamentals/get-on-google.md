@@ -1,17 +1,18 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/get-on-google
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 21 Basic checklist for appearing in Google Search results
-  - 25 Is your website showing up on Google?
-  - 51 Do you serve high-quality content to users?
-  - 55 Is your local business showing up on Google?
-  - 59 Is your content fast and easy to access on all devices?
-  - 63 Is your website secure?
-  - 67 Do you need additional help?
-  - 71 Is your content about a specialized topic?
+- 22 Basic checklist for appearing in Google Search results
+  - 26 Is your website showing up on Google?
+  - 52 Do you serve high-quality content to users?
+  - 56 Is your local business showing up on Google?
+  - 60 Is your content fast and easy to access on all devices?
+  - 64 Is your website secure?
+  - 68 Do you need additional help?
+  - 72 Is your content about a specialized topic?
 <!-- end of contents -->
 
 # Get your website on Google {#get-your-website-on-google}

@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/ugc-fresh-data-program
 updated: 2026-12-11
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # UGC Fresh Data Program {#ugc-fresh-data-program}

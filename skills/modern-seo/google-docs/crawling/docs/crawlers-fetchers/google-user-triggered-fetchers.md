@@ -1,26 +1,27 @@
 ---
 source: https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
 updated: 2026-11-27
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 37 APIs-Google
-- 49 Chrome Web Store
-- 61 Feedfetcher
-- 73 Gemini Notebook
-- 97 Google-Agent
-- 120 Google App Engine
-- 134 Google Apps Script
-- 146 Google Cloud Tasks
-- 158 Google Image Proxy
-- 170 Google Lens
-- 182 Google Messages
-- 194 Google Pinpoint
-- 206 Google Publisher Center
-- 218 Google Read Aloud
-- 242 Google Site Verifier
-- 254 Google Web Preview
-- 267 PageSpeed Insights
+- 38 APIs-Google
+- 50 Chrome Web Store
+- 62 Feedfetcher
+- 74 Gemini Notebook
+- 98 Google-Agent
+- 121 Google App Engine
+- 135 Google Apps Script
+- 147 Google Cloud Tasks
+- 159 Google Image Proxy
+- 171 Google Lens
+- 183 Google Messages
+- 195 Google Pinpoint
+- 207 Google Publisher Center
+- 219 Google Read Aloud
+- 243 Google Site Verifier
+- 255 Google Web Preview
+- 268 PageSpeed Insights
 <!-- end of contents -->
 
 # List of Google user-triggered fetchers {#list-of-google-user-triggered-fetchers}

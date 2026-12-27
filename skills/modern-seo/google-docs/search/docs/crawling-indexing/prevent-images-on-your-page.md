@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/prevent-images-on-your-page
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Remove images hosted on your site from search results {#remove-images-hosted-on-your-site-from-search-results}

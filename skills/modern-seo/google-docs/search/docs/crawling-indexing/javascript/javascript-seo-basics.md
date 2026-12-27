@@ -1,22 +1,23 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
 updated: 2026-03-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 32 How Google processes JavaScript
-- 58 Describe your page with unique titles and snippets
-- 62 Set the canonical URL
-- 66 Write compatible code
-- 72 Use meaningful HTTP status codes
-  - 80 Avoid `soft 404` errors in single-page apps
-- 121 Use the History API instead of fragments
-- 177 Properly inject the `rel="canonical"` link tag
-- 197 Use robots `meta` tags carefully
-- 235 Use long-lived caching
-- 239 Use structured data
-- 243 Follow best practices for web components
-- 286 Fix images and lazy-loaded content
+- 33 How Google processes JavaScript
+- 59 Describe your page with unique titles and snippets
+- 63 Set the canonical URL
+- 67 Write compatible code
+- 73 Use meaningful HTTP status codes
+  - 81 Avoid `soft 404` errors in single-page apps
+- 122 Use the History API instead of fragments
+- 178 Properly inject the `rel="canonical"` link tag
+- 198 Use robots `meta` tags carefully
+- 236 Use long-lived caching
+- 240 Use structured data
+- 244 Follow best practices for web components
+- 287 Fix images and lazy-loaded content
 <!-- end of contents -->
 
 # Understand the JavaScript SEO basics {#understand-the-javascript-seo-basics}

@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/gen-ai-controls
 updated: 2026-11-24
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Control how your content is used for generative AI at Google {#control-how-your-content-is-used-for-generative-ai-at-google}
