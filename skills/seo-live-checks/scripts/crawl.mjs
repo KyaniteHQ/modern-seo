@@ -18,11 +18,16 @@ export const MAX_PAGES = 100;
 const FILES = /\.(?:jpe?g|png|gif|webp|avif|svg|ico|css|js|mjs|json|xml|txt|pdf|zip|gz|mp4|webm|mp3|woff2?|docx?|xlsx?|pptx?|dmg|exe|rss|atom)$/i;
 // Opening some links changes something, even with GET. The crawl leaves these alone.
 const ACTIONS = /(?:log[-_]?(?:out|off)|sign[-_]?(?:out|off)|unsubscribe|unfollow|deactivate|cancel|delete|remove|(?:add|move)[-_/]?to[-_/]?(?:cart|basket|bag|wishlist)|(?:cart|basket|bag|wishlist)\/(?:add|clear|empty|update)|empty[-_]?(?:cart|basket)|[?&](?:action|do|add|token|add-to-cart|remove_item)=)/i;
+const SITEMAP_FILES = 20; // Each one costs a pause.
 const PER_PATH = 5; // Filters and calendars can create endless ?a=b addresses.
 
 // Google: pages in a numbered series may share a title (pagination doc, updated 2025-12-10).
 const LATER_PAGE = /(?:\/page[-/]?\d+(?:\.html?)?\/?$)|[?&](?:page|paged|pg)=\d+/i;
 
+/** The same site for the start address: only http or https and a leading "www." may differ. */
+export const sameSite = (a, b) => { const [x, y] = [a, b].map((u) => new URL(u).host.replace(/^www\./, '')); return x === y; };
+
+const isWeb = (u) => { try { return /^https?:$/.test(new URL(u).protocol); } catch { return false; } };
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const list = (items, n = 8) => (items.length > n ? [...items.slice(0, n), `... and ${items.length - n} more`] : items);
 
@@ -49,7 +54,8 @@ export async function crawl(target, { max = 50, delayMs = 1000, onPage = () => {
   const mayOpen = async (u) => isAllowed(rulesFor(await robotsAt(u), AGENT_TOKEN).rules, u).allowed;
   const refusal = 'robots.txt asks crawlers not to read this page';
   if (!(await mayOpen(target))) throw new Error(refusal);
-  const first = await get(target, { mayFollow: mayOpen });
+  const first = await get(target, { mayFollow: async (u) => sameSite(u, target) && (await mayOpen(u)) });
+  if (first.kept && !sameSite(first.url, target)) throw new Error(`it redirects to another site, ${first.url}, which was not opened. If that site should be tested, give its address`);
   if (first.error) throw new Error(first.kept ? refusal : first.error);
   if (looksBlocked(first)) throw new Error(looksBlocked(first));
   const start = clean(first.url);
@@ -58,10 +64,18 @@ export async function crawl(target, { max = 50, delayMs = 1000, onPage = () => {
   const robots = await robotsAt(start);
   const mine = rulesFor(robots, AGENT_TOKEN);
   const google = rulesFor(robots, 'Googlebot').rules;
-  const wait = Math.max(delayMs, Math.min((mine.crawlDelay ?? 0) * 1000, 30000));
+  const pauseFor = (group) => Math.max(delayMs, Math.min((group.crawlDelay ?? 0) * 1000, 30000));
+  const wait = pauseFor(mine);
   const allowed = (u) => isAllowed(mine.rules, u).allowed;
 
-  const sitemap = await readSitemaps(robots.sitemaps.length ? robots.sitemaps : [new URL('/sitemap.xml', origin).href], { budgetMs: 15000 });
+  const sitemap = await readSitemaps(robots.sitemaps.length ? robots.sitemaps : [new URL('/sitemap.xml', origin).href], {
+    budgetMs: 15000,
+    maxFiles: SITEMAP_FILES,
+    // A sitemap can be on another host. The robots.txt of the host that serves it decides.
+    // An address that is not valid goes on to the reader, which reports it.
+    refusal: async (u) => { if (!isWeb(u)) return null; try { return (await mayOpen(u)) ? null : 'robots.txt asks crawlers not to read it'; } catch { return 'the robots.txt of its host could not be read'; } },
+    pause: async (u) => { if (isWeb(u)) await sleep(pauseFor(rulesFor(await robotsAt(u), AGENT_TOKEN))); },
+  });
   const listed = [...sitemap.pages.keys()];
   const inSitemap = new Set(listed.filter(here).map(clean));
 
@@ -146,6 +160,7 @@ export async function crawl(target, { max = 50, delayMs = 1000, onPage = () => {
   const elsewhere = (p) => p.canonicals.filter((c) => !sameUrl(c, p.final));
   const indexable = good.filter((p) => !p.noindex && !p.refresh && !elsewhere(p).length && !closed.includes(p));
 
+  if (first.chain.length > 1) r.fact('Start address', `${target} redirects to ${first.url}`);
   r.fact('Pages read', `${pages.size}${complete ? ', everything found' : `, with ${queue.length} more waiting${stopReason ? `; ${stopReason}` : ` (limit ${max})`}`}`);
   r.fact('Pause between requests', `${wait} ms`);
   r.fact('Pages open to indexing', indexable.length);

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { after, before, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { crawl } from '../../skills/seo-live-checks/scripts/crawl.mjs';
+import { crawl, sameSite } from '../../skills/seo-live-checks/scripts/crawl.mjs';
 import { ROUTES, startFixture } from './fixture-site.mjs';
 
 let site; let report; let started;
@@ -68,4 +68,56 @@ test('it refuses to crawl when robots.txt says no or cannot be read', async () =
 test('limits on the command line', () => {
   const cli = fileURLToPath(new URL('../../skills/seo-live-checks/scripts/crawl.mjs', import.meta.url));
   for (const a of [['--max', '101'], ['--max', '0'], ['--delay', '10']]) assert.equal(spawnSync(process.execPath, [cli, 'https://example.com', ...a]).status, 2);
+});
+
+const text = (body) => () => ({ type: 'text/plain', body });
+const files = (base, names) => `<sitemapindex>${names.map((n) => `<sitemap><loc>${base}${n}</loc></sitemap>`).join('')}</sitemapindex>`;
+const list = (...pages) => (base) => ({ type: 'application/xml', body: `<urlset>${pages.map((p) => `<url><loc>${base}${p}</loc></url>`).join('')}</urlset>` });
+test('sitemap files wait their turn, and robots.txt decides which are read', async () => {
+  const r = await on({
+    '/robots.txt': text('User-agent: *\nDisallow: /private/\nCrawl-delay: 0.3\n'), '/': html('home'), '/a': html('a'),
+    '/sitemap.xml': (base) => ({ type: 'application/xml', body: files(base, ['/one.xml', '/private/two.xml', '/moved.xml']) }),
+    '/one.xml': list('/', '/a'), '/private/two.xml': list('/a'), '/moved.xml': () => ({ status: 301, headers: { location: '/private/two.xml' } }),
+  });
+  assert.ok(!r.hits.some((h) => h.path.startsWith('/private/')));
+  const at = ['/', '/sitemap.xml', '/one.xml', '/moved.xml', '/a'].map((p) => r.hits.find((h) => h.path === p).at);
+  for (let i = 1; i < at.length; i++) assert.ok(at[i] - at[i - 1] >= 290, `request ${i} came after ${at[i] - at[i - 1]} ms`);
+  assert.ok(r.skipped.some((s) => s.what === '2 sitemap file(s)' && /robots\.txt asks/.test(s.why)));
+  assert.deepEqual(r.findings.filter((f) => f.id === 'sitemap-broken'), []);
+});
+test('files that robots.txt closes do not use up the number of sitemap files', async () => {
+  const names = Array.from({ length: 60 }, (_, i) => `/${i < 30 ? 'private' : 'open'}/${i}.xml`);
+  const r = await on({ '/robots.txt': text('User-agent: *\nDisallow: /private/'), '/': html('home'), '/sitemap.xml': (base) => ({ type: 'application/xml', body: files(base, names) }), ...Object.fromEntries(names.map((n) => [n, list('/')])) });
+  assert.equal(r.hits.filter((h) => h.path.endsWith('.xml')).length, 20);
+  assert.ok(r.skipped.some((s) => s.what === 'Part of the sitemap'));
+});
+test('a sitemap on another host is read only if the robots.txt there allows it', async () => {
+  for (const [rules, read] of [['User-agent: *\nDisallow: /', false], ['User-agent: *\nDisallow: /other', true]]) {
+    const other = await startFixture({ '/robots.txt': text(rules), '/map.xml': list('/') });
+    try {
+      const r = await on({ '/robots.txt': text(`Sitemap: ${other.base}/map.xml`), '/': html('home') });
+      assert.deepEqual(other.hits.map((h) => h.path), read ? ['/robots.txt', '/map.xml'] : ['/robots.txt']);
+      assert.equal(r.skipped.some((s) => /sitemap file/.test(s.what)), !read);
+    } finally { await other.close(); }
+  }
+});
+test('a sitemap address that is not valid is still a fault', async () => {
+  const r = await on({ '/robots.txt': text('Sitemap: /sitemap.xml'), '/': html('home') });
+  assert.ok(r.findings.some((f) => f.id === 'sitemap-broken'));
+});
+test('a start address that leads to another site is not followed', async () => {
+  const other = await startFixture({ '/robots.txt': text(''), '/': html('other') });
+  try {
+    await assert.rejects(on({ '/': () => ({ status: 302, headers: { location: `${other.base}/` } }) }), (e) => e.message.includes('another site') && e.message.includes(other.base));
+    assert.deepEqual(other.hits, []);
+  } finally { await other.close(); }
+});
+test('a redirect of the start address within the site is named', async () => {
+  const r = await on({ '/': () => ({ status: 301, headers: { location: '/home' } }), '/home': html('home') });
+  assert.match(r.facts['Start address'], /\/ redirects to .*\/home$/);
+});
+test('only http or https and www may differ for the start address', () => {
+  assert.ok(sameSite('http://example.com/', 'https://www.example.com/en'));
+  assert.ok(sameSite('https://www.example.com/', 'https://example.com/'));
+  for (const u of ['https://shop.example.com/', 'https://example.org/', 'https://example.com:8443/']) assert.ok(!sameSite('https://example.com/', u), u);
 });
