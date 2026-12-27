@@ -10,10 +10,12 @@ export function parseRobots(body) {
   let current = null;
   let collectingAgents = false;
   for (const line of lines) {
-    const m = line.replace(/#.*/, '').match(/^\s*([^:]+?)\s*:\s*(.*?)\s*$/);
-    if (!m) continue;
-    const key = m[1].toLowerCase();
-    const value = m[2];
+    // Plain cuts instead of a pattern, so that no line can make this slow.
+    const text = line.split('#', 1)[0];
+    const colon = text.indexOf(':');
+    const key = text.slice(0, Math.max(colon, 0)).trim().toLowerCase();
+    if (!key) continue;
+    const value = text.slice(colon + 1).trim();
     if (key === 'sitemap') { sitemaps.push(value); continue; }
     if (key === 'user-agent') {
       if (!collectingAgents) { current = { agents: [], rules: [], crawlDelay: null }; groups.push(current); }
