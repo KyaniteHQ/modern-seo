@@ -1,40 +1,41 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/qapage
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 50 How to add structured data
-- 72 Examples
-- 221 Guidelines
-  - 229 Content guidelines
-- 262 Structured data type definitions
-  - 270 `QAPage`
-  - 280 `mainEntity`
-  - 286 `Question`
-  - 297 `answerCount`
-  - 309 `acceptedAnswer`
-  - 315 `suggestedAnswer`
-  - 321 `name`
-  - 329 `author`
-  - 337 `author.url`
-  - 384 `text`
-  - 390 `upvoteCount`
-  - 402 `Answer`
-  - 415 `text`
-  - 423 `author`
-  - 431 `author.url`
-  - 478 `upvoteCount`
-  - 484 `url`
-  - 499 `Comment`
-  - 507 `text`
-  - 515 `author`
-  - 523 `author.url`
-- 576 Monitor rich results with Search Console
-  - 586 After deploying structured data for the first time
-  - 594 After releasing new templates or updating your code
-  - 601 Analyzing traffic periodically
-- 605 Troubleshooting
+- 51 How to add structured data
+- 73 Examples
+- 222 Guidelines
+  - 230 Content guidelines
+- 263 Structured data type definitions
+  - 271 `QAPage`
+  - 281 `mainEntity`
+  - 287 `Question`
+  - 298 `answerCount`
+  - 310 `acceptedAnswer`
+  - 316 `suggestedAnswer`
+  - 322 `name`
+  - 330 `author`
+  - 338 `author.url`
+  - 385 `text`
+  - 391 `upvoteCount`
+  - 403 `Answer`
+  - 416 `text`
+  - 424 `author`
+  - 432 `author.url`
+  - 479 `upvoteCount`
+  - 485 `url`
+  - 500 `Comment`
+  - 508 `text`
+  - 516 `author`
+  - 524 `author.url`
+- 577 Monitor rich results with Search Console
+  - 587 After deploying structured data for the first time
+  - 595 After releasing new templates or updating your code
+  - 602 Analyzing traffic periodically
+- 606 Troubleshooting
 <!-- end of contents -->
 
 # Q&A (`QAPage`) structured data {#qa-qapage-structured-data}

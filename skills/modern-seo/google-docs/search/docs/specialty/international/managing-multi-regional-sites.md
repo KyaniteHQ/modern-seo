@@ -1,22 +1,23 @@
 ---
 source: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
 updated: 2026-12-07
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 26 What's the difference between multilingual and multi-regional?
-- 33 Managing multilingual versions of your site
-  - 39 Use different URLs for different language versions
-  - 47 Tell Google about your different language versions
-  - 51 Make sure the page language is obvious
-  - 57 Accented characters and searcher language
-  - 61 Let the user switch the page language
-  - 68 Use language-specific URLs
-- 72 Targeting site content to a specific country (geotargeting)
-  - 86 Using locale-specific URLs
-  - 149 How does Google determine a target locale?
-- 163 Handling duplicate pages with multilingual/multi-regional sites
-  - 167 Generic top-level domains
+- 27 What's the difference between multilingual and multi-regional?
+- 34 Managing multilingual versions of your site
+  - 40 Use different URLs for different language versions
+  - 48 Tell Google about your different language versions
+  - 52 Make sure the page language is obvious
+  - 58 Accented characters and searcher language
+  - 62 Let the user switch the page language
+  - 69 Use language-specific URLs
+- 73 Targeting site content to a specific country (geotargeting)
+  - 87 Using locale-specific URLs
+  - 150 How does Google determine a target locale?
+- 164 Handling duplicate pages with multilingual/multi-regional sites
+  - 168 Generic top-level domains
 <!-- end of contents -->
 
 # Managing multi-regional and multilingual sites {#managing-multi-regional-and-multilingual-sites}

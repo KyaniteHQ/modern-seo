@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/crawlers-fetchers/feedfetcher
 updated: 2026-02-11
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Feedfetcher {#feedfetcher}

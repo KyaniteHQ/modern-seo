@@ -380,7 +380,7 @@ class IndependentCheck(Case):
 
     def test_an_extra_page(self):
         (self.docs / "search/docs/extra.md").write_text(
-            f"---\nsource: {SITE}/search/docs/extra\nupdated: 2026-01-02\n---\n\n# Extra\n"
+            f"---\nsource: {SITE}/search/docs/extra\nupdated: 2026-01-02\nchanged: x, see NOTICE\n---\n\n# Extra\n"
         )
         self.assert_found("Google has no such page")
 
@@ -466,7 +466,8 @@ class LongPages(Case):
         self.google.page(MOVING, "Moving", body)
         self.refresh()
         lines = self.files()["search/docs/moving.md"].split("\n")
-        self.assertEqual(lines[4:6], ["", "<!-- contents: line and heading -->"])
+        self.assertIn("see NOTICE", lines[3])
+        self.assertEqual(lines[5:7], ["", "<!-- contents: line and heading -->"])
         entries = [line for line in lines if line.startswith("- ")]
         self.assertEqual(len(entries), 40)
         for entry in entries:

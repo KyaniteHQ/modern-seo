@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/generate-structured-data-with-javascript
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Generate structured data with JavaScript {#generate-structured-data-with-javascript}

@@ -1,18 +1,19 @@
 ---
 source: https://developers.google.com/search/docs/appearance/web-stories-creation-best-practices
 updated: 2026-06-09
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 22 Storytelling
-  - 30 More storytelling best practices
-- 42 Design
-  - 62 More design best practices
-- 94 SEO
-  - 129 More SEO best practices
-- 164 Technical
-  - 184 More technical best practices
-- 192 Other resources
+- 23 Storytelling
+  - 31 More storytelling best practices
+- 43 Design
+  - 63 More design best practices
+- 95 SEO
+  - 130 More SEO best practices
+- 165 Technical
+  - 185 More technical best practices
+- 193 Other resources
 <!-- end of contents -->
 
 # Best practices for creating Web Stories {#best-practices-for-creating-web-stories}

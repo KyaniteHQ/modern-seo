@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/pause-online-business
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Temporarily pause or disable a website {#temporarily-pause-or-disable-a-website}

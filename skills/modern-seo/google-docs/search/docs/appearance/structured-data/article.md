@@ -1,24 +1,25 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/article
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 30 Example
-    - 34 JSON-LD
-    - 71 Microdata
-- 115 How to add structured data
-- 137 Guidelines
-  - 148 Technical guidelines
-- 153 Structured data type definitions
-  - 157 `Article` objects
-- 233 Author markup best practices
-  - 239 Include all authors in the markup
-  - 243 Specifying multiple authors
-  - 262 Use additional fields
-  - 291 Only specify the author's name in the `author.name` property
-  - 320 Use the appropriate `Type`
-- 352 Troubleshooting
+- 31 Example
+    - 35 JSON-LD
+    - 72 Microdata
+- 116 How to add structured data
+- 138 Guidelines
+  - 149 Technical guidelines
+- 154 Structured data type definitions
+  - 158 `Article` objects
+- 234 Author markup best practices
+  - 240 Include all authors in the markup
+  - 244 Specifying multiple authors
+  - 263 Use additional fields
+  - 292 Only specify the author's name in the `author.name` property
+  - 321 Use the appropriate `Type`
+- 353 Troubleshooting
 <!-- end of contents -->
 
 # Article (`Article`, `NewsArticle`, `BlogPosting`) structured data {#article-article,-newsarticle,-blogposting-structured-data}

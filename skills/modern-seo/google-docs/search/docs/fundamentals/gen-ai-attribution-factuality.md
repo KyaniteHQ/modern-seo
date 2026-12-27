@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality
 updated: 2026-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Attribution and factuality in Search generative AI features {#attribution-and-factuality-in-search-generative-ai-features}

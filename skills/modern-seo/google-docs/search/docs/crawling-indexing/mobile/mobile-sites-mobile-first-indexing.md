@@ -1,36 +1,37 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 46 Create a mobile-friendly site
-- 59 Make sure that Google can access and render your content
-- 67 Make sure that content is the same on desktop and mobile
-- 78 Check your structured data
-- 86 Put the same metadata on both versions of your site
-- 90 Check the placement of your ads
-- 94 Check visual content
-  - 96 Check your images
-  - 109 Check your videos
-- 118 Additional best practices for separate URLs
-- 184 Troubleshooting
-  - 190 Missing structured data
-  - 202 `noindex` tag on pages
-  - 208 Missing image
-  - 219 Blocked image
-  - 225 Low quality image
-  - 231 Missing alt text
-  - 237 Missing page title
-  - 243 Missing meta description
-  - 249 Mobile URL is an error page
-  - 255 Mobile URL has anchor fragment
-  - 261 Mobile page blocked by robots.txt
-  - 267 Duplicate mobile page target
-  - 273 Desktop site redirects to the mobile home page
-  - 279 Page quality issues
-  - 290 Video issues
-  - 300 Hostload issues
+- 47 Create a mobile-friendly site
+- 60 Make sure that Google can access and render your content
+- 68 Make sure that content is the same on desktop and mobile
+- 79 Check your structured data
+- 87 Put the same metadata on both versions of your site
+- 91 Check the placement of your ads
+- 95 Check visual content
+  - 97 Check your images
+  - 110 Check your videos
+- 119 Additional best practices for separate URLs
+- 185 Troubleshooting
+  - 191 Missing structured data
+  - 203 `noindex` tag on pages
+  - 209 Missing image
+  - 220 Blocked image
+  - 226 Low quality image
+  - 232 Missing alt text
+  - 238 Missing page title
+  - 244 Missing meta description
+  - 250 Mobile URL is an error page
+  - 256 Mobile URL has anchor fragment
+  - 262 Mobile page blocked by robots.txt
+  - 268 Duplicate mobile page target
+  - 274 Desktop site redirects to the mobile home page
+  - 280 Page quality issues
+  - 291 Video issues
+  - 301 Hostload issues
 <!-- end of contents -->
 
 # Mobile site and mobile-first indexing best practices {#mobile-site-and-mobile-first-indexing-best-practices}

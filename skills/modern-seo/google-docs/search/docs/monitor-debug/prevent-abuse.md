@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/monitor-debug/prevent-abuse
 updated: 2026-10-26
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Prevent user-generated spam on your site and platform {#prevent-user-generated-spam-on-your-site-and-platform}

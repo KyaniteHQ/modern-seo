@@ -1,13 +1,14 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/combine-sitemap-extensions
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 17 Namespaces
-  - 39 Declaring multiple namespaces
-- 53 Combining sitemap extensions
-- 113 Troubleshooting sitemaps
+- 18 Namespaces
+  - 40 Declaring multiple namespaces
+- 54 Combining sitemap extensions
+- 114 Troubleshooting sitemaps
 <!-- end of contents -->
 
 # How to combine sitemap extensions {#how-to-combine-sitemap-extensions}

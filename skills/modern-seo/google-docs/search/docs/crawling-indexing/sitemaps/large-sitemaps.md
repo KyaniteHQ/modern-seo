@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/large-sitemaps
 updated: 2026-12-07
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Manage your sitemaps with a sitemap index file {#manage-your-sitemaps-with-a-sitemap-index-file}

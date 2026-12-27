@@ -1,32 +1,33 @@
 ---
 source: https://developers.google.com/search/docs/ranking/ranking-systems-guide
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 42 BERT
-- 46 Crisis information systems
-- 53 Deduplication systems
-- 59 Exact match domain system
-- 63 Freshness systems
-- 67 Link analysis systems and PageRank
-- 71 Local news systems
-- 75 MUM
-- 79 Neural matching
-- 83 Original content systems
-- 87 Removal-based demotion systems
-- 94 Passage ranking system
-- 98 RankBrain
-- 102 Reliable information systems
-- 106 Reviews system
-- 110 Site diversity system
-- 114 Spam detection systems
-- 118 Retired systems
-  - 122 Helpful content system
-  - 126 Hummingbird
-  - 130 Panda system
-  - 134 Penguin system
-- 138 Send feedback on these resources
+- 43 BERT
+- 47 Crisis information systems
+- 54 Deduplication systems
+- 60 Exact match domain system
+- 64 Freshness systems
+- 68 Link analysis systems and PageRank
+- 72 Local news systems
+- 76 MUM
+- 80 Neural matching
+- 84 Original content systems
+- 88 Removal-based demotion systems
+- 95 Passage ranking system
+- 99 RankBrain
+- 103 Reliable information systems
+- 107 Reviews system
+- 111 Site diversity system
+- 115 Spam detection systems
+- 119 Retired systems
+  - 123 Helpful content system
+  - 127 Hummingbird
+  - 131 Panda system
+  - 135 Penguin system
+- 139 Send feedback on these resources
 <!-- end of contents -->
 
 # A guide to Google Search ranking systems {#a-guide-to-google-search-ranking-systems}

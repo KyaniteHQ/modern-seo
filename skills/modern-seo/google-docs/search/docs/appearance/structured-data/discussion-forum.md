@@ -1,38 +1,39 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/discussion-forum
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 46 How to use `DiscussionForumPosting` within a forum
-- 109 How to add structured data
-- 131 Examples
-- 283 Guidelines
-  - 292 Content guidelines
-  - 315 Technical guidelines
-- 319 Structured data type definitions
-  - 325 `DiscussionForumPosting` (or `SocialMediaPosting`)
-  - 333 `author`
-  - 341 `author.name`
-  - 347 `datePublished`
-  - 365 `author.url`
-  - 406 `headline`
-  - 438 `sharedContent`
-  - 483 `url`
-  - 495 `Comment`
-  - 501 `author`
-  - 509 `datePublished`
-  - 525 `author.url`
-  - 586 `sharedContent`
-  - 625 `url`
-  - 637 `InteractionCounter`
-  - 643 `userInteractionCount`
-  - 649 `interactionType`
-- 655 Monitor rich results with Search Console
-  - 665 After deploying structured data for the first time
-  - 673 After releasing new templates or updating your code
-  - 680 Analyzing traffic periodically
-- 684 Troubleshooting
+- 47 How to use `DiscussionForumPosting` within a forum
+- 110 How to add structured data
+- 132 Examples
+- 284 Guidelines
+  - 293 Content guidelines
+  - 316 Technical guidelines
+- 320 Structured data type definitions
+  - 326 `DiscussionForumPosting` (or `SocialMediaPosting`)
+  - 334 `author`
+  - 342 `author.name`
+  - 348 `datePublished`
+  - 366 `author.url`
+  - 407 `headline`
+  - 439 `sharedContent`
+  - 484 `url`
+  - 496 `Comment`
+  - 502 `author`
+  - 510 `datePublished`
+  - 526 `author.url`
+  - 587 `sharedContent`
+  - 626 `url`
+  - 638 `InteractionCounter`
+  - 644 `userInteractionCount`
+  - 650 `interactionType`
+- 656 Monitor rich results with Search Console
+  - 666 After deploying structured data for the first time
+  - 674 After releasing new templates or updating your code
+  - 681 Analyzing traffic periodically
+- 685 Troubleshooting
 <!-- end of contents -->
 
 # Discussion forum (`DiscussionForumPosting`) structured data {#discussion-forum-discussionforumposting-structured-data}

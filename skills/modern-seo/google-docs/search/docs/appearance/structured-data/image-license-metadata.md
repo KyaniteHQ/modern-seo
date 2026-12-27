@@ -1,31 +1,32 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/image-license-metadata
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 37 Feature availability
-- 41 Prepare your web pages and images
-- 51 Add structured data or IPTC photo metadata
-  - 70 Structured data
-    - 92 Examples
-      - 94 Single image
-  - 98 JSON-LD
-  - 133 RDFa
-  - 159 Microdata
-      - 183 Single image in a `srcset` tag
-  - 187 JSON-LD
-  - 229 RDFa
-  - 263 Microdata
-      - 295 Multiple image on a page
-  - 299 JSON-LD
-  - 355 RDFa
-  - 396 Microdata
-    - 433 Structured data type definitions
-  - 503 IPTC photo metadata
-  - 543 How C2PA metadata can appear in Google Search results
-- 550 Troubleshooting
-- 581 Is it okay to remove image metadata?
+- 38 Feature availability
+- 42 Prepare your web pages and images
+- 52 Add structured data or IPTC photo metadata
+  - 71 Structured data
+    - 93 Examples
+      - 95 Single image
+  - 99 JSON-LD
+  - 134 RDFa
+  - 160 Microdata
+      - 184 Single image in a `srcset` tag
+  - 188 JSON-LD
+  - 230 RDFa
+  - 264 Microdata
+      - 296 Multiple image on a page
+  - 300 JSON-LD
+  - 356 RDFa
+  - 397 Microdata
+    - 434 Structured data type definitions
+  - 504 IPTC photo metadata
+  - 544 How C2PA metadata can appear in Google Search results
+- 551 Troubleshooting
+- 582 Is it okay to remove image metadata?
 <!-- end of contents -->
 
 # Image metadata in Google Images {#image-metadata-in-google-images}

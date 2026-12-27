@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/ranking/reviews-system
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Google Search's reviews system and your website {#google-searchs-reviews-system-and-your-website}

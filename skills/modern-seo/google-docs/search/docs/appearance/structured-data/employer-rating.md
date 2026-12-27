@@ -1,17 +1,18 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/employer-rating
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 31 Example
-- 62 How to add structured data
-- 84 Guidelines
-  - 97 Technical guidelines
-  - 103 Content guidelines
-- 109 Structured data type definitions
-  - 113 `EmployerAggregateRating`
-- 171 Troubleshooting
+- 32 Example
+- 63 How to add structured data
+- 85 Guidelines
+  - 98 Technical guidelines
+  - 104 Content guidelines
+- 110 Structured data type definitions
+  - 114 `EmployerAggregateRating`
+- 172 Troubleshooting
 <!-- end of contents -->
 
 # Employer aggregate rating (`EmployerAggregateRating`) structured data {#employer-aggregate-rating-employeraggregaterating-structured-data}

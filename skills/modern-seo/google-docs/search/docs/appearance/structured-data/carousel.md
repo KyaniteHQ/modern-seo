@@ -1,25 +1,26 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/carousel
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 41 Add structured data
-  - 75 Summary page and multiple detail pages
-    - 79 Summary page
-    - 141 Details page
-    - 147 Peanut butter cookies
-    - 241 Triple Chocolate Chunk Cookies
-    - 335 Snickerdoodles
-  - 429 Single, all-in-one-page list
-- 551 Guidelines
-- 560 Validate and deploy structured data
-- 575 Structured data type definitions
-  - 579 `ItemList`
-  - 595 `ListItem`
-    - 610 Summary pages
-    - 628 All-in-one pages
-- 671 Troubleshooting
+- 42 Add structured data
+  - 76 Summary page and multiple detail pages
+    - 80 Summary page
+    - 142 Details page
+    - 148 Peanut butter cookies
+    - 242 Triple Chocolate Chunk Cookies
+    - 336 Snickerdoodles
+  - 430 Single, all-in-one-page list
+- 552 Guidelines
+- 561 Validate and deploy structured data
+- 576 Structured data type definitions
+  - 580 `ItemList`
+  - 596 `ListItem`
+    - 611 Summary pages
+    - 629 All-in-one pages
+- 672 Troubleshooting
 <!-- end of contents -->
 
 # Carousel (`ItemList`) structured data {#carousel-itemlist-structured-data}

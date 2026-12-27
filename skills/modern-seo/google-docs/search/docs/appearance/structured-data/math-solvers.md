@@ -1,20 +1,21 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/math-solvers
 updated: 2025-12-18
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 29 How to add structured data
-- 51 Examples
-  - 53 One solver action
-  - 106 Two solver actions
-- 145 Guidelines
-  - 154 Technical Guidelines
-  - 161 Content guidelines
-- 172 Structured data type definitions
-  - 176 MathSolver
-  - 341 LearningResource
-- 364 Problem Type Definitions
+- 30 How to add structured data
+- 52 Examples
+  - 54 One solver action
+  - 107 Two solver actions
+- 146 Guidelines
+  - 155 Technical Guidelines
+  - 162 Content guidelines
+- 173 Structured data type definitions
+  - 177 MathSolver
+  - 342 LearningResource
+- 365 Problem Type Definitions
 <!-- end of contents -->
 
 # Math solver (`MathSolver`) structured data {#math-solver-mathsolver-structured-data}

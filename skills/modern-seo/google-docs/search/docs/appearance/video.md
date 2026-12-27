@@ -1,31 +1,32 @@
 ---
 source: https://developers.google.com/search/docs/appearance/video
 updated: 2025-12-18
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 48 Help Google find your videos
-- 60 Ensure your videos can be indexed
-  - 80 Use a supported video file type
-  - 86 Use stable URLs
-  - 94 Create a dedicated watch page for each video
-  - 120 Using third-party embedded players
-- 126 Which URL is which?
-  - 209 Provide a high-quality video thumbnail
-  - 240 Provide consistent and unique information in your structured data
-- 244 Enable specific video features
-  - 249 Video previews
-  - 255 Key moments
-  - 270 Live Badge
-- 276 Allow Google to fetch your video files
-- 296 Remove or restrict your videos
-  - 298 Remove a video
-  - 337 Restrict a video based on the user's location
-    - 341 Restrict using structured data
-    - 347 Restrict using a video sitemap
-- 377 Optimize for SafeSearch
-- 381 Monitor video watch pages with Search Console
-- 389 Troubleshoot video issues
+- 49 Help Google find your videos
+- 61 Ensure your videos can be indexed
+  - 81 Use a supported video file type
+  - 87 Use stable URLs
+  - 95 Create a dedicated watch page for each video
+  - 121 Using third-party embedded players
+- 127 Which URL is which?
+  - 210 Provide a high-quality video thumbnail
+  - 241 Provide consistent and unique information in your structured data
+- 245 Enable specific video features
+  - 250 Video previews
+  - 256 Key moments
+  - 271 Live Badge
+- 277 Allow Google to fetch your video files
+- 297 Remove or restrict your videos
+  - 299 Remove a video
+  - 338 Restrict a video based on the user's location
+    - 342 Restrict using structured data
+    - 348 Restrict using a video sitemap
+- 378 Optimize for SafeSearch
+- 382 Monitor video watch pages with Search Console
+- 390 Troubleshoot video issues
 <!-- end of contents -->
 
 # Video SEO best practices {#video-seo-best-practices}

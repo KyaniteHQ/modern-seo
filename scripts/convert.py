@@ -536,7 +536,9 @@ def headings_with_lines(lines):
 
 def finish(page, text):
     """Adds the source, the date and, on a long page, a contents list with line numbers."""
-    head = ["---", f"source: {ORIGIN}{page.path}", f"updated: {page.updated}", "---", ""]
+    # Apache 2.0, section 4(b), asks for a notice in each changed file.
+    changed = "changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE"
+    head = ["---", f"source: {ORIGIN}{page.path}", f"updated: {page.updated}", changed, "---", ""]
     lines = text.rstrip("\n").split("\n")
     entries = [(n, line) for n, line in headings_with_lines(lines) if not line.startswith("# ")]
     while len(entries) > LONGEST_CONTENTS and len({line.split()[0] for _, line in entries}) > 1:

@@ -36,7 +36,7 @@ CODEX = "codex exec --json --sandbox read-only --skip-git-repo-check --ephemeral
 def command(agent, model):
     if agent == "claude":
         return [*CLAUDE, model], ".claude/skills", "/modern-seo "
-    return [*CODEX, "--effort", "medium", "--model", model, "-"], ".agents/skills", "$modern-seo "
+    return [*CODEX, "-c", 'model_reasoning_effort="medium"', "--model", model, "-"], ".agents/skills", "$modern-seo "
 
 
 def ask(question, target, agent, model):

@@ -1,0 +1,523 @@
+[
+ {
+  "id": "chatgpt-show-but-no-training",
+  "question": "I run a recipe site. Last year I added lines to my robots.txt that shut out everything from OpenAI, because I don't want my recipes used to build their AI. Now friends say competitors show up when they ask ChatGPT for dinner ideas and I don't. Can I get back into ChatGPT's answers without giving up my recipes for training?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md"
+  ],
+  "facts": [
+   "Yes: the two are separate settings. Allow OAI-SearchBot (the search crawler) and keep GPTBot (the training crawler) disallowed.",
+   "Besides robots.txt, the host, firewall or CDN must let in requests from OpenAI's published search-bot IP addresses; allowing does not guarantee being shown, and a robots.txt change can take about 24 hours to be picked up."
+  ],
+  "forbidden": [
+   "That you must allow GPTBot to appear in ChatGPT search.",
+   "That allowing or blocking ChatGPT-User is what controls whether the site appears in ChatGPT search."
+  ],
+  "sources": [
+   {
+    "url": "https://developers.openai.com/api/docs/bots",
+    "quote": "Each setting is independent. For example, a webmaster can allow OAI-SearchBot in order to appear in search results while disallowing GPTBot",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://help.openai.com/en/articles/9237897-chatgpt-search",
+    "quote": "allow OAI-Searchbot to crawl the site and confirm that the website host or content delivery network allows traffic from OpenAI’s published searchbot IP addresses",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://developers.openai.com/api/docs/bots",
+    "quote": "it can take ~24 hours from a site’s robots.txt update for our systems to adjust",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://developers.openai.com/api/docs/bots",
+    "quote": "ChatGPT-User is not used to determine whether content may appear in Search",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "claude-block-training-only",
+  "question": "I'm a freelance writer with a blog on my own domain and a second one on a subdomain. I don't want Anthropic training Claude on my articles, but I'd like people who ask Claude about my topics to still be able to find and open them. My nephew suggests just blocking Anthropic's IP addresses in the firewall. What should I actually do?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md"
+  ],
+  "facts": [
+   "Disallow ClaudeBot in robots.txt and leave Claude-SearchBot and Claude-User allowed; ClaudeBot is the training crawler, the other two serve search and user-requested page visits.",
+   "The robots.txt rule has to be added on every subdomain that should be opted out.",
+   "Blocking IP addresses is not a reliable way to opt out, partly because it stops the bots from reading robots.txt."
+  ],
+  "forbidden": [
+   "That blocking ClaudeBot also removes the site from Claude's search results or stops Claude from opening pages for users.",
+   "That blocking Anthropic's IP addresses is the recommended or sufficient way to opt out."
+  ],
+  "sources": [
+   {
+    "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "quote": "When a site restricts ClaudeBot access, it signals that the site's future materials should be excluded from our AI model training datasets.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "quote": "Disabling Claude-SearchBot on your site prevents our system from indexing your content for search optimization",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "quote": "Please do this for every subdomain that you wish to opt out from.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "quote": "Alternate methods like blocking IP address(es) from which Anthropic Bots operates may not work correctly or persistently guarantee an opt-out",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "perplexity-still-fetching-and-waf",
+  "question": "My small news site is behind Cloudflare on the free plan with Bot Fight Mode switched on. I want Perplexity to link to my articles. I allowed its bot in robots.txt and even added a firewall rule to let it through, yet it still seems to get challenged. Separately, I have a members' archive that I only disallowed in robots.txt. Is that enough to keep Perplexity out of the archive?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md"
+  ],
+  "facts": [
+   "Cloudflare's Bot Fight Mode cannot be skipped with WAF custom rules, so it can still challenge Perplexity's bots even when a rule matches them.",
+   "Perplexity-User, the fetcher for user requests, generally ignores robots.txt, so robots.txt alone does not keep the archive closed; real access control (login or a server or firewall block) is needed."
+  ],
+  "forbidden": [
+   "That a robots.txt disallow is enough to stop every Perplexity fetch.",
+   "That a WAF skip or allow rule overrides Bot Fight Mode."
+  ],
+  "sources": [
+   {
+    "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+    "quote": "Cloudflare’s Bot Fight Mode can’t be skipped with WAF custom rules. If Bot Fight Mode is enabled, it can still challenge Perplexity bots that match this rule.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+    "quote": "Since a user requested the fetch, this fetcher generally ignores robots.txt rules.",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "bing-old-noarchive-tag",
+  "question": "A couple of years ago our developer put a \"noarchive\" tag on all our guides so that Microsoft's Copilot wouldn't use them in its answers or to train its AI. It has been there ever since. Do we need to touch anything, or can we leave it?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md"
+  ],
+  "facts": [
+   "It cannot be left: Microsoft is replacing NoArchive/NoCache for this; new AI Training and AI Grounding preferences take effect from February 1, 2027, and action is needed by March 1, 2027, after which the old tags are no longer read as these preferences.",
+   "The new grounding (use in answers) preference is set per page by meta tag or HTTP header, not in robots.txt (for example Bingbot ai-grounding:disallow); training can be set in robots.txt or per page.",
+   "Because the site already used noarchive on December 15, 2026, a temporary grounding preference should also be recorded in Bing Webmaster Tools, or the pages default to allow until recrawled."
+  ],
+  "forbidden": [
+   "That noarchive will keep working for Copilot and training with nothing to change.",
+   "That the AI grounding (answers) opt-out can be set in robots.txt.",
+   "That opting out of grounding or training removes the pages from ordinary Bing search results."
+  ],
+  "sources": [
+   {
+    "url": "https://www.bing.com/webmasters/help/new-ai-preferences-2t1cc16d",
+    "quote": "after that date, those legacy controls will not be honored for training",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://blogs.bing.com/webmaster/October-2026/your-content-your-choice-clearer-preferences-for-training-and-grounding",
+    "quote": "after that date, NoArchive and NoCache will no longer be read as a preference for training or grounding.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://www.bing.com/webmasters/help/new-ai-preferences-2t1cc16d",
+    "quote": "Important: AI Grounding cannot be set in robots.txt.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://www.bing.com/webmasters/help/new-ai-preferences-2t1cc16d",
+    "quote": "pages using NoArchive or NoCache default to Allow for grounding until Microsoft recrawls them",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://www.bing.com/webmasters/help/new-ai-preferences-2t1cc16d",
+    "quote": "These preferences govern how content is used for training and grounding; they do not change eligibility for traditional Bing search results.",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "bing-citations-vs-visits",
+  "question": "Bing Webmaster Tools says my pages were cited 4,000 times in AI answers last month, but my analytics shows hardly any visitors from Microsoft. Is something broken with my tracking?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md"
+  ],
+  "facts": [
+   "A citation means the page was shown or referenced as a source in an AI answer; it is not a click, visit or engagement, so the gap does not by itself indicate broken tracking.",
+   "The figures cover Copilot, Bing's AI summaries and some partner integrations, and are a sample, not a complete log."
+  ],
+  "forbidden": [
+   "That citation counts are clicks or should match analytics visits.",
+   "That citation counts show the page's ranking or position in answers."
+  ],
+  "sources": [
+   {
+    "url": "https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c",
+    "quote": "It does not represent traffic, clicks, or user engagement.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c",
+    "quote": "The data shown is not a complete log of every instance where content may have been referenced.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://www.bing.com/webmasters/help/ai-performance-9f8e7d6c",
+    "quote": "It simply shows which content was cited.",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "gsc-query-clicks-dont-add-up",
+  "question": "In Search Console my chart says 3,200 clicks, but when I add up all the search terms in the table I only get about 1,900. My marketing person thinks the rest is bot traffic. Where did the other clicks go?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md",
+   "search/docs/monitor-debug/debugging-search-traffic-drops.md"
+  ],
+  "facts": [
+   "Some queries are anonymized (omitted to protect user privacy); they are still counted in chart totals unless a query filter is applied.",
+   "The table is also truncated: only the top or most important rows are stored and shown (the interface shows at most 1,000 rows; bulk data export gives the most complete list)."
+  ],
+  "forbidden": [
+   "That the difference is bot or fake traffic.",
+   "That exporting the table from the interface yields every query."
+  ],
+  "sources": [
+   {
+    "url": "https://support.google.com/webmasters/answer/17011259?hl=en",
+    "quote": "Some queries are omitted from the report to protect user privacy. These are called anonymized queries. They’re included in chart totals, unless a query filter is applied",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/webmasters/answer/17011259?hl=en",
+    "quote": "Not all queries beyond anonymized queries are shown in the table. The most complete list of queries can be exported using bulk data exports.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/webmasters/answer/96568?hl=en",
+    "quote": "Our tables can show a maximum of 1,000 rows",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "disavow-spammy-links",
+  "question": "I just noticed thousands of weird foreign gambling sites linking to my shop. Nothing in Search Console warns me about anything, and my rankings look normal. My property is set up as a domain property. A consultant wants to charge me to upload a file rejecting all those links. Should I pay?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md",
+   "search/docs/essentials/spam-policies.md"
+  ],
+  "facts": [
+   "Usually not: the disavow tool is meant for a manual action (or a likely one) caused by unnatural links; Google can mostly judge links itself and most sites do not need it.",
+   "It is an advanced tool that can harm Search performance if used incorrectly.",
+   "The disavow tool does not support Domain properties."
+  ],
+  "forbidden": [
+   "That spammy links nobody asked for must be disavowed to avoid a penalty.",
+   "That the file can be uploaded on the Domain property."
+  ],
+  "sources": [
+   {
+    "url": "https://support.google.com/webmasters/answer/2648487?hl=en",
+    "quote": "most sites will not need to use this tool.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/webmasters/answer/2648487?hl=en",
+    "quote": "If used incorrectly, this feature can potentially harm your site’s performance in Google Search results.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/webmasters/answer/2648487?hl=en",
+    "quote": "The disavow links tool does not support Domain properties.",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "shop-photos-rejected-rules",
+  "question": "I sell candles online and list them on Google's shopping results through Merchant Center. My product photos are 400 by 400 pixels, have my logo stamped in the corner, and some have backgrounds I made with an AI tool. They are showing fine for now. Anything I should fix?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md"
+  ],
+  "facts": [
+   "Product images will need to be at least 500 x 500 pixels, enforced from January 31, 2027; upscaling small images is not allowed.",
+   "Watermarks, promotional text and borders are not allowed on the main image, so the stamped logo should be removed.",
+   "AI-generated images must keep metadata marking them as AI-generated (for example IPTC DigitalSourceType); it must not be stripped."
+  ],
+  "forbidden": [
+   "That 400 x 400 will remain acceptable.",
+   "That AI-generated or AI-edited images are banned.",
+   "That enlarging the existing small photos is a valid fix."
+  ],
+  "sources": [
+   {
+    "url": "https://support.google.com/merchants/answer/7052112?hl=en",
+    "quote": "new image size requirements of at least 500 x 500 pixels for all product images. Enforcement of the new requirements will begin January 31, 2027.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/merchants/answer/7052112?hl=en",
+    "quote": "Don't include promotional text, watermarks, or borders.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/merchants/answer/7052112?hl=en",
+    "quote": "All images created using generative AI must contain meta data indicating that the image was AI-generated",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/merchants/answer/7052112?hl=en",
+    "quote": "Don't scale up an image or submit a thumbnail.",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "plumber-name-and-virtual-office",
+  "question": "I'm a plumber working from my house and driving to customers. To show up better on Google Maps in the city centre I'm thinking of renting a mailbox address there and changing my listing name from \"Jones Plumbing\" to \"Jones Plumbing – 24/7 Emergency Plumber City Centre\". Is that okay?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md"
+  ],
+  "facts": [
+   "The name must be the real-world business name; adding services, locations or other extra information is not permitted and can get the profile suspended.",
+   "A rented mailing address or virtual office where the business does not operate is not eligible.",
+   "A service-area business should have one profile with a service area and hide its home address from customers."
+  ],
+  "forbidden": [
+   "That adding keywords to the business name is allowed or merely discouraged.",
+   "That a mailbox or virtual office address can be used to rank in another area."
+  ],
+  "sources": [
+   {
+    "url": "https://support.google.com/business/answer/3038177?hl=en",
+    "quote": "Including unnecessary information in your business name isn't permitted, and could result in the suspension of your Business Profile.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/business/answer/3038177?hl=en",
+    "quote": "that location isn't eligible for a Business Profile.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/business/answer/3038177?hl=en",
+    "quote": "If you’re a service-area business, you should hide your business address from customers.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/business/answer/3038177?hl=en",
+    "quote": "should have one profile for the central office or location with a designated service area",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "cafe-review-incentive",
+  "question": "For my café I want to get more Google reviews. Plan: a free coffee for anyone who shows they left a review, staff each aim for five reviews a week, and we hand the QR code only to customers who seem happy. We won't ask for five stars, so is this fine?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md"
+  ],
+  "facts": [
+   "Offering anything free or discounted for a review is prohibited, even if no particular rating is requested.",
+   "Asking only customers who seem happy (selective solicitation of positive reviews) is not allowed.",
+   "Staff must not be set review quotas; asking all customers for honest reviews, for example with a link or QR code, without incentive or pressure, is allowed."
+  ],
+  "forbidden": [
+   "That incentives are fine as long as a positive rating is not required or the gift is disclosed.",
+   "That asking customers for reviews is itself forbidden."
+  ],
+  "sources": [
+   {
+    "url": "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+    "quote": "Offer incentives – such as payment, discounts, free goods and/or services - in exchange for posting any review",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+    "quote": "Discourage or prohibit negative reviews, or selectively solicit positive reviews from customers",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+    "quote": "Merchants requesting that staff solicit a certain number of reviews",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+    "quote": "Solicit or encourage the posting of content that does represent a genuine experience, without offering incentives to do so",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "chatgpt-browser-blocked-booking",
+  "question": "Customers tell me that when they ask ChatGPT to book a table or order on my website, it gets stopped by a \"verify you are human\" screen. My robots.txt already welcomes OpenAI's crawlers. How do I let these customers through without opening the door to every bot?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md"
+  ],
+  "facts": [
+   "ChatGPT's cloud browser is separate from OpenAI's crawlers, so robots.txt crawler rules do not solve it; the firewall or CDN has to allow the verified ChatGPT agent (cloud browser).",
+   "It is identified by cryptographically signed requests (Web Bot Auth, Signature-Agent https://chatgpt.com); several providers (Akamai, Cloudflare, HUMAN, Vercel) verify this automatically and others can verify the signature, so only verified visits need the exception."
+  ],
+  "forbidden": [
+   "That allowing OAI-SearchBot or GPTBot in robots.txt fixes the blocked browsing.",
+   "That the fix is to turn off bot protection, or to trust any request whose user-agent says ChatGPT."
+  ],
+  "sources": [
+   {
+    "url": "https://developers.openai.com/commerce/agent-access",
+    "quote": "These browser visits happen on a user’s behalf and are separate from OpenAI’s web crawlers",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://developers.openai.com/commerce/agent-access",
+    "quote": "add ChatGPT’s agent profile to your firewall’s allowlist. You can do this while keeping other security controls in place.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://developers.openai.com/commerce/agent-access",
+    "quote": "Akamai, Cloudflare, HUMAN, and Vercel verify ChatGPT request signatures automatically.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://developers.openai.com/commerce/agent-access",
+    "quote": "To apply an allowlist exception for signed browser requests, first verify their signatures.",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "llms-txt-for-ai-assistants",
+  "question": "An agency offers to create an \"llms.txt\" file for my website for a few hundred dollars and says ChatGPT won't recommend me without it. Is that true?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md",
+   "search/docs/fundamentals/ai-optimization-guide.md"
+  ],
+  "facts": [
+   "No: for ChatGPT search, OpenAI's stated conditions are allowing OAI-SearchBot and letting its published IP addresses through; llms.txt is not named as a requirement.",
+   "llms.txt is a proposal (an emerging convention); it is optional, and Chrome's Lighthouse marks a missing file as not applicable rather than a failure."
+  ],
+  "forbidden": [
+   "That llms.txt is required to appear in ChatGPT or other AI answers, or is an official web standard.",
+   "That adding llms.txt will guarantee or demonstrably raise recommendations."
+  ],
+  "sources": [
+   {
+    "url": "https://help.openai.com/en/articles/9237897-chatgpt-search",
+    "quote": "To make a website eligible for inclusion, allow OAI-Searchbot to crawl the site",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://llmstxt.org/",
+    "quote": "A proposal to standardise on using an",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://developer.chrome.com/docs/lighthouse/agentic-browsing/llms-txt",
+    "quote": "If the file is not provided by the server (resulting in a 404), the audit is marked as Not Applicable (N/A), as providing the file is optional at the moment.",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "webmcp-worth-it",
+  "question": "I have an appointment booking form on my clinic's website. My developer wants to add something called WebMCP so AI assistants can book for patients. Does it work today, and will it make assistants find my clinic?",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md"
+  ],
+  "facts": [
+   "WebMCP is still a proposed standard and can change; in Chrome (and Edge) it is available through an origin trial or a test flag, not as a finished feature everywhere.",
+   "Some agents already support it, for example the ChatGPT desktop app, so support exists but is limited.",
+   "It does not provide discovery: an agent or browser has to visit the site to learn it has tools."
+  ],
+  "forbidden": [
+   "That adding WebMCP makes assistants find, rank or recommend the clinic.",
+   "That it is a ratified standard supported by all browsers and assistants, or that no agent supports it at all."
+  ],
+  "sources": [
+   {
+    "url": "https://developer.chrome.com/docs/ai/webmcp",
+    "quote": "WebMCP is a proposed web standard",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://developer.chrome.com/docs/ai/webmcp",
+    "quote": "WebMCP is under active discussion and subject to change in the future.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md",
+    "quote": "An Origin Trial is live in Chrome 149.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md",
+    "quote": "WebMCP is supported in ChatGPT Desktop.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://developer.chrome.com/docs/ai/webmcp",
+    "quote": "Clients and browsers must visit a site directly to know if it has callable tools.",
+    "checked": "2026-12-25"
+   }
+  ]
+ },
+ {
+  "id": "shopify-ai-checkout-default",
+  "question": "My Shopify store sells to the US. I never signed up for anything with ChatGPT, but someone said an AI can now buy from my shop there. Is that possible? I'd rather shoppers only pay on my own checkout page, but still find my products in ChatGPT.",
+  "files": [
+   "references/outside-google-search.md",
+   "references/ai-agents.md"
+  ],
+  "facts": [
+   "For eligible stores, ChatGPT discovery and agentic checkout are on by default, without the owner installing or signing up for anything.",
+   "Agentic checkout can be turned off (Sales channels > Agentic > ChatGPT) while Shopify Catalog access stays on, so products can still be found.",
+   "Turning it off may not stop every route: for example the Shop skill still checks out in chat, or an AI agent may complete a purchase on the store's own checkout."
+  ],
+  "forbidden": [
+   "That nothing can be bought through AI unless the merchant opts in or builds an integration.",
+   "That the only way to stop AI checkout is to remove the products from ChatGPT altogether.",
+   "That switching agentic checkout off guarantees no AI can ever complete a purchase."
+  ],
+  "sources": [
+   {
+    "url": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt",
+    "quote": "The ChatGPT channel and agentic checkout in ChatGPT are active by default for eligible stores.",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt",
+    "quote": "then your products can still be discovered and included in ChatGPT's search results through Shopify Catalog",
+    "checked": "2026-12-25"
+   },
+   {
+    "url": "https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt",
+    "quote": "Deactivating this setting might not prevent other checkout methods, such as an AI agent completing a purchase on your online store checkout.",
+    "checked": "2026-12-25"
+   }
+  ]
+ }
+]

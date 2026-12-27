@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/search-gallery
 updated: 2026-10-16
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Structured data markup that Google Search supports {#structured-data-markup-that-google-search-supports}

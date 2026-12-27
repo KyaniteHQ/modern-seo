@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting
 updated: 2026-08-21
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Fix canonicalization issues {#fix-canonicalization-issues}

@@ -1,36 +1,37 @@
 ---
 source: https://developers.google.com/search/docs/appearance/visual-elements-gallery
 updated: 2026-02-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 40 Anatomy of a Google Search results page
-- 82 Attribution
-  - 100 Favicon
-  - 104 Site name
-  - 108 Visible URL
-  - 112 Domain
-  - 116 Breadcrumb
-- 120 Text result
-  - 142 Attribution
-  - 146 Title link
-  - 150 Snippet
-  - 154 Byline date
-  - 158 Sitelinks group
-  - 164 Sitelink
-  - 168 Text result image
-  - 178 Rich attributes
-- 186 Image result
-  - 198 Image thumbnail
-  - 202 Attribution
-- 206 Video result
-  - 222 Video thumbnail
-  - 226 Title link
-  - 230 Attribution
-  - 234 Upload date
-- 238 Exploration features
-  - 242 Related searches group
-  - 248 Related questions group
+- 41 Anatomy of a Google Search results page
+- 83 Attribution
+  - 101 Favicon
+  - 105 Site name
+  - 109 Visible URL
+  - 113 Domain
+  - 117 Breadcrumb
+- 121 Text result
+  - 143 Attribution
+  - 147 Title link
+  - 151 Snippet
+  - 155 Byline date
+  - 159 Sitelinks group
+  - 165 Sitelink
+  - 169 Text result image
+  - 179 Rich attributes
+- 187 Image result
+  - 199 Image thumbnail
+  - 203 Attribution
+- 207 Video result
+  - 223 Video thumbnail
+  - 227 Title link
+  - 231 Attribution
+  - 235 Upload date
+- 239 Exploration features
+  - 243 Related searches group
+  - 249 Related questions group
 <!-- end of contents -->
 
 # Visual Elements gallery of Google Search {#visual-elements-gallery-of-google-search}

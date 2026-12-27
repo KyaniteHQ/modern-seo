@@ -1,30 +1,31 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/dataset
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 49 How to add structured data
-- 71 Deleting a dataset from Dataset Search results
-- 75 Our approach to dataset discovery
-- 79 Examples
-- 215 Guidelines
-  - 219 Sitemap best practices
-  - 228 Source and provenance best practices
-  - 239 Textual property recommendations
-- 243 Known Errors and Warnings
-- 247 Structured data type definitions
-  - 255 `Dataset`
-  - 576 `DataCatalog`
-  - 590 `DataDownload`
-  - 618 Tabular datasets
-- 724 Monitor rich results with Search Console
-  - 734 After deploying structured data for the first time
-  - 742 After releasing new templates or updating your code
-  - 749 Analyzing traffic periodically
-- 753 Troubleshooting
-  - 766 Specific dataset isn't showing up in Dataset Search results
-  - 775 Company logo is missing or not appearing correctly by results
+- 50 How to add structured data
+- 72 Deleting a dataset from Dataset Search results
+- 76 Our approach to dataset discovery
+- 80 Examples
+- 216 Guidelines
+  - 220 Sitemap best practices
+  - 229 Source and provenance best practices
+  - 240 Textual property recommendations
+- 244 Known Errors and Warnings
+- 248 Structured data type definitions
+  - 256 `Dataset`
+  - 577 `DataCatalog`
+  - 591 `DataDownload`
+  - 619 Tabular datasets
+- 725 Monitor rich results with Search Console
+  - 735 After deploying structured data for the first time
+  - 743 After releasing new templates or updating your code
+  - 750 Analyzing traffic periodically
+- 754 Troubleshooting
+  - 767 Specific dataset isn't showing up in Dataset Search results
+  - 776 Company logo is missing or not appearing correctly by results
 <!-- end of contents -->
 
 # Dataset (`Dataset`, `DataCatalog`, `DataDownload`) structured data {#dataset-dataset,-datacatalog,-datadownload-structured-data}

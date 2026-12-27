@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data
 updated: not stated
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 ### Test your structured data {#test-your-structured-data}

@@ -1,21 +1,22 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/return-policy
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 32 How to add structured data
-- 54 Examples
-- 143 Guidelines
-  - 151 Technical guidelines
-- 156 Structured data type definitions
-  - 160 `MerchantReturnPolicy` (nested under `Organization` using the `hasMerchantReturnPolicy` property)
-    - 194 Finite or unlimited return windows
-    - 232 Finite or unlimited return windows
-    - 317 Seasonal override properties
-- 393 Alternative approach to configuring return settings with Google
-  - 397 Combining multiple return configurations
-- 408 Troubleshooting
+- 33 How to add structured data
+- 55 Examples
+- 144 Guidelines
+  - 152 Technical guidelines
+- 157 Structured data type definitions
+  - 161 `MerchantReturnPolicy` (nested under `Organization` using the `hasMerchantReturnPolicy` property)
+    - 195 Finite or unlimited return windows
+    - 233 Finite or unlimited return windows
+    - 318 Seasonal override properties
+- 394 Alternative approach to configuring return settings with Google
+  - 398 Combining multiple return configurations
+- 409 Troubleshooting
 <!-- end of contents -->
 
 # Merchant return policy (`MerchantReturnPolicy`) structured data {#merchant-return-policy-merchantreturnpolicy-structured-data}

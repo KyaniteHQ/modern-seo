@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/establish-business-details
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Establish your business details with Google {#establish-your-business-details-with-google}

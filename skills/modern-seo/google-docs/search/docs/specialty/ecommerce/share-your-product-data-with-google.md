@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/specialty/ecommerce/share-your-product-data-with-google
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Share your product data with Google {#share-your-product-data-with-google}

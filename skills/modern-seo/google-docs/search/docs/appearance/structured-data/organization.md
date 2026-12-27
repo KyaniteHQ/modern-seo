@@ -1,17 +1,18 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/organization
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 25 How to add structured data
-- 47 Examples
-  - 49 `Organization`
-  - 88 `OnlineStore` (subtype of `Organization`) with a shipping policy and return policy
-- 180 Guidelines
-  - 191 Technical guidelines
-- 197 Structured data type definitions
-- 447 Troubleshooting
+- 26 How to add structured data
+- 48 Examples
+  - 50 `Organization`
+  - 89 `OnlineStore` (subtype of `Organization`) with a shipping policy and return policy
+- 181 Guidelines
+  - 192 Technical guidelines
+- 198 Structured data type definitions
+- 448 Troubleshooting
 <!-- end of contents -->
 
 # Organization (`Organization`) structured data {#organization-organization-structured-data}

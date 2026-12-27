@@ -1,24 +1,25 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/education-qa
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 35 Feature availability
-- 48 How to add structured data
-- 70 Examples
-- 123 Guidelines
-  - 132 Technical guidelines
-  - 140 Content guidelines
-- 148 Mark up educational standards
-- 163 Structured data type definitions
-  - 167 Quiz
-  - 288 Question
-- 338 Monitor rich results with Search Console
-  - 348 After deploying structured data for the first time
-  - 356 After releasing new templates or updating your code
-  - 363 Analyzing traffic periodically
-- 367 Troubleshooting
+- 36 Feature availability
+- 49 How to add structured data
+- 71 Examples
+- 124 Guidelines
+  - 133 Technical guidelines
+  - 141 Content guidelines
+- 149 Mark up educational standards
+- 164 Structured data type definitions
+  - 168 Quiz
+  - 289 Question
+- 339 Monitor rich results with Search Console
+  - 349 After deploying structured data for the first time
+  - 357 After releasing new templates or updating your code
+  - 364 Analyzing traffic periodically
+- 368 Troubleshooting
 <!-- end of contents -->
 
 # Education Q&A (`Quiz`, `Question`, and `Answer`) structured data {#education-qa-quiz,-question,-and-answer-structured-data}

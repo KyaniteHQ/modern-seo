@@ -1,38 +1,39 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/book
 updated: 2026-11-18
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 54 Get started
-- 65 Guidelines
-  - 76 Works and editions
-  - 99 Library systems and library members
-  - 112 ISBN and other supported identifiers
-  - 131 Links
-- 138 Create your feed
-  - 147 Adhere to feed file size, quantity, and format requirements
-  - 162 Adhere to feed content requirements
-- 178 Check your feed for common errors
-- 185 Host your feed file
-  - 189 Host methods
-- 200 Submit your feed file for review
-- 212 Update your feed as needed
-- 220 Structured data type definitions
-  - 224 DataFeed entity
-  - 325 `Book` entity
-    - 329 `Book` (`Work`)
-    - 395 `Book` (`Edition`)
-  - 539 `Person` or `Organization` (`author`)
-  - 590 PropertyValue (identifier)
-  - 648 Example `ReadAction` `Book` feed JSON file
-  - 763 Example `BorrowAction` `Book` feed JSON file
-  - 854 `ReadAction` (`potentialAction`)
-  - 1052 `BorrowAction` (`potentialAction`)
-  - 1164 `Library` entity
-    - 1174 LibrarySystem
-    - 1249 `Library` (`member`)
-  - 1352 Example `LibrarySystem` feed JSON file
+- 55 Get started
+- 66 Guidelines
+  - 77 Works and editions
+  - 100 Library systems and library members
+  - 113 ISBN and other supported identifiers
+  - 132 Links
+- 139 Create your feed
+  - 148 Adhere to feed file size, quantity, and format requirements
+  - 163 Adhere to feed content requirements
+- 179 Check your feed for common errors
+- 186 Host your feed file
+  - 190 Host methods
+- 201 Submit your feed file for review
+- 213 Update your feed as needed
+- 221 Structured data type definitions
+  - 225 DataFeed entity
+  - 326 `Book` entity
+    - 330 `Book` (`Work`)
+    - 396 `Book` (`Edition`)
+  - 540 `Person` or `Organization` (`author`)
+  - 591 PropertyValue (identifier)
+  - 649 Example `ReadAction` `Book` feed JSON file
+  - 764 Example `BorrowAction` `Book` feed JSON file
+  - 855 `ReadAction` (`potentialAction`)
+  - 1053 `BorrowAction` (`potentialAction`)
+  - 1165 `Library` entity
+    - 1175 LibrarySystem
+    - 1250 `Library` (`member`)
+  - 1353 Example `LibrarySystem` feed JSON file
 <!-- end of contents -->
 
 # Book actions (`Book`) structured data {#book-actions-book-structured-data}

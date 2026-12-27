@@ -1,27 +1,28 @@
 ---
 source: https://developers.google.com/search/updates
 updated: 2026-12-11
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 33 December 2026
-- 115 November 2026
-- 184 October 2026
-- 234 September 2026
-- 268 August 2026
-- 300 July 2026
-- 356 June 2026
-- 396 May 2026
-- 436 April 2026
-- 478 March 2026
-- 510 February 2026
-- 528 January 2026
-- 554 2025 updates
-- 947 2024 updates
-- 1619 2023 updates
-- 1819 2022 updates
-- 2019 2021 updates
-- 2194 2020 updates
+- 34 December 2026
+- 116 November 2026
+- 185 October 2026
+- 235 September 2026
+- 269 August 2026
+- 301 July 2026
+- 357 June 2026
+- 397 May 2026
+- 437 April 2026
+- 479 March 2026
+- 511 February 2026
+- 529 January 2026
+- 555 2025 updates
+- 948 2024 updates
+- 1620 2023 updates
+- 1820 2022 updates
+- 2020 2021 updates
+- 2195 2020 updates
 <!-- end of contents -->
 
 # Latest documentation updates {#latest-documentation-updates}

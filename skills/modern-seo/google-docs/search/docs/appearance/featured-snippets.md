@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/featured-snippets
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Featured snippets and your website {#featured-snippets-and-your-website}

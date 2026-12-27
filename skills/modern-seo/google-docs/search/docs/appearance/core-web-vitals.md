@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/core-web-vitals
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Understanding Core Web Vitals and Google search results {#understanding-core-web-vitals-and-google-search-results}

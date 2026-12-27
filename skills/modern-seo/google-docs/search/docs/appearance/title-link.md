@@ -1,20 +1,21 @@
 ---
 source: https://developers.google.com/search/docs/appearance/title-link
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 28 Best practices for influencing title links
-- 58 How title links in Google Search are created
-- 78 Common issues and how Google manages them
-  - 86 Half-empty `<title>` elements
-  - 96 Obsolete `<title>` elements
-  - 106 Inaccurate `<title>` elements
-  - 116 Micro-boilerplate text in `<title>` elements
-  - 134 No clear main title
-  - 138 Mismatch of writing system or language used in `<title>` elements
-  - 142 Duplication of the site name in the `<title>` element
-- 146 Submitting feedback about title links
+- 29 Best practices for influencing title links
+- 59 How title links in Google Search are created
+- 79 Common issues and how Google manages them
+  - 87 Half-empty `<title>` elements
+  - 97 Obsolete `<title>` elements
+  - 107 Inaccurate `<title>` elements
+  - 117 Micro-boilerplate text in `<title>` elements
+  - 135 No clear main title
+  - 139 Mismatch of writing system or language used in `<title>` elements
+  - 143 Duplication of the site name in the `<title>` element
+- 147 Submitting feedback about title links
 <!-- end of contents -->
 
 # Influencing your title links in search results {#influencing-your-title-links-in-search-results}

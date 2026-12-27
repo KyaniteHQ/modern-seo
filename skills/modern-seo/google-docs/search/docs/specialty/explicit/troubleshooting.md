@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/specialty/explicit/troubleshooting
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # What to do if your site is incorrectly flagged as explicit in Google Search results {#what-to-do-if-your-site-is-incorrectly-flagged-as-explicit-in-google-search-results}

@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/favicon-in-search
 updated: 2026-10-27
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Define a favicon to show in search results {#define-a-favicon-to-show-in-search-results}

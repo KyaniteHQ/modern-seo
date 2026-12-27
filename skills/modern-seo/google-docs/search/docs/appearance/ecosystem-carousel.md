@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/ecosystem-carousel
 updated: 2026-12-03
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Ecosystem carousel in Google Search {#ecosystem-carousel-in-google-search}

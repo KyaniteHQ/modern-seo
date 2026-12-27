@@ -1,29 +1,30 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/shipping-policy
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 40 How to add structured data
-- 62 Examples
-- 241 Guidelines
-  - 249 Technical guidelines
-- 254 Structured data type definitions
-  - 258 `ShippingService` (nested under `Organization` using the `hasShippingService` property)
-    - 334 `ServicePeriod` (for handling times)
-    - 383 `QuantitativeValue` (for shipping handling times)
-  - 413 `ShippingConditions` (nested under `ShippingService` using the `shippingConditions` property)
-    - 475 `DefinedRegion`
-    - 503 `ServicePeriod` (for transit times)
-    - 545 `QuantitativeValue` (for shipping transit times)
-    - 575 `QuantitativeValue` (in the context of shipping packing dimensions)
-    - 605 `MonetaryAmount` (in the context of shipping conditions)
-    - 629 `MonetaryAmount` (in the context of shipping rate)
-    - 653 `ShippingRateSettings` (in the context of shipping rate)
-    - 674 `OpeningHoursSpecification` (in the context of seasonal shipping overrides)
-- 692 Alternative approach to configuring shipping settings with Google
-  - 696 Combining multiple shipping configurations
-- 707 Troubleshooting
+- 41 How to add structured data
+- 63 Examples
+- 242 Guidelines
+  - 250 Technical guidelines
+- 255 Structured data type definitions
+  - 259 `ShippingService` (nested under `Organization` using the `hasShippingService` property)
+    - 335 `ServicePeriod` (for handling times)
+    - 384 `QuantitativeValue` (for shipping handling times)
+  - 414 `ShippingConditions` (nested under `ShippingService` using the `shippingConditions` property)
+    - 476 `DefinedRegion`
+    - 504 `ServicePeriod` (for transit times)
+    - 546 `QuantitativeValue` (for shipping transit times)
+    - 576 `QuantitativeValue` (in the context of shipping packing dimensions)
+    - 606 `MonetaryAmount` (in the context of shipping conditions)
+    - 630 `MonetaryAmount` (in the context of shipping rate)
+    - 654 `ShippingRateSettings` (in the context of shipping rate)
+    - 675 `OpeningHoursSpecification` (in the context of seasonal shipping overrides)
+- 693 Alternative approach to configuring shipping settings with Google
+  - 697 Combining multiple shipping configurations
+- 708 Troubleshooting
 <!-- end of contents -->
 
 # Merchant shipping policy (`ShippingService`) structured data {#merchant-shipping-policy-shippingservice-structured-data}

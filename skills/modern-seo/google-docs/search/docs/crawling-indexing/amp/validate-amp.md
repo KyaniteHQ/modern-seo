@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/amp/validate-amp
 updated: 2026-07-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Validate your AMP content {#validate-your-amp-content}

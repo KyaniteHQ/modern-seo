@@ -1,32 +1,33 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/event
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 47 How to add structured data
-- 69 Examples
-  - 71 Standard event
-  - 130 Event with an updated status
-    - 134 Canceled
-    - 195 Rescheduled
-- 257 Region and language availability
-- 273 Guidelines
-  - 286 Technical guidelines
-  - 299 Content guidelines
-  - 316 Date and time guidelines
-    - 320 How to specify timezones
-    - 324 Best practices
-    - 361 Examples of how Google interprets dates
-- 383 Structured data type definitions
-- 797 Monitor rich results with Search Console
-  - 807 After deploying structured data for the first time
-  - 815 After releasing new templates or updating your code
-  - 822 Analyzing traffic periodically
-- 826 Troubleshooting
-  - 844 Event location is missing or incorrect
-  - 868 My site isn't showing up as an option for purchasing tickets
-  - 879 Time or date is incorrect
+- 48 How to add structured data
+- 70 Examples
+  - 72 Standard event
+  - 131 Event with an updated status
+    - 135 Canceled
+    - 196 Rescheduled
+- 258 Region and language availability
+- 274 Guidelines
+  - 287 Technical guidelines
+  - 300 Content guidelines
+  - 317 Date and time guidelines
+    - 321 How to specify timezones
+    - 325 Best practices
+    - 362 Examples of how Google interprets dates
+- 384 Structured data type definitions
+- 798 Monitor rich results with Search Console
+  - 808 After deploying structured data for the first time
+  - 816 After releasing new templates or updating your code
+  - 823 Analyzing traffic periodically
+- 827 Troubleshooting
+  - 845 Event location is missing or incorrect
+  - 869 My site isn't showing up as an option for purchasing tickets
+  - 880 Time or date is incorrect
 <!-- end of contents -->
 
 # Event (`Event`) structured data {#event-event-structured-data}

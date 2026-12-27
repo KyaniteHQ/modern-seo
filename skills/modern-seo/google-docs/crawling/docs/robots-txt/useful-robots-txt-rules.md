@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/robots-txt/useful-robots-txt-rules
 updated: 2026-06-12
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Useful robots.txt rules {#useful-robots.txt-rules}

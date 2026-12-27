@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/supplier-feature
 updated: 2026-12-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Supplier feature in Google Search {#supplier-feature-in-google-search}

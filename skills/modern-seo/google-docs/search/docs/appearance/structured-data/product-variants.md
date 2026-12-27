@@ -1,26 +1,27 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/product-variants
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 34 How to add structured data
-- 56 Examples
-  - 63 Single-page website
-    - 77 Single page example: variants nested under `ProductGroup`
-    - 234 Single page example: variants separate from `ProductGroup`
-  - 326 Multi-page website
-    - 343 Multi-page example: variants nested under `ProductGroup`
-  - 350 Page 1: Light blue variants
-  - 421 Page 2: Green variant
-    - 477 Multi-page example: variants separate from `ProductGroup`
-  - 481 Page 1: Light blue variants
-  - 618 Page 2: Green variant
-- 740 Guidelines
-  - 749 Technical guidelines
-- 770 Structured data type definitions
-  - 774 `ProductGroup`
-- 860 Troubleshooting
+- 35 How to add structured data
+- 57 Examples
+  - 64 Single-page website
+    - 78 Single page example: variants nested under `ProductGroup`
+    - 235 Single page example: variants separate from `ProductGroup`
+  - 327 Multi-page website
+    - 344 Multi-page example: variants nested under `ProductGroup`
+  - 351 Page 1: Light blue variants
+  - 422 Page 2: Green variant
+    - 478 Multi-page example: variants separate from `ProductGroup`
+  - 482 Page 1: Light blue variants
+  - 619 Page 2: Green variant
+- 741 Guidelines
+  - 750 Technical guidelines
+- 771 Structured data type definitions
+  - 775 `ProductGroup`
+- 861 Troubleshooting
 <!-- end of contents -->
 
 # Product variant structured data (`ProductGroup`, `Product`) {#product-variant-structured-data-productgroup,-product}

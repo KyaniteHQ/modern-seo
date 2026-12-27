@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/crawl-budget
 updated: 2026-07-22
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Optimize your crawl budget {#optimize-your-crawl-budget}

@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/aggregator-feature
 updated: 2026-12-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Aggregator feature in Google Search {#aggregator-feature-in-google-search}

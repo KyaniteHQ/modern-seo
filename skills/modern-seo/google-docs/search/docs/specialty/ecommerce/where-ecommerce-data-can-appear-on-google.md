@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/specialty/ecommerce/where-ecommerce-data-can-appear-on-google
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Where ecommerce content can appear on Google {#where-ecommerce-content-can-appear-on-google}

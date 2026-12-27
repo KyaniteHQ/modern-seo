@@ -1,19 +1,20 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/loyalty-program
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 27 Feature availability
-- 31 How to add structured data
-- 53 Examples
-- 109 Guidelines
-  - 117 Technical guidelines
-- 122 Structured data type definitions
-  - 126 `MemberProgram`
-    - 158 `MemberProgramTier`
-- 239 Using Merchant Center to configure loyalty programs with Google
-- 245 Troubleshooting
+- 28 Feature availability
+- 32 How to add structured data
+- 54 Examples
+- 110 Guidelines
+  - 118 Technical guidelines
+- 123 Structured data type definitions
+  - 127 `MemberProgram`
+    - 159 `MemberProgramTier`
+- 240 Using Merchant Center to configure loyalty programs with Google
+- 246 Troubleshooting
 <!-- end of contents -->
 
 # Loyalty program (`MemberProgram`) structured data {#loyalty-program-memberprogram-structured-data}

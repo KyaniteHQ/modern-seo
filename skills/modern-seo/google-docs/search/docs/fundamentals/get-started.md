@@ -1,26 +1,27 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/get-started
 updated: 2026-11-27
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 30 Control how Google crawls and indexes your site
-  - 34 Duplicate content
-  - 38 Resources
-  - 42 Robots.txt
-  - 46 Sitemaps
-  - 50 Internationalized or multi-lingual sites
-  - 58 Migrating a page or a site
-    - 62 Migrating a single URL
-    - 68 Migrating a site
-  - 72 Follow crawling and indexing best practices
-- 85 Help Google understand your site
-- 95 Follow our guidelines
-  - 100 Content-specific guidelines
-- 126 Manage the user experience
-  - 134 Mobile considerations
-- 138 Control your search appearance
-- 144 Using Search Console
+- 31 Control how Google crawls and indexes your site
+  - 35 Duplicate content
+  - 39 Resources
+  - 43 Robots.txt
+  - 47 Sitemaps
+  - 51 Internationalized or multi-lingual sites
+  - 59 Migrating a page or a site
+    - 63 Migrating a single URL
+    - 69 Migrating a site
+  - 73 Follow crawling and indexing best practices
+- 86 Help Google understand your site
+- 96 Follow our guidelines
+  - 101 Content-specific guidelines
+- 127 Manage the user experience
+  - 135 Mobile considerations
+- 139 Control your search appearance
+- 145 Using Search Console
 <!-- end of contents -->
 
 # Maintaining your website's SEO {#maintaining-your-websites-seo}

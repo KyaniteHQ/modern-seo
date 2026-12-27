@@ -1,41 +1,42 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
 updated: 2026-03-24
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 49 Using the robots `meta` tag
-- 96 Using the `X-Robots-Tag` HTTP header
-- 134 Valid indexing and serving rules
-  - 143 `all`
-  - 147 `noindex`
-  - 153 `nofollow`
-  - 157 `none`
-  - 161 `nosnippet`
-  - 169 `indexifembedded`
-  - 175 `max-snippet:` [number]
-  - 206 `max-image-preview:` [setting]
-  - 228 `max-video-preview:` [number]
-  - 247 `notranslate`
-  - 251 `noimageindex`
-  - 255 `unavailable_after:` [date/time]
-  - 269 Reference of historical and other unused rules
-  - 275 `noarchive`
-  - 279 `nocache`
-  - 283 `nositelinkssearchbox`
-- 287 Handling combined indexing and serving rules
-  - 291 Comma-separated list
-  - 297 Multiple `meta` tags
-- 319 Using the `data-nosnippet` HTML attribute
-- 352 Using structured data
-- 358 Practical implementation of `X-Robots-Tag`
-  - 364 Apache
-  - 372 NGINX
-  - 382 Apache
-  - 390 NGINX
-  - 400 Apache
-  - 409 NGINX
-- 417 Combining robots.txt rules with indexing and serving rules
+- 50 Using the robots `meta` tag
+- 97 Using the `X-Robots-Tag` HTTP header
+- 135 Valid indexing and serving rules
+  - 144 `all`
+  - 148 `noindex`
+  - 154 `nofollow`
+  - 158 `none`
+  - 162 `nosnippet`
+  - 170 `indexifembedded`
+  - 176 `max-snippet:` [number]
+  - 207 `max-image-preview:` [setting]
+  - 229 `max-video-preview:` [number]
+  - 248 `notranslate`
+  - 252 `noimageindex`
+  - 256 `unavailable_after:` [date/time]
+  - 270 Reference of historical and other unused rules
+  - 276 `noarchive`
+  - 280 `nocache`
+  - 284 `nositelinkssearchbox`
+- 288 Handling combined indexing and serving rules
+  - 292 Comma-separated list
+  - 298 Multiple `meta` tags
+- 320 Using the `data-nosnippet` HTML attribute
+- 353 Using structured data
+- 359 Practical implementation of `X-Robots-Tag`
+  - 365 Apache
+  - 373 NGINX
+  - 383 Apache
+  - 391 NGINX
+  - 401 Apache
+  - 410 NGINX
+- 418 Combining robots.txt rules with indexing and serving rules
 <!-- end of contents -->
 
 # Robots `meta` tag, `data-nosnippet`, and `X-Robots-Tag` specifications {#robots-meta-tag,-data-nosnippet,-and-x-robots-tag-specifications}

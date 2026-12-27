@@ -1,29 +1,30 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/video
 updated: 2026-09-24
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 65 How to add structured data
-- 87 Examples
-  - 89 Standard video result
-  - 167 LIVE badge
-  - 257 `Clip`
-  - 341 `SeekToAction`
-- 397 Guidelines
-  - 410 LIVE badge guidelines
-  - 425 Best practices for marking timestamps on YouTube
-  - 444 `Clip` and `SeekToAction` guidelines
-- 455 Structured data type definitions
-  - 463 `VideoObject`
-  - 664 `BroadcastEvent`
-  - 700 `Clip`
-  - 742 `SeekToAction`
-- 810 Monitor rich results with Search Console
-  - 820 After deploying structured data for the first time
-  - 828 After releasing new templates or updating your code
-  - 835 Analyzing traffic periodically
-- 839 Troubleshooting
+- 66 How to add structured data
+- 88 Examples
+  - 90 Standard video result
+  - 168 LIVE badge
+  - 258 `Clip`
+  - 342 `SeekToAction`
+- 398 Guidelines
+  - 411 LIVE badge guidelines
+  - 426 Best practices for marking timestamps on YouTube
+  - 445 `Clip` and `SeekToAction` guidelines
+- 456 Structured data type definitions
+  - 464 `VideoObject`
+  - 665 `BroadcastEvent`
+  - 701 `Clip`
+  - 743 `SeekToAction`
+- 811 Monitor rich results with Search Console
+  - 821 After deploying structured data for the first time
+  - 829 After releasing new templates or updating your code
+  - 836 Analyzing traffic periodically
+- 840 Troubleshooting
 <!-- end of contents -->
 
 # Video (`VideoObject`, `Clip`, `BroadcastEvent`) structured data {#video-videoobject,-clip,-broadcastevent-structured-data}

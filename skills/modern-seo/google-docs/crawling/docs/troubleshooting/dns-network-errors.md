@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/troubleshooting/dns-network-errors
 updated: 2025-12-18
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Debug network and DNS errors for Google's crawlers {#debug-network-and-dns-errors-for-googles-crawlers}

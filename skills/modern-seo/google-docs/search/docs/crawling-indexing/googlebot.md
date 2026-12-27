@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/googlebot
 updated: 2026-02-03
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Googlebot {#googlebot}

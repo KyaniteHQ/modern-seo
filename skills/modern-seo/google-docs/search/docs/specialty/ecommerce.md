@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/specialty/ecommerce
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Best practices for ecommerce sites in Google Search {#best-practices-for-ecommerce-sites-in-google-search}

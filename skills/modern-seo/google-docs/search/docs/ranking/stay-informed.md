@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/ranking/stay-informed
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # How to stay informed on Google Search ranking updates {#how-to-stay-informed-on-google-search-ranking-updates}

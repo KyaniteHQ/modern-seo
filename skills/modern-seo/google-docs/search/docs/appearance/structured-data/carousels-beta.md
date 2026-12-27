@@ -1,26 +1,27 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/carousels-beta
 updated: 2026-09-11
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 46 Feature availability
-- 58 Add structured data
-- 96 Guidelines
-- 106 Examples
-- 194 Structured data type definitions
-  - 198 `ItemList`
-  - 234 Common list item properties (`LocalBusiness`, `Product,` or `Event`)
-  - 304 Additional type-specific properties definitions
-    - 306 `LocalBusiness` (and subtypes)
-    - 343 `Product`
-    - 390 `Event`
-- 446 Examples for common scenarios
-  - 448 `Restaurant` example
-  - 535 Lodging (`Hotels` and `VacationRental`) example
-  - 634 Things to do example example
-  - 727 `Product` example
-- 826 Troubleshooting
+- 47 Feature availability
+- 59 Add structured data
+- 97 Guidelines
+- 107 Examples
+- 195 Structured data type definitions
+  - 199 `ItemList`
+  - 235 Common list item properties (`LocalBusiness`, `Product,` or `Event`)
+  - 305 Additional type-specific properties definitions
+    - 307 `LocalBusiness` (and subtypes)
+    - 344 `Product`
+    - 391 `Event`
+- 447 Examples for common scenarios
+  - 449 `Restaurant` example
+  - 536 Lodging (`Hotels` and `VacationRental`) example
+  - 635 Things to do example example
+  - 728 `Product` example
+- 827 Troubleshooting
 <!-- end of contents -->
 
 # Structured data carousels (beta) {#structured-data-carousels-beta}

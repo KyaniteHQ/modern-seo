@@ -1,20 +1,21 @@
 ---
 source: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 updated: 2026-12-02
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 24 Is SEO still relevant for generative AI search?
-- 35 Apply foundational SEO best practices to generative AI search
-  - 39 Create valuable, non-commodity content for your audience
-  - 53 Build and maintain a clear technical structure
-  - 76 Optimize your local business and ecommerce details
-- 83 Mythbusting generative AI search: what you don't need to do
-- 102 Measure visibility in generative AI features with Search Console
-- 116 Control how your content appears in generative AI features
-- 120 Explore agentic experiences
-- 126 Next steps: what to focus on
-- 135 Stay informed and ask questions
+- 25 Is SEO still relevant for generative AI search?
+- 36 Apply foundational SEO best practices to generative AI search
+  - 40 Create valuable, non-commodity content for your audience
+  - 54 Build and maintain a clear technical structure
+  - 77 Optimize your local business and ecommerce details
+- 84 Mythbusting generative AI search: what you don't need to do
+- 103 Measure visibility in generative AI features with Search Console
+- 117 Control how your content appears in generative AI features
+- 121 Explore agentic experiences
+- 127 Next steps: what to focus on
+- 136 Stay informed and ask questions
 <!-- end of contents -->
 
 # Optimizing your website for generative AI features on Google Search {#optimizing-your-website-for-generative-ai-features-on-google-search}

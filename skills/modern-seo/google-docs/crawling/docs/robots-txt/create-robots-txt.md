@@ -1,15 +1,16 @@
 ---
 source: https://developers.google.com/crawling/docs/robots-txt/create-robots-txt
 updated: 2025-11-21
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 45 Basic guidelines for creating a robots.txt file
-- 54 Create a robots.txt file
-- 67 How to write robots.txt rules
-- 125 Upload the robots.txt file
-- 131 Test robots.txt markup
-- 140 Submit robots.txt file to Google
+- 46 Basic guidelines for creating a robots.txt file
+- 55 Create a robots.txt file
+- 68 How to write robots.txt rules
+- 126 Upload the robots.txt file
+- 132 Test robots.txt markup
+- 141 Submit robots.txt file to Google
 <!-- end of contents -->
 
 # How to write and submit a robots.txt file {#how-to-write-and-submit-a-robots.txt-file}

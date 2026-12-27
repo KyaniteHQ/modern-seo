@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/appearance/south-africa-features
 updated: 2026-12-02
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # South African badge and refinement chip in Google Search {#south-african-badge-and-refinement-chip-in-google-search}

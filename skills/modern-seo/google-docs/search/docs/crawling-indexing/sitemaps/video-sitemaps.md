@@ -1,19 +1,20 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps
 updated: 2026-05-20
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 25 Video sitemap best practices
-- 44 Example video sitemap
-    - 100 More examples
-- 146 Video sitemap reference
-  - 304 Deprecated tags and attributes
-- 308 Sitemap alternative: mRSS
-  - 319 mRSS Example
-  - 349 mRSS reference
-- 445 Troubleshooting sitemaps
-- 449 Additional resources
+- 26 Video sitemap best practices
+- 45 Example video sitemap
+    - 101 More examples
+- 147 Video sitemap reference
+  - 305 Deprecated tags and attributes
+- 309 Sitemap alternative: mRSS
+  - 320 mRSS Example
+  - 350 mRSS reference
+- 446 Troubleshooting sitemaps
+- 450 Additional resources
 <!-- end of contents -->
 
 # Video sitemaps and alternatives {#video-sitemaps-and-alternatives}

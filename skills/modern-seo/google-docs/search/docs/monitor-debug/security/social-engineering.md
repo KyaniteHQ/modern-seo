@@ -1,17 +1,18 @@
 ---
 source: https://developers.google.com/search/docs/monitor-debug/security/social-engineering
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 23 What is social engineering?
-  - 40 Social engineering in embedded content
-- 46 But I don't engage in social engineering!
-- 54 Examples of social engineering violations
-  - 56 Deceptive content examples
-  - 75 Deceptive ad examples
-- 91 Fixing the problem
-  - 113 Third-party service guidelines
+- 24 What is social engineering?
+  - 41 Social engineering in embedded content
+- 47 But I don't engage in social engineering!
+- 55 Examples of social engineering violations
+  - 57 Deceptive content examples
+  - 76 Deceptive ad examples
+- 92 Fixing the problem
+  - 114 Third-party service guidelines
 <!-- end of contents -->
 
 # Social engineering (phishing and deceptive sites) {#social-engineering-phishing-and-deceptive-sites}

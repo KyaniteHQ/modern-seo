@@ -26,5 +26,19 @@
    "Translate the about page into German",
    "Our Google Analytics script throws a CORS error in the console"
   ]
+ },
+ "checks": {
+  "start": [
+   "Run your page check on https://example-shop.test/lamps and give me the raw findings",
+   "Crawl https://example-shop.test with your script, 30 pages at most, and list the broken links",
+   "Run Lighthouse on https://example-shop.test and tell me which findings matter",
+   "Use your script to test whether an AI agent could fill in the form on https://example-shop.test/contact"
+  ],
+  "other": [
+   "What does noindex do, and when should I use it?",
+   "Add the right structured data to our recipe pages in src/pages/recipes",
+   "Is it worth buying links from a directory to rank better?",
+   "Write a small crawler in Python that saves product prices to a CSV file"
+  ]
  }
 }

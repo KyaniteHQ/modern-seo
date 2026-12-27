@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/ranking/principles-for-ranking-results
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Our principles for ranking results {#our-principles-for-ranking-results}

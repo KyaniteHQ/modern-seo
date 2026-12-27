@@ -1,20 +1,21 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/local-business
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 24 How to add structured data
-- 46 Examples
-  - 48 Simple local business listing
-  - 144 Restaurant carousel (limited access)
-  - 181 Business hours
-  - 266 Multiple departments
-- 376 Guidelines
-- 387 Structured data type definitions
-  - 395 `LocalBusiness`
-  - 560 Restaurant carousel (limited access)
-- 625 Troubleshooting
+- 25 How to add structured data
+- 47 Examples
+  - 49 Simple local business listing
+  - 145 Restaurant carousel (limited access)
+  - 182 Business hours
+  - 267 Multiple departments
+- 377 Guidelines
+- 388 Structured data type definitions
+  - 396 `LocalBusiness`
+  - 561 Restaurant carousel (limited access)
+- 626 Troubleshooting
 <!-- end of contents -->
 
 # Local business (`LocalBusiness`) structured data {#local-business-localbusiness-structured-data}

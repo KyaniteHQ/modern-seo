@@ -1,22 +1,23 @@
 ---
 source: https://developers.google.com/search/docs/appearance/google-images
 updated: 2026-03-02
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 33 Help us discover and index your images
-  - 39 Use HTML image elements to embed images
-  - 51 Use an image sitemap
-  - 57 Responsive images
-  - 85 Use supported image formats
-  - 97 Optimize for speed and quality
-- 105 Optimize the image landing pages
-  - 109 Specify a preferred image with metadata
-  - 150 Check your page title and description
-  - 160 Add structured data
-  - 168 Use descriptive filenames, titles, and alt text
-- 210 Opt out of Google Images inline linking
-- 221 Optimize for SafeSearch
+- 34 Help us discover and index your images
+  - 40 Use HTML image elements to embed images
+  - 52 Use an image sitemap
+  - 58 Responsive images
+  - 86 Use supported image formats
+  - 98 Optimize for speed and quality
+- 106 Optimize the image landing pages
+  - 110 Specify a preferred image with metadata
+  - 151 Check your page title and description
+  - 161 Add structured data
+  - 169 Use descriptive filenames, titles, and alt text
+- 211 Opt out of Google Images inline linking
+- 222 Optimize for SafeSearch
 <!-- end of contents -->
 
 # Google image SEO best practices {#google-image-seo-best-practices}

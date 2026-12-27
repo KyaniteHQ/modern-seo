@@ -1,37 +1,38 @@
 ---
 source: https://developers.google.com/search/docs/appearance/structured-data/review-snippet
 updated: 2026-09-08
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 68 How to add structured data
-- 90 Examples
-  - 99 Simple review
-  - 103 JSON-LD
-  - 151 RDFa
-  - 185 Microdata
-  - 219 Nested review
-  - 223 JSON-LD
-  - 293 RDFa
-  - 359 Microdata
-  - 419 Aggregate rating
-  - 423 JSON-LD
-  - 461 RDFa
-  - 486 Microdata
-  - 511 Nested aggregate rating
-  - 515 JSON-LD
-  - 556 RDFa
-  - 584 Microdata
-- 611 Guidelines
-  - 622 Technical guidelines
-- 654 Structured data type definitions
-  - 658 `Review`
-  - 765 `AggregateRating`
-- 857 Monitor rich results with Search Console
-  - 867 After deploying structured data for the first time
-  - 875 After releasing new templates or updating your code
-  - 882 Analyzing traffic periodically
-- 886 Troubleshooting
+- 69 How to add structured data
+- 91 Examples
+  - 100 Simple review
+  - 104 JSON-LD
+  - 152 RDFa
+  - 186 Microdata
+  - 220 Nested review
+  - 224 JSON-LD
+  - 294 RDFa
+  - 360 Microdata
+  - 420 Aggregate rating
+  - 424 JSON-LD
+  - 462 RDFa
+  - 487 Microdata
+  - 512 Nested aggregate rating
+  - 516 JSON-LD
+  - 557 RDFa
+  - 585 Microdata
+- 612 Guidelines
+  - 623 Technical guidelines
+- 655 Structured data type definitions
+  - 659 `Review`
+  - 766 `AggregateRating`
+- 858 Monitor rich results with Search Console
+  - 868 After deploying structured data for the first time
+  - 876 After releasing new templates or updating your code
+  - 883 Analyzing traffic periodically
+- 887 Troubleshooting
 <!-- end of contents -->
 
 # Review snippet (`Review`, `AggregateRating`) structured data {#review-snippet-review,-aggregaterating-structured-data}

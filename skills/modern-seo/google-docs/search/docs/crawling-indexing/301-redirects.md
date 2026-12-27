@@ -1,18 +1,19 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/301-redirects
 updated: 2026-11-16
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 30 Overview of redirect types
-- 93 Server-side redirects
-  - 97 Permanent server-side redirects
-  - 103 Temporary server-side redirects
-  - 107 Implement server-side redirects
-- 176 `meta refresh` and its HTTP equivalent
-- 213 JavaScript `location` redirects
-- 233 Crypto redirects
-- 244 Alternate versions of a URL
+- 31 Overview of redirect types
+- 94 Server-side redirects
+  - 98 Permanent server-side redirects
+  - 104 Temporary server-side redirects
+  - 108 Implement server-side redirects
+- 177 `meta refresh` and its HTTP equivalent
+- 214 JavaScript `location` redirects
+- 234 Crypto redirects
+- 245 Alternate versions of a URL
 <!-- end of contents -->
 
 # Redirects and Google Search {#redirects-and-google-search}

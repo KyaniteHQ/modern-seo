@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/specialty/ecommerce/how-to-launch-an-ecommerce-website
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # How to launch a new ecommerce website {#how-to-launch-a-new-ecommerce-website}

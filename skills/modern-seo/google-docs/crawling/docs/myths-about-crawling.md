@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/crawling/docs/myths-about-crawling
 updated: 2025-12-18
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 # Myths and facts about crawling {#myths-and-facts-about-crawling}

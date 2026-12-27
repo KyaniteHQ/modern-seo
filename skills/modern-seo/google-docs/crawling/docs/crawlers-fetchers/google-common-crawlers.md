@@ -1,20 +1,21 @@
 ---
 source: https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
 updated: 2026-12-04
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 31 Googlebot
-- 72 Googlebot Image
-- 100 Googlebot Video
-- 128 Googlebot News
-- 154 Google-InspectionTool
-- 191 GoogleOther
-- 223 GoogleOther-Image
-- 251 GoogleOther-Video
-- 279 Google-CloudVertexBot
-- 307 Google-Extended
-- 334 A note about Chrome/W.X.Y.Z in user agents
+- 32 Googlebot
+- 73 Googlebot Image
+- 101 Googlebot Video
+- 129 Googlebot News
+- 155 Google-InspectionTool
+- 192 GoogleOther
+- 224 GoogleOther-Image
+- 252 GoogleOther-Video
+- 280 Google-CloudVertexBot
+- 308 Google-Extended
+- 335 A note about Chrome/W.X.Y.Z in user agents
 <!-- end of contents -->
 
 # List of Google's common crawlers and user agents {#list-of-googles-common-crawlers-and-user-agents}

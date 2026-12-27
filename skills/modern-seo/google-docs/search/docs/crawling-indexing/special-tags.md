@@ -1,23 +1,24 @@
 ---
 source: https://developers.google.com/search/docs/crawling-indexing/special-tags
 updated: 2025-12-10
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 <!-- contents: line and heading -->
-- 29 `meta` tags
-  - 54 description
-  - 62 robots and googlebot
-  - 82 notranslate
-  - 90 nopagereadaloud
-  - 98 google-site-verification
-  - 106 Content-Type and charset
-  - 118 refresh
-  - 126 viewport
-  - 134 rating
-- 146 HTML tag attributes
-- 154 Other points to note
-- 163 Unsupported tags and attributes
-  - 189 nositelinkssearchbox
+- 30 `meta` tags
+  - 55 description
+  - 63 robots and googlebot
+  - 83 notranslate
+  - 91 nopagereadaloud
+  - 99 google-site-verification
+  - 107 Content-Type and charset
+  - 119 refresh
+  - 127 viewport
+  - 135 rating
+- 147 HTML tag attributes
+- 155 Other points to note
+- 164 Unsupported tags and attributes
+  - 190 nositelinkssearchbox
 <!-- end of contents -->
 
 # `meta` tags and attributes that Google supports {#meta-tags-and-attributes-that-google-supports}

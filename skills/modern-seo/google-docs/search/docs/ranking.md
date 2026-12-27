@@ -1,6 +1,7 @@
 ---
 source: https://developers.google.com/search/docs/ranking
 updated: 2026-12-01
+changed: from Google's web page to Markdown by KyaniteHQ, see NOTICE
 ---
 
 ![](https://developers.google.com/static/search/docs/ranking/images/ranking-hub-hero.png)
