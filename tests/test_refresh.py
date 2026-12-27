@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -211,6 +212,20 @@ class Changes(Case):
         self.google.page("/search/docs/fresh", "Fresh", "<p>Hello.</p>")
         self.assertIn("## Pages added (1)\n\n- `search/docs/fresh.md`", self.refresh())
         self.assertIn("search/docs/fresh.md", self.files())
+
+    def test_the_file_limit_of_the_skill(self):
+        (self.docs.parent / "SKILL.md").write_text("Our own file.")
+        (self.docs.parent / ".DS_Store").write_text("Not part of the skill.")
+        now = len(self.files()) + 1
+        self.google.page("/search/docs/fresh", "Fresh", "<p>Hello.</p>")
+        with mock.patch.object(refresh, "MOST_FILES", now + 1):
+            self.assertIn(f"{now + 1} of at most {now + 1} files", self.refresh())
+        before, version = self.files(), self.version()
+        self.google.page("/search/docs/fresher", "Fresher", "<p>Hello.</p>")
+        with mock.patch.object(refresh, "MOST_FILES", now + 1):
+            with self.assertRaisesRegex(refresh.RefreshError, r"search/docs/fresher\.md"):
+                self.refresh()
+        self.assertEqual((self.files(), self.version()), (before, version))
 
     def test_a_moved_page(self):
         self.google.page("/search/docs/new-place", "Moving", "<p>How to move a site.</p>")
@@ -562,6 +577,10 @@ class SavedCopy(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as out:
             code = check_copy.main([str(ROOT / "skills/modern-seo/google-docs")])
         self.assertEqual(code, 0, out.getvalue()[:2000])
+
+    def test_the_committed_skill_is_within_the_file_limit(self):
+        docs = ROOT / "skills/modern-seo/google-docs"
+        self.assertLessEqual(refresh.count_files(docs.parent, docs, docs), refresh.MOST_FILES)
 
 
 if __name__ == "__main__":

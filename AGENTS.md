@@ -15,7 +15,7 @@ Two skills for any website. `skills/modern-seo/` answers and audits from a local
 - `references/` holds only what Google's Search docs don't cover. Each section links its official source. Check the source online when you change a section, and update the file's "last checked" date.
 - No text for one particular website.
 - Text that rests on no official source is either left out or marked as our advice. A vendor's statistic is not a source.
-- `skills/modern-seo/` stays under 200 files, because users report that claude.ai refuses more. Put new text into the files that are there.
+- `skills/modern-seo/` has at most 200 files, because users report that claude.ai refuses more. `scripts/refresh.py` stops when an update would pass that. Put new text into the files that are there.
 
 ## Live checks
 
