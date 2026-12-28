@@ -1,4 +1,4 @@
-<h1 align="center"><img src="docs/flyers/cover.webp" width="100%" alt="modern-seo by KyaniteHQ. Google’s Search docs, at hand for your AI agent."></h1>
+<h1 align="center"><img src="docs/flyers/banner.webp" width="100%" alt="Black banner for modern-seo by KyaniteHQ. On the right, a green ring shows an example SEO score of 100, split into ten weighted arcs naming Lighthouse checks. Your agent audits your site against Google’s Search docs and fixes issues in your code."></h1>
 
 <p align="center"><strong>Your agent answers SEO questions from Google's own documentation, and shows the page behind each answer.</strong></p>
 
